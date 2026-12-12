@@ -75,3 +75,119 @@ input[aria-invalid=true]{outline:2px solid #fc404c;outline-offset:1px}
 .categories a[aria-current=page]{color:var(--accent);background:var(--ui-accent-soft);box-shadow:inset 0 0 0 1px #3b11e422}.newsletter button svg{transition:transform 180ms var(--ui-ease)}#toast.visible .notice-symbol svg{animation:notice-icon-in 240ms var(--ui-ease) both}@keyframes notice-icon-in{from{opacity:0;transform:scale(.85) rotate(-8deg)}to{opacity:1;transform:scale(1) rotate(0)}}
 @media(hover:hover) and (pointer:fine){.newsletter button:hover{background:#2e0aba}.newsletter button:hover svg{transform:translateX(2px)}}
 @media(prefers-reduced-motion:reduce){#toast.visible .notice-symbol svg{animation:none}.newsletter button svg{transition:none}.newsletter button:hover svg{transform:none}}
+
+@media (max-width: 600px) {
+  .section-heading {
+    height: auto;
+  }
+
+  .section-heading h2,
+  .catalog-title h1,
+  .product-info h1,
+  .newsletter h2,
+  .app-mobile-caption strong {
+    min-width: 0;
+    overflow-wrap: anywhere;
+  }
+
+  /* Keep the two-line title and its original space above the button. */
+  .product-card .product-name {
+    min-height: 38px;
+    height: 38px;
+    max-height: 38px;
+    margin-bottom: 6px;
+    overflow-wrap: anywhere;
+    -webkit-line-clamp: 2;
+  }
+
+  .detail-action .quantity {
+    flex: 1 1 115px;
+    min-width: 112px;
+  }
+
+  .detail-action > .primary {
+    flex: 1 1 auto;
+    min-width: max-content;
+  }
+
+  .purchase-meta {
+    flex-wrap: wrap;
+    row-gap: 4px;
+    line-height: 1.4;
+  }
+
+  .cart-row-body > a {
+    padding-right: 48px;
+    overflow-wrap: anywhere;
+  }
+
+  #toast .notice-copy :is(a, [data-notice-action]) {
+    margin-bottom: 0;
+  }
+}
+
+@media (max-width: 600px) {
+  .categories {
+    height: 56px;
+  }
+
+  .categories a {
+    height: 48px;
+    font-size: 13px;
+    padding-inline: 12px;
+    gap: 6px;
+  }
+
+  .categories a > img {
+    width: 22px;
+    height: 22px;
+  }
+
+  .app-download {
+    align-items: center;
+    justify-content: space-between;
+    gap: 12px;
+  }
+
+  .qr-code {
+    zoom: 1.35;
+  }
+
+  @media (max-width: 374px) {
+    .qr-code { zoom: .92; }
+  }
+
+  @media (min-width: 420px) {
+    .qr-code { zoom: 1.7; }
+  }
+
+  .app-badges {
+    flex: 1;
+    justify-content: center;
+  }
+
+  .footer-tabs {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 24px 12px;
+  }
+
+  .footer-tabs button {
+    white-space: normal;
+    text-align: left;
+    line-height: 1.4;
+    padding-block: 6px;
+  }
+
+  .socials {
+    justify-content: space-between;
+    max-width: 280px;
+  }
+
+  .socials button {
+    padding: 0;
+  }
+
+  .demo-bar.over-footer {
+    visibility: hidden;
+  }
+}
