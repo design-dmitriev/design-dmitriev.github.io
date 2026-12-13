@@ -1,0 +1,10 @@
+body.case-page .chooser30{grid-template-columns:repeat(3,minmax(0,1fr))}
+.chooser30 img{display:block;max-width:90%;width:auto;height:28px;object-fit:contain}
+body.case-page .chooser30 .to-gqbox{background:#472384}
+body.case-page .chooser30 .to-kupibilet{background:#191919}
+body.case-page .chooser30 .to-photo{background:#f5f4ef;color:#101010}
+.sheet-main h2{font:700 clamp(32px,5vw,80px)/1 "Google Sans",sans-serif;letter-spacing:-.05em;margin:48px 0 24px}
+.sheet-main h1{font-size:min(10vw,160px)!important}
+body.case-page .sheet-main .lead26 h1{font-size:min(11vw,160px)!important}
+body.case-page .case-opening{margin:0 0 64px!important}
+@media(max-width:640px){body.case-page .chooser30{grid-template-columns:1fr 1fr}body.case-page .chooser30 a:first-child{grid-column:1/-1}.chooser30 img{height:22px}}

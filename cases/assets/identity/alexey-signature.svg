@@ -1,0 +1,18 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="223 79 923 1521">
+  <defs>
+    <filter id="pencil" x="-5%" y="-4%" width="110%" height="108%">
+      <feTurbulence type="fractalNoise" baseFrequency=".12" numOctaves="2" seed="13" result="grain"/>
+      <feDisplacementMap in="SourceGraphic" in2="grain" scale="13" xChannelSelector="R" yChannelSelector="G"/>
+    </filter>
+  </defs>
+  <g fill="none" stroke="#1e27a8" stroke-linecap="round" stroke-linejoin="round" filter="url(#pencil)">
+    <path opacity=".78" stroke-width="10" d="M745 238 C828 174 1015 110 1084 121 Q1091 122 1082 132 C1041 166 1016 228 976 286 C935 352 903 409 850 489 C824 529 787 575 764 603"/>
+    <path opacity=".75" stroke-width="13" d="M761 599 C824 532 957 416 1034 373 C1008 420 979 481 942 549 C879 666 833 779 798 901 C786 940 778 983 791 978 C808 965 812 946 826 928"/>
+    <path opacity=".55" stroke-width="11" d="M836 253 Q870 276 869 329 C869 396 859 449 840 533 C832 577 835 633 812 651 C795 662 776 638 765 601"/>
+    <path opacity=".86" stroke-width="17" d="M276 1267 C335 1167 408 991 469 869 C517 773 546 697 559 651 C572 606 575 506 582 435"/>
+    <path opacity=".83" stroke-width="15" d="M566 655 C543 660 501 668 482 690 C462 711 460 759 475 784 C493 818 534 741 561 680 C557 735 549 807 549 859 Q548 901 558 919"/>
+    <path opacity=".78" stroke-width="15" d="M554 708 C574 745 604 706 626 659 C642 625 643 647 652 675 C662 711 686 692 698 663 C706 647 718 609 713 591 Q707 568 715 587 C728 607 724 646 736 649 C747 649 757 618 772 596"/>
+    <path opacity=".7" stroke-width="12" d="M285 1545 C323 1395 376 1257 463 1128 C518 1047 556 979 616 923 C662 880 703 847 738 817"/>
+    <path opacity=".42" stroke-width="8" d="M320 1210 C398 1117 500 1017 591 921 C641 871 694 840 743 812"/>
+  </g>
+</svg>

@@ -1,0 +1,40 @@
+
+body :is(.dock,.dock27){--navfont:"Google Sans",sans-serif;box-sizing:border-box}
+body :is(.dock,.dock27) .pill{box-sizing:border-box;font:700 min(3vw,60px)/1 var(--navfont);letter-spacing:-.05em;height:1.72em;gap:16px;padding:0 24px;text-transform:none}
+body :is(.dock,.dock27) .pill :is(button,a){font:inherit;letter-spacing:inherit;text-transform:none}
+@media(min-width:761px){
+body :is(.dock,.dock27){inset-inline:24px;bottom:16px}
+body :is(.dock,.dock27) .mode{padding-left:12px;gap:12px}
+body :is(.dock,.dock27) .mode:after{left:calc(12px + .08em)}
+body :is(.dock,.dock27) .contact{margin-left:16px}
+body :is(.dock,.dock27) .items{gap:16px}}
+@media(max-width:760px){
+body :is(.dock,.dock27) .pill{font-size:clamp(20px,6vw,32px);height:60px;padding:0 20px;gap:20px}
+body :is(.dock,.dock27) .pill :is(button,a){line-height:48px}
+body :is(.dock,.dock27).open .items{box-sizing:border-box;font-size:32px;gap:4px}}
+body.case-page{--copy29:18px;--note29:16px}
+body.case-page main :is(.lead26 p,.work-sector-head p,.case-contribution,.kup-feed-copy p,.travel-stage-copy p,.lobnya-vk-copy p,.gq-identity p){font:400 var(--copy29)/1.36 "Google Sans",sans-serif!important;letter-spacing:-.02em!important;text-transform:none!important}
+body.case-page main :is(figcaption,.index27 a,.work-source,.identity-kicker,.dubai-gallery-hint),body.case-page .trip28,body.case-page #contact .row:last-child{font:500 var(--note29)/1.28 "Google Sans",sans-serif!important;letter-spacing:-.02em!important;text-transform:none!important}
+body.case-page main figcaption{color:inherit}
+body.case-page .trip28{margin-top:48px;display:flex;align-items:center;justify-content:space-between;gap:12px}
+body.case-page .trip28 .route28{margin:0}
+body.case-page .trip28 .jump28{min-height:56px;padding:0 20px;font:600 20px/1.2 "Google Sans",sans-serif;letter-spacing:-.03em;gap:8px}
+body.case-page .trip28 .jump28:before{content:'Далее ·';font-weight:400}
+body.case-page .trip28 .jump28:after{content:none}
+body.case-page footer#contact{margin-top:56px}
+@media(max-width:820px){body.case-page{--copy29:16px;--note29:14px}body.case-page .trip28{margin-top:32px}body.case-page .trip28 .jump28{min-height:48px;font-size:16px;padding:0 12px;gap:4px}body.case-page footer#contact{margin-top:40px}}
+body :is(.dock,.dock27){container-type:inline-size}
+body :is(.dock,.dock27) .pill{letter-spacing:-.05em!important}
+@media(min-width:761px){body :is(.dock,.dock27) .pill{font-size:min(calc(3cqw + 1.44px),60px)}}
+@media(max-width:760px){body :is(.dock,.dock27) .pill{font-size:clamp(20px,calc(6cqw + 1.44px),32px)}}
+@supports (font-size:round(nearest,3cqw,1px)){
+@media(min-width:761px){body :is(.dock,.dock27) .pill{font-size:round(nearest,min(calc(3cqw + 1.44px),60px),2px);height:round(nearest,1.72em,4px)}}
+@media(max-width:760px){body :is(.dock,.dock27) .pill{font-size:round(nearest,clamp(20px,calc(6cqw + 1.44px),32px),2px)}}}
+
+body :is(.dock,.dock27) .pill{border-radius:100px!important;flex-shrink:0}
+body :is(.dock,.dock27) .pill a{white-space:nowrap}
+@media(max-width:760px){
+body :is(.dock,.dock27) .contact{margin-left:0}
+body :is(.dock,.dock27).open .items{bottom:72px;margin:auto;width:min(100%,360px)}
+}
+@media(max-width:360px){body :is(.dock,.dock27) .pill{gap:12px;padding-inline:16px}}

@@ -1,0 +1,63 @@
+.dock27{position:fixed;inset:auto 2vw max(12px,env(safe-area-inset-bottom));display:flex;justify-content:space-between;align-items:end;pointer-events:none;z-index:20}
+.dock27 button,.dock27 a{font:inherit;text-transform:inherit;color:inherit;letter-spacing:inherit;background:none;border:0;cursor:pointer;padding:0}
+.dock27 .pill{pointer-events:auto;background:#f3f5ef;color:#111;display:flex;align-items:center;gap:.44em;border-radius:100px;padding:0 .5em;height:1.48em;font:850 clamp(32px,3.8vw,72px)/1 var(--sans),sans-serif;text-transform:uppercase;letter-spacing:-.055em;box-shadow:0 4px 24px #0002}
+.dock27 .contact{margin-left:.5em;color:var(--slate)}
+.pill a:hover,.pill button:hover{color:var(--slate)}
+.dock27 .mode{gap:.2em;padding-left:.24em}
+.mode:before{content:'';width:1.25em;height:.74em;border-radius:1em;background:radial-gradient(circle at 30% 50%,white 25%,transparent 27%),#ccc}
+.mode[aria-pressed=true]:before{background:radial-gradient(circle at 70% 50%,white 25%,transparent 27%),var(--slate)}
+.dock27 .toggle{display:none}
+@media(max-width:760px){  .dock27{inset-inline:12px}
+  .dock27 .pill{font-size:clamp(20px,6.3vw,34px);height:52px;padding-inline:14px}
+  .dock27 .toggle{display:block}
+  .dock27 .contact{margin:0}
+  .dock27 .items{display:none}
+  .dock27.open .items{display:grid;position:absolute;bottom:60px;left:0;right:0;padding:24px;background:#f3f5ef;border-radius:24px;font-size:44px;gap:12px}
+}
+@media(min-width:761px){.items{display:flex;gap:.44em}}.dock27 .mode{position:relative;white-space:nowrap;transition:color .3s}
+.mode[aria-pressed=true]{color:var(--slate)}
+.mode:before{background:#ccc;transition:background .3s}
+.mode[aria-pressed=true]:before{background:var(--slate)}
+.mode:after{content:"";position:absolute;left:.32em;top:50%;width:.58em;height:.58em;background:white;border-radius:50%;transform:translateY(-50%);transition:transform .3s}
+.mode[aria-pressed=true]:after{transform:translate(.51em,-50%)}
+#parkour{position:absolute;right:0;bottom:calc(100% + 12px);width:min(293px,28vw,calc(70svh * 293 / 380));aspect-ratio:293/380;border-radius:20px;overflow:hidden;background:#101010;opacity:0;transform-origin:bottom right;transform:translateY(60px) scale(.01);transition:opacity .3s,transform .3s;pointer-events:none}
+#parkour.playing{opacity:1;transform:none}
+#parkour video,#parkour iframe{position:absolute;top:50%;left:50%;transform:translate(-50%,-50%);width:100%;height:100%;object-fit:cover;border:0}
+#parkour iframe{height:138%}
+@media(min-width:761px){.dock27 .pill{font-size:clamp(28px,3.6vw,68px)}}
+@media(max-width:760px){.dock27{justify-content:center;bottom:calc(16px + env(safe-area-inset-bottom))}.dock27 .pill{height:60px;font-size:clamp(26px,7vw,34px);padding-inline:20px;gap:20px}.dock27 .pill a,.dock27 .toggle{line-height:48px}.dock27.open .items{bottom:72px;margin:auto;width:min(100%,360px)}#parkour{display:none}}:root{--accent:#ff732e;--slate:#293dff;--cyan:#293dff;--back:#101010;--text:#f5f4ef;--panel:#f5f4ef;--muted:#bbb;--nav:#f5f4ef;--navtext:#101010;--active:#293dff;--link:#ff732e;color-scheme:dark}.dock27 .pill,.dock27.open .items{background:var(--nav);color:var(--navtext)}
+.dock27 .contact,.dock27 .pill a:hover,.dock27 .pill button:hover,.dock27 .mode[aria-pressed=true]{color:var(--active)}
+.dock27 .mode[aria-pressed=true]:before{background:var(--active)}.mast21{display:flex;align-items:center;justify-content:space-between;gap:12px;padding:12px 0 0}
+.mast21>svg{width:clamp(152px,16cqi,248px);height:auto;display:block}
+.mast21 a{display:inline-flex;align-items:center;gap:8px;min-height:44px;font:500 18px/1.2 "Google Sans",sans-serif;white-space:nowrap;transition:color .2s}
+.mast21 a svg{width:20px;height:20px;color:var(--accent)}
+@media(prefers-reduced-motion:no-preference){.mast21 a svg{animation:twinkle21 2.4s ease-in-out infinite}}
+@keyframes twinkle21{0%,62%,100%{opacity:1;transform:scale(1)}78%{opacity:.24;transform:scale(.62)}91%{opacity:1;transform:scale(1.12)}}
+@media(max-width:760px){.mast21{padding-top:8px;gap:8px}.mast21>svg{width:min(42%,168px)}.mast21 a{font-size:14px;gap:4px}.mast21 a svg{width:16px;height:16px}}
+body.case-page{--sans:"Google Sans";--nav:#f5f4ef;--navtext:#101010;--active:#293dff;--accent:#ff732e;--slate:#293dff}
+body.case-page .dock27{z-index:1000}
+.dock27 *{box-sizing:border-box}.dock27 a,.mast21 a{text-decoration:none}
+body.case-page .dock27 .pill{font-weight:700;letter-spacing:-.04em;text-transform:none}
+.dock27 a:before,.dock27 a:after,.mast21 a:after{display:none!important}
+body.case-page .mast21{width:calc(100% - var(--pad) * 2);max-width:1800px;margin:auto;box-sizing:border-box;container-type:inline-size}
+.mast21 a{color:#f5f4ef}.mast21 .brand27 svg{width:clamp(152px,16vw,248px);height:auto;animation:none}
+body.case-page .next26{padding-bottom:clamp(120px,10vw,192px)!important}
+body.case-page .lead26{margin:64px 0 48px}
+body.case-page .lead26 h1{filter:drop-shadow(0 0 2px #ffffff38)}
+body.case-page .index27{display:flex;flex-wrap:wrap;gap:8px;margin:0 0 48px;padding:0;position:static}
+body.case-page .index27 a{background:#202020;color:#f5f4ef;padding:12px 16px;font:500 16px/1.25 "Google Sans",sans-serif;text-decoration:none;letter-spacing:-.02em}
+body.case-page .index27.trip{display:grid;grid-template-columns:repeat(5,1fr)}
+body.case-page .trip a{display:grid;place-items:center;gap:12px;padding:20px 0}
+.trip svg{width:clamp(56px,6vw,104px);height:auto;display:block}
+body.case-page .index27 a:is(:hover,:focus-visible){background:#293dff;color:white}
+body.case-page main section[id]{scroll-margin-top:24px}
+body.case-page main .travel-stage{isolation:isolate;overflow:clip;border-radius:0}
+.travel-flight,.dubai-waves{pointer-events:none;backface-visibility:hidden}
+.travel-flight .travel-banner-trail,.travel-flight .travel-banner-plane{transition:none!important}
+.travel-deck img,.case-motion-cover video{backface-visibility:hidden}
+body.case-page main #routes.is-scroll-driven .dubai-gallery{scroll-behavior:auto!important;scroll-snap-type:none!important}
+@media(max-width:760px){.dock27 .mode{display:none!important}.mast21 .brand27 svg{width:min(42vw,168px)}body.case-page .lead26{margin:40px 0 32px}body.case-page .index27{margin-bottom:32px;gap:4px}body.case-page .index27 a{font-size:14px;padding:12px}body.case-page .trip a{padding:12px 0;font-size:12px;gap:8px}.trip svg{width:min(11vw,56px)}}
+body.case-page main #routes .dubai-sticky{top:16px!important}
+body.case-page main #routes.is-scroll-driven{overflow:visible!important}
+body.case-page main #routes .dubai-waves{max-width:100%}
+body.case-page .dock27 #parkour{border-radius:0}

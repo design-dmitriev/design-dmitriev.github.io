@@ -1,0 +1,30 @@
+/* The original flow gradient leads the page; portfolio imagery stays in the work grid. */
+.graphic-hero{min-height:88svh;background:#111;justify-content:flex-end}
+.graphic-hero .hero-body{display:block;padding-top:10rem;padding-bottom:clamp(3rem,6vw,5rem)}
+.graphic-hero .hero-body>*{animation:none}
+.hero-copy{max-width:64rem}
+.hero-kicker{font-size:.8125rem;letter-spacing:.04em;color:#ddd;margin-bottom:1.75rem}
+.graphic-hero h1{font-size:clamp(3rem,7.6vw,7.5rem);letter-spacing:-.045em;line-height:1.02;max-width:none;mix-blend-mode:normal;color:#fff;text-wrap:initial}
+.graphic-hero .lead{font-size:clamp(1rem,1.5vw,1.1875rem);line-height:1.55;max-width:36rem;color:#f0f0f0;text-shadow:0 1px 12px #0005;text-wrap:pretty;margin-top:1.75rem}
+.graphic-hero .actions{gap:.65rem;margin-top:2rem}
+.graphic-hero .btn{padding-inline:1.2rem;gap:1rem;font-size:.9375rem}
+.graphic-hero .btn-line{border-color:#ffffff80;background:#1113}
+.hero-experience{font-size:.875rem;line-height:1.6;color:#ddd;margin-top:2rem}
+.graphic-hero::after{content:"";position:absolute;inset:0;z-index:-1;pointer-events:none;background:linear-gradient(180deg,#0005,transparent 20%),linear-gradient(90deg,#0006,transparent 90%)}
+.portfolio-jump{display:flex;flex-wrap:wrap;gap:.5rem;margin:-.75rem 0 2.75rem}
+.portfolio-jump a{padding:.65rem 1rem;min-height:44px;display:inline-flex;align-items:center;border:1px solid #ddd;border-radius:99px;text-decoration:none;font-size:.875rem}
+@media(hover:hover){.portfolio-jump a:hover{background:#111;border-color:#111;color:#fff}}
+#zaglavki{padding-top:clamp(3rem,6vw,6rem)}
+#g-cards,#g-rich,#g-ads{scroll-margin-top:2rem}
+@media(max-width:899px){
+  .graphic-hero{min-height:0}
+  .graphic-hero .hero-body{padding-top:7rem;padding-bottom:3rem}
+  .hero-kicker{margin-bottom:1.5rem}
+  .graphic-hero h1{font-size:clamp(2.75rem,10vw,5rem)}
+  .graphic-hero .lead{max-width:34rem;margin-top:1.25rem}
+  .hero-experience{margin-top:1.5rem}
+  .portfolio-jump{margin-top:0;margin-bottom:2rem}
+  #works .works{display:grid;grid-template-columns:1fr;overflow:visible;margin:0;padding:0;gap:1rem}
+  #works .works li{min-width:0}
+  #works .wcard{border-radius:1.25rem}
+}

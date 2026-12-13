@@ -1,0 +1,20 @@
+<svg xmlns="http://www.w3.org/2000/svg">
+  <filter id="flash" x="-35%" y="-80%" width="170%" height="260%" color-interpolation-filters="sRGB">
+    <feGaussianBlur in="SourceGraphic" stdDeviation="3.8" result="near"/>
+    <feComponentTransfer in="near" result="soft">
+      <feFuncA type="linear" slope=".53"/>
+    </feComponentTransfer>
+    <feGaussianBlur in="SourceGraphic" stdDeviation="7.3" result="wide"/>
+    <feTurbulence type="fractalNoise" baseFrequency=".64" numOctaves="2" seed="17" result="noise"/>
+    <feColorMatrix in="noise" type="matrix" result="density"
+      values="0 0 0 0 0  0 0 0 0 0  0 0 0 0 0  1.85 0 0 0 -.47"/>
+    <feComponentTransfer in="density" result="speckles">
+      <feFuncA type="table" tableValues="0 .04 .27 .95 1"/>
+    </feComponentTransfer>
+    <feComposite in="wide" in2="speckles" operator="in" result="dust"/>
+    <feMerge>
+      <feMergeNode in="soft"/>
+      <feMergeNode in="dust"/>
+    </feMerge>
+  </filter>
+</svg>

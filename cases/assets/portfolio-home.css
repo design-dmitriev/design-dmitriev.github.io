@@ -1,0 +1,186 @@
+.case-index {
+  --folio-accent: #9cd4ff;
+  --folio-muted: #b9bac8;
+  --folio-paper: #08090e;
+}
+/* Overscan keeps the moving texture outside the visible area at every position. */
+.portfolio-atmosphere {
+  position: fixed;
+  z-index: -1;
+  inset: 0;
+  overflow: clip;
+  pointer-events: none;
+  background: var(--folio-paper);
+}
+.portfolio-atmosphere::before,
+.portfolio-atmosphere::after {
+  position: absolute;
+  content: "";
+}
+.portfolio-atmosphere::before,
+.portfolio-atmosphere > canvas {
+  inset: -15%;
+  opacity: var(--ink-light, .87);
+  transform: translate3d(var(--ink-x, 3.5%), var(--ink-y, -2%), 0);
+}
+.portfolio-atmosphere::before {
+  background: var(--ink-color, #1317e5);
+  mask: url("folded-ink-mask.png") center / cover no-repeat;
+}
+.portfolio-atmosphere > canvas {
+  position: absolute;
+  display: block;
+  width: 130%;
+  height: 130%;
+  visibility: hidden;
+}
+.portfolio-atmosphere[data-flow-ready] > canvas { visibility: visible; }
+.portfolio-atmosphere[data-flow-ready]::before { visibility: hidden; }
+.portfolio-atmosphere::after {
+  inset: 0;
+  background:
+    linear-gradient(100deg, #080911d1 0%, #08091278 37%, #08091119 74%, #08091159 100%),
+    radial-gradient(ellipse at 67% 34%, #08091000 29%, #0809119c 100%),
+    url("print-grain.png") center / 256px repeat;
+}
+
+/* Keep the color bands readable on tall, narrow viewports. */
+@media (max-width: 700px) {
+  .portfolio-atmosphere::before { mask-position: 57% center; }
+  .portfolio-atmosphere::after {
+    background:
+      linear-gradient(112deg, #0809118f 0%, #08091240 51%, #0809111f 100%),
+      radial-gradient(ellipse at 65% 36%, #08091000 28%, #080911a8 100%),
+      url("print-grain.png") center / 256px repeat;
+  }
+}
+
+.case-index .folio-shell { overflow-x: clip; }
+@media (prefers-reduced-motion: no-preference) {
+  html:has(.case-index):not(.lenis) { scroll-behavior: smooth; }
+  .portfolio-atmosphere:not([data-flow-ready])::before { animation: ambient-drift 20s ease-in-out infinite alternate; }
+}
+
+@keyframes ambient-drift {
+  from { translate: -.65% .5%; scale: 1.02 1; rotate: -1deg; }
+  to { translate: .85% -1%; scale: 1 1.06; rotate: 1.5deg; }
+}
+
+.case-index .personal-hero {
+  min-height: clamp(515px, 76svh, 760px);
+  margin-block: 0 clamp(64px, 11vw, 150px);
+  padding-bottom: clamp(20px, 4vw, 58px);
+}
+.personal-hero__traces {
+  position: absolute;
+  z-index: -2;
+  inset: -4% calc(-1 * var(--folio-gutter)) auto auto;
+  width: 67%;
+  height: 100%;
+  overflow: visible;
+  opacity: .58;
+  transform: translateY(calc(var(--hero-progress, 0) * -6%));
+}
+.personal-hero__traces path {
+  stroke: url("#trace-light");
+  stroke-width: 1.5;
+  vector-effect: non-scaling-stroke;
+  stroke-linecap: round;
+  stroke-dasharray: .31 .69;
+  stroke-dashoffset: .17;
+  animation: light-trace 7s cubic-bezier(.46,.03,.43,.96) infinite;
+}
+.personal-hero__traces path + path {
+  stroke-width: 1;
+  opacity: .44;
+  animation-delay: -.52s;
+}
+@keyframes light-trace {
+  0% { stroke-dashoffset: .46; opacity: 0; }
+  16%, 70% { opacity: .83; }
+  100% { stroke-dashoffset: -.55; opacity: 0; }
+}
+
+.case-index .personal-hero__symbol {
+  top: -3%;
+  right: clamp(8px, 3vw, 52px);
+  width: clamp(282px, 32vw, 530px);
+  transform: translate3d(0, calc(var(--hero-progress, 0) * -9%), 0);
+}
+.personal-hero__mark, .personal-hero__mark img { display: block; width: 100%; height: auto; }
+.personal-hero__mark { position: relative; }
+.personal-hero__mark img { filter: drop-shadow(0 0 12px #7996f33d); }
+.personal-hero__symbol::after {
+  position: absolute;
+  z-index: -1;
+  inset: 0;
+  content: "";
+  pointer-events: none;
+  background: #97baff;
+  mask: url("identity/starlight-mark.png") center / contain no-repeat;
+  opacity: .23;
+}
+
+.case-index .personal-hero__type { position: relative; }
+.case-index .personal-hero h1 { font-size: clamp(4rem, 11.45vw, 12.1rem); }
+.case-index .personal-hero h1 span { animation: none; }
+.personal-hero h1 > span { overflow: clip; overflow-clip-margin: 2px; }
+.case-index .personal-hero h1 > span:first-child { font-size: .54em; margin-bottom: .1em; }
+.personal-hero h1 > span > span { display: block; }
+@media (prefers-reduced-motion: no-preference) {
+  .case-index .personal-hero h1 > span > span { animation: poster-type-in .9s .07s cubic-bezier(.18,.78,.2,1) both; }
+  .case-index .personal-hero h1 > span + span > span { animation-delay: .18s; }
+  @keyframes poster-type-in {
+    from { transform: translateY(108%) skewY(6deg); }
+    to { transform: none; }
+  }
+  .case-index .edit-story[data-motion-ready] .edit-story__head > :first-child {
+    transition: opacity .55s ease-out, transform .75s cubic-bezier(.18,.8,.22,1);
+  }
+  .case-index .edit-story[data-motion-ready] .edit-story__head:not([data-entered]):not(:focus-within) > :first-child {
+    opacity: .66;
+    transform: translateY(9px);
+  }
+}
+
+.case-preview__film { position: relative; }
+.case-preview__toggle {
+  position: absolute;
+  inset: 10px 10px auto auto;
+  display: grid;
+  place-items: center;
+  width: 44px;
+  height: 44px;
+  background: #0b0c13d9;
+  border: 1px solid #ffffff62;
+  color: #fff;
+  cursor: pointer;
+}
+.case-preview__toggle[hidden] { display: none; }
+.case-preview__toggle:hover { background: #1c3389; }
+.case-preview__toggle:focus-visible { outline: 2px solid #fff; outline-offset: 2px; }
+.case-preview__toggle span {
+  width: 15px;
+  height: 16px;
+  background: currentColor;
+  clip-path: polygon(2px 0, 100% 50%, 2px 100%);
+}
+.case-preview__toggle[data-playing] span {
+  background: linear-gradient(90deg, currentColor 0 30%, transparent 30% 70%, currentColor 70%);
+  clip-path: none;
+}
+
+@media (max-width: 700px) {
+  .case-index .personal-hero { min-height: clamp(395px, 55svh, 508px); margin-bottom: 64px; }
+  .personal-hero__traces { inset-block-start: 0; width: 100%; height: 85%; }
+  .case-index .personal-hero__symbol { top: 1%; right: 1%; width: clamp(223px, 56vw, 375px); }
+  .case-index .personal-hero h1 { font-size: clamp(2.1rem, 11.6vw, 5rem); }
+}
+@media (max-width: 370px) {
+  .case-index .personal-hero h1 { font-size: 11vw; }
+}
+@media (prefers-reduced-motion: reduce) {
+  .personal-hero__traces path { animation: none; }
+  .personal-hero__symbol::after { display: none; }
+  .case-index .personal-hero__symbol, .personal-hero__traces { transform: none; }
+}

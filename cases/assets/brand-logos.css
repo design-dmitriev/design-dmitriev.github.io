@@ -1,0 +1,21 @@
+.case-heading h1.brand-case-title{max-width:none;line-height:1;display:flex;align-items:center;min-height:64px}.brand-case-title img{display:block;width:auto;height:clamp(52px,6.4vw,88px);max-width:100%;object-fit:contain}.brand-card-title{min-width:0;max-width:65%}.brand-card-title img{display:block;width:auto;height:34px;max-width:100%;object-fit:contain}.case-caption{gap:12px;flex-wrap:wrap}@media(max-width:650px){.brand-card-title img{height:30px}}
+
+[data-theme=dark] .brand-asperx{filter:invert(1)}
+
+/* Brand marks keep their size in every link state. */
+.brand-case-title img,.brand-card-title img,
+.case-cover:hover .brand-card-title img,
+.photo-series:hover .brand-card-title img{transform:none;transition:none}
+
+.brand-case-title .brand-kupibilet,
+.brand-card-title .brand-kupibilet {
+  display: block;
+  width: auto;
+  max-width: 100%;
+  height: 34px;
+  background: none;
+  padding: 0;
+  border: 0;
+  box-shadow: none;
+  color: var(--ink);
+}

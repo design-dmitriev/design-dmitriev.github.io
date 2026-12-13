@@ -1,0 +1,832 @@
+{
+ "cards": [
+  {
+   "id": "zaryadka-iphone",
+   "title": "Быстрая зарядка для iPhone",
+   "short": "Зарядка для iPhone",
+   "lead": "Блок и кабель. Восемь слайдов: от заглавной до инфографики.",
+   "slides": [
+    {
+     "img": "img/zaryadka-iphone/1.webp",
+     "thumb": "img/zaryadka-iphone/1-t.webp",
+     "kind": "Заглавный слайд",
+     "title": "Быстрая для iPhone",
+     "note": "Главная мысль и комплект сразу в кадре."
+    },
+    {
+     "img": "img/zaryadka-iphone/2.webp",
+     "thumb": "img/zaryadka-iphone/2-t.webp",
+     "kind": "Сценарий",
+     "title": "Зарядка на весь день",
+     "note": "Выгода показана на жизненной ситуации."
+    },
+    {
+     "img": "img/zaryadka-iphone/3.webp",
+     "thumb": "img/zaryadka-iphone/3-t.webp",
+     "kind": "Скорость",
+     "title": "Меньше проводов",
+     "note": "Зарядка и передача данных на рабочем месте."
+    },
+    {
+     "img": "img/zaryadka-iphone/5.webp",
+     "thumb": "img/zaryadka-iphone/5-t.webp",
+     "kind": "Бренд и совместимость",
+     "title": "Создана для Apple",
+     "note": "Устройства рядом, понятно, с чем работает."
+    },
+    {
+     "img": "img/zaryadka-iphone/6.webp",
+     "thumb": "img/zaryadka-iphone/6-t.webp",
+     "kind": "Возражение",
+     "title": "Не перегревается",
+     "note": "Закрываем страх перегрева наглядной сценой."
+    },
+    {
+     "img": "img/zaryadka-iphone/7.webp",
+     "thumb": "img/zaryadka-iphone/7-t.webp",
+     "kind": "Гарантия",
+     "title": "Ещё раз о безопасности",
+     "note": "Поддержка и QR на гарантийном талоне."
+    },
+    {
+     "img": "img/zaryadka-iphone/8.webp",
+     "thumb": "img/zaryadka-iphone/8-t.webp",
+     "kind": "Комплект",
+     "title": "Всё в одном комплекте",
+     "note": "Блок питания и кабель, что входит в заказ."
+    },
+    {
+     "img": "img/zaryadka-iphone/9.webp",
+     "thumb": "img/zaryadka-iphone/9-t.webp",
+     "kind": "Итог",
+     "title": "Инфографика",
+     "note": "Все характеристики на одном экране."
+    }
+   ],
+   "cover": "img/zaryadka-iphone/cover.webp"
+  },
+  {
+   "id": "zaryadka-3v1",
+   "title": "Беспроводная зарядка 3в1",
+   "short": "Зарядка 3в1",
+   "lead": "Qi2 и MagSafe. Двенадцать слайдов: от заглавной до сценариев использования.",
+   "slides": [
+    {
+     "img": "img/zaryadka-3v1/2.webp",
+     "thumb": "img/zaryadka-3v1/2-t.webp",
+     "kind": "Заглавный слайд",
+     "title": "Зарядка 3в1",
+     "note": "Что заряжает и какие стандарты поддерживает."
+    },
+    {
+     "img": "img/zaryadka-3v1/3.webp",
+     "thumb": "img/zaryadka-3v1/3-t.webp",
+     "kind": "Преимущество",
+     "title": "Притягивает сам",
+     "note": "Магнит работает на расстоянии до 3 см."
+    },
+    {
+     "img": "img/zaryadka-3v1/4.webp",
+     "thumb": "img/zaryadka-3v1/4-t.webp",
+     "kind": "Технология",
+     "title": "Мощный магнит",
+     "note": "Внутреннее устройство и совместимость."
+    },
+    {
+     "img": "img/zaryadka-3v1/5.webp",
+     "thumb": "img/zaryadka-3v1/5-t.webp",
+     "kind": "Материалы",
+     "title": "Premium",
+     "note": "Корпус, шарнир и основание."
+    },
+    {
+     "img": "img/zaryadka-3v1/6.webp",
+     "thumb": "img/zaryadka-3v1/6-t.webp",
+     "kind": "Размер",
+     "title": "Компактная конструкция",
+     "note": "Складывается и помещается в карман."
+    },
+    {
+     "img": "img/zaryadka-3v1/7.webp",
+     "thumb": "img/zaryadka-3v1/7-t.webp",
+     "kind": "Надёжность",
+     "title": "Механизм шарниров",
+     "note": "Размеры, вес и ресурс складывания."
+    },
+    {
+     "img": "img/zaryadka-3v1/8.webp",
+     "thumb": "img/zaryadka-3v1/8-t.webp",
+     "kind": "Сценарий",
+     "title": "Для просмотра видео",
+     "note": "Смартфон можно повернуть."
+    },
+    {
+     "img": "img/zaryadka-3v1/9.webp",
+     "thumb": "img/zaryadka-3v1/9-t.webp",
+     "kind": "Совместимость",
+     "title": "Заряжай всё сразу",
+     "note": "Телефон, часы и наушники одновременно."
+    },
+    {
+     "img": "img/zaryadka-3v1/10.webp",
+     "thumb": "img/zaryadka-3v1/10-t.webp",
+     "kind": "Безопасность",
+     "title": "Безопасность на первом месте",
+     "note": "Qi2, отвод тепла и защита от перегрева."
+    },
+    {
+     "img": "img/zaryadka-3v1/11.webp",
+     "thumb": "img/zaryadka-3v1/11-t.webp",
+     "kind": "Комплект",
+     "title": "Что входит в комплект",
+     "note": "Станция, кабель, упаковка и гарантийный талон."
+    },
+    {
+     "img": "img/zaryadka-3v1/12.webp",
+     "thumb": "img/zaryadka-3v1/12-t.webp",
+     "kind": "Гарантия",
+     "title": "12 месяцев гарантии",
+     "note": "Поддержка каждый день и онлайн."
+    },
+    {
+     "img": "img/zaryadka-3v1/1.webp",
+     "thumb": "img/zaryadka-3v1/1-t.webp",
+     "kind": "Сценарии",
+     "title": "Удобно везде",
+     "note": "Рабочий стол, кухня, спальня: товар в жизни."
+    }
+   ],
+   "cover": "img/zaryadka-3v1/cover.webp"
+  },
+  {
+   "id": "vibrator",
+   "title": "Вибратор, товар 18+",
+   "short": "Вибратор 18+",
+   "lead": "Десять слайдов: от заглавной до ухода и приватности.",
+   "adult": true,
+   "cover": "img/vibrator/cover.webp",
+   "slides": [
+    {
+     "img": "img/vibrator/1.webp",
+     "thumb": "img/vibrator/1-t.webp",
+     "kind": "Заглавный слайд",
+     "title": "Вибратор для точки G",
+     "note": "Название, ключевая функция и товар в кадре."
+    },
+    {
+     "img": "img/vibrator/2.webp",
+     "thumb": "img/vibrator/2-t.webp",
+     "kind": "Зарядка",
+     "title": "USB-зарядка",
+     "note": "Четыре способа зарядить: без привязки к одному адаптеру."
+    },
+    {
+     "img": "img/vibrator/3.webp",
+     "thumb": "img/vibrator/3-t.webp",
+     "kind": "Размеры",
+     "title": "Твой идеальный размер",
+     "note": "Общая и рабочая длина, диаметр на самом товаре."
+    },
+    {
+     "img": "img/vibrator/4.webp",
+     "thumb": "img/vibrator/4-t.webp",
+     "kind": "Режимы",
+     "title": "Много режимов",
+     "note": "Три группы по семь режимов, у каждой своя иконка."
+    },
+    {
+     "img": "img/vibrator/5.webp",
+     "thumb": "img/vibrator/5-t.webp",
+     "kind": "Защита",
+     "title": "Водостойкий",
+     "note": "Защита от влаги и честная оговорка про погружение."
+    },
+    {
+     "img": "img/vibrator/6.webp",
+     "thumb": "img/vibrator/6-t.webp",
+     "kind": "Функции",
+     "title": "Несколько точек сразу",
+     "note": "Схема: что именно и где стимулирует каждая часть."
+    },
+    {
+     "img": "img/vibrator/7.webp",
+     "thumb": "img/vibrator/7-t.webp",
+     "kind": "Комплект",
+     "title": "Станет отличным подарком",
+     "note": "Коробка, магнитный кабель и фирменный лубрикант."
+    },
+    {
+     "img": "img/vibrator/8.webp",
+     "thumb": "img/vibrator/8-t.webp",
+     "kind": "Приватность",
+     "title": "Анонимная упаковка",
+     "note": "Непрозрачный пакет и этикетка без названия товара."
+    },
+    {
+     "img": "img/vibrator/9.webp",
+     "thumb": "img/vibrator/9-t.webp",
+     "kind": "Использование",
+     "title": "Использование и уход",
+     "note": "Правила мытья, зарядки и хранения."
+    },
+    {
+     "img": "img/vibrator/10.webp",
+     "thumb": "img/vibrator/10-t.webp",
+     "kind": "Приватность",
+     "title": "Убрать из истории покупок",
+     "note": "Как скрыть товар в профиле: инструкция по шагам."
+    }
+   ]
+  },
+  {
+   "id": "gan30",
+   "title": "Зарядка 30 Вт с GaN",
+   "short": "Зарядка GaN 30 Вт",
+   "lead": "Два порта и GaN. Двенадцать слайдов: от заглавной до комплектации.",
+   "cover": "img/gan30/cover.webp",
+   "slides": [
+    {
+     "img": "img/gan30/1.webp",
+     "thumb": "img/gan30/1-t.webp",
+     "kind": "Заглавный слайд",
+     "title": "Мощная зарядка с GaN",
+     "note": "Название, 30 Вт и товар сразу в кадре."
+    },
+    {
+     "img": "img/gan30/2.webp",
+     "thumb": "img/gan30/2-t.webp",
+     "kind": "Технология",
+     "title": "GaN: мощность и безопасность",
+     "note": "Технология объяснена простыми словами."
+    },
+    {
+     "img": "img/gan30/3.webp",
+     "thumb": "img/gan30/3-t.webp",
+     "kind": "Два порта",
+     "title": "Два устройства сразу",
+     "note": "Схема распределения мощности по портам."
+    },
+    {
+     "img": "img/gan30/4.webp",
+     "thumb": "img/gan30/4-t.webp",
+     "kind": "Гарантия",
+     "title": "12 месяцев гарантии",
+     "note": "Замена и поддержка семь дней в неделю."
+    },
+    {
+     "img": "img/gan30/5.webp",
+     "thumb": "img/gan30/5-t.webp",
+     "kind": "Размер",
+     "title": "Идеальный размер",
+     "note": "Габариты и сравнение с адаптером MacBook."
+    },
+    {
+     "img": "img/gan30/6.webp",
+     "thumb": "img/gan30/6-t.webp",
+     "kind": "Сценарий",
+     "title": "Для мощных устройств",
+     "note": "Ноутбук и наушники от одной зарядки."
+    },
+    {
+     "img": "img/gan30/7.webp",
+     "thumb": "img/gan30/7-t.webp",
+     "kind": "Качество",
+     "title": "Безупречное качество",
+     "note": "Устройство в разборе, контроль на каждом этапе."
+    },
+    {
+     "img": "img/gan30/8.webp",
+     "thumb": "img/gan30/8-t.webp",
+     "kind": "Технологии",
+     "title": "Быстрая зарядка и безопасность",
+     "note": "Поддерживаемые протоколы быстрой зарядки."
+    },
+    {
+     "img": "img/gan30/9.webp",
+     "thumb": "img/gan30/9-t.webp",
+     "kind": "Материал",
+     "title": "Тактильно приятный",
+     "note": "Форма и покрытие корпуса."
+    },
+    {
+     "img": "img/gan30/10.webp",
+     "thumb": "img/gan30/10-t.webp",
+     "kind": "Надёжность",
+     "title": "Работает годами",
+     "note": "Ресурс и срок службы в цифрах."
+    },
+    {
+     "img": "img/gan30/11.webp",
+     "thumb": "img/gan30/11-t.webp",
+     "kind": "Совместимость",
+     "title": "Универсальная совместимость",
+     "note": "Телефоны, планшеты, консоли и наушники."
+    },
+    {
+     "img": "img/gan30/12.webp",
+     "thumb": "img/gan30/12-t.webp",
+     "kind": "Комплект",
+     "title": "Комплектация",
+     "note": "Адаптер, коробка и гарантийный талон."
+    }
+   ]
+  },
+  {
+   "id": "vacuum",
+   "title": "Вакуумная зарядка",
+   "short": "Вакуумная зарядка",
+   "lead": "Qi2 и вакуумное крепление. Двенадцать слайдов: от заглавной до комплектации.",
+   "cover": "img/vacuum/cover.webp",
+   "slides": [
+    {
+     "img": "img/vacuum/1.webp",
+     "thumb": "img/vacuum/1-t.webp",
+     "kind": "Заглавный слайд",
+     "title": "Беспроводная зарядка на вакуумном фиксаторе",
+     "note": "Название и два типа смартфонов в одном кадре."
+    },
+    {
+     "img": "img/vacuum/2.webp",
+     "thumb": "img/vacuum/2-t.webp",
+     "kind": "Сценарии",
+     "title": "Удобно везде",
+     "note": "Авто, дом и офис: три места использования."
+    },
+    {
+     "img": "img/vacuum/3.webp",
+     "thumb": "img/vacuum/3-t.webp",
+     "kind": "Ключевая особенность",
+     "title": "Мощный вакуумный фиксатор",
+     "note": "Нагрузка до 5 кг и держится на гладкой поверхности."
+    },
+    {
+     "img": "img/vacuum/4.webp",
+     "thumb": "img/vacuum/4-t.webp",
+     "kind": "Инструкция",
+     "title": "Как зафиксировать",
+     "note": "Три шага: приложить, повернуть регулятор, поставить смартфон."
+    },
+    {
+     "img": "img/vacuum/5.webp",
+     "thumb": "img/vacuum/5-t.webp",
+     "kind": "Зарядка",
+     "title": "Заряжай iPhone и Android",
+     "note": "Время зарядки и два смартфона рядом."
+    },
+    {
+     "img": "img/vacuum/6.webp",
+     "thumb": "img/vacuum/6-t.webp",
+     "kind": "Гарантия",
+     "title": "12 месяцев гарантии",
+     "note": "Талон, поддержка семь дней в неделю и онлайн."
+    },
+    {
+     "img": "img/vacuum/7.webp",
+     "thumb": "img/vacuum/7-t.webp",
+     "kind": "Совместимость",
+     "title": "Совместима со смартфонами",
+     "note": "Список брендов и моделей по группам."
+    },
+    {
+     "img": "img/vacuum/8.webp",
+     "thumb": "img/vacuum/8-t.webp",
+     "kind": "Аксессуар",
+     "title": "Магнитное кольцо",
+     "note": "Инструкция в трёх шагах для работы в чехле."
+    },
+    {
+     "img": "img/vacuum/9.webp",
+     "thumb": "img/vacuum/9-t.webp",
+     "kind": "Безопасность",
+     "title": "Безопасность на первом месте",
+     "note": "Устройство в разрезе: магнит, Qi2, защита от перегрева."
+    },
+    {
+     "img": "img/vacuum/10.webp",
+     "thumb": "img/vacuum/10-t.webp",
+     "kind": "Эргономика",
+     "title": "Настрой под себя",
+     "note": "Угол вращения, наклон и сценарий просмотра видео."
+    },
+    {
+     "img": "img/vacuum/11.webp",
+     "thumb": "img/vacuum/11-t.webp",
+     "kind": "Длина",
+     "title": "Достаточная длина",
+     "note": "Длина провода и ситуация на рабочем столе."
+    },
+    {
+     "img": "img/vacuum/12.webp",
+     "thumb": "img/vacuum/12-t.webp",
+     "kind": "Комплект",
+     "title": "Комплектация",
+     "note": "Станция, кабель, кольцо, салфетки и талон."
+    }
+   ]
+  },
+  {
+   "id": "zaryadka-typec",
+   "title": "Быстрая зарядка для Android",
+   "short": "Зарядка для Android",
+   "lead": "Блок с Type-C. Восемь слайдов: от заглавной до комплектации.",
+   "cover": "img/typec/cover.webp",
+   "slides": [
+    {
+     "img": "img/typec/1.webp",
+     "thumb": "img/typec/1-t.webp",
+     "kind": "Заглавный слайд",
+     "title": "Быстрая зарядка для Samsung и Android",
+     "note": "Название, 100% за 30 минут, Type-C и гарантия."
+    },
+    {
+     "img": "img/typec/2.webp",
+     "thumb": "img/typec/2-t.webp",
+     "kind": "Быстрая зарядка",
+     "title": "С разъёмом Type-C",
+     "note": "Схема подключения и скорость зарядки."
+    },
+    {
+     "img": "img/typec/3.webp",
+     "thumb": "img/typec/3-t.webp",
+     "kind": "Безопасность",
+     "title": "Снижает износ аккумулятора на 30%",
+     "note": "Блок в разрезе и три защиты."
+    },
+    {
+     "img": "img/typec/4.webp",
+     "thumb": "img/typec/4-t.webp",
+     "kind": "Поддержка",
+     "title": "Мы рядом",
+     "note": "Гарантия 12 месяцев и техническая поддержка."
+    },
+    {
+     "img": "img/typec/5.webp",
+     "thumb": "img/typec/5-t.webp",
+     "kind": "Совместимость",
+     "title": "Подойдёт к любому устройству",
+     "note": "iOS и Android, устройства вокруг товара."
+    },
+    {
+     "img": "img/typec/6.webp",
+     "thumb": "img/typec/6-t.webp",
+     "kind": "Размеры",
+     "title": "Компактный",
+     "note": "Три габарита на крупном ракурсе."
+    },
+    {
+     "img": "img/typec/7.webp",
+     "thumb": "img/typec/7-t.webp",
+     "kind": "Сценарии",
+     "title": "Практичен в любой обстановке",
+     "note": "Работа, дом и учёба."
+    },
+    {
+     "img": "img/typec/8.webp",
+     "thumb": "img/typec/8-t.webp",
+     "kind": "Комплектация",
+     "title": "Комплектация вашего устройства",
+     "note": "Блок питания и гарантийный талон."
+    }
+   ]
+  },
+  {
+   "id": "hoco-eq6",
+   "title": "Беспроводные наушники hoco EQ6",
+   "short": "Наушники hoco EQ6",
+   "lead": "Кейс с дисплеем и Bluetooth 5.3. Шесть слайдов: от заглавной до технологий.",
+   "cover": "img/hoco/cover.webp",
+   "slides": [
+    {
+     "img": "img/hoco/1.webp",
+     "thumb": "img/hoco/1-t.webp",
+     "kind": "Заглавный слайд",
+     "title": "Беспроводные наушники hoco EQ6",
+     "note": "Название, 7 часов работы и Bluetooth 5.3."
+    },
+    {
+     "img": "img/hoco/2.webp",
+     "thumb": "img/hoco/2-t.webp",
+     "kind": "Кейс",
+     "title": "Продуманный дизайн кейса",
+     "note": "Прозрачный корпус и светодиодный дисплей заряда."
+    },
+    {
+     "img": "img/hoco/3.webp",
+     "thumb": "img/hoco/3-t.webp",
+     "kind": "Время работы",
+     "title": "Длительное время работы",
+     "note": "Три показателя автономности и игровой сценарий."
+    },
+    {
+     "img": "img/hoco/4.webp",
+     "thumb": "img/hoco/4-t.webp",
+     "kind": "Управление",
+     "title": "Сенсорное управление",
+     "note": "Четыре жеста и действия, которые они запускают."
+    },
+    {
+     "img": "img/hoco/5.webp",
+     "thumb": "img/hoco/5-t.webp",
+     "kind": "Звук",
+     "title": "Потрясное звучание",
+     "note": "Акцент на глубине и детализации звука."
+    },
+    {
+     "img": "img/hoco/6.webp",
+     "thumb": "img/hoco/6-t.webp",
+     "kind": "Технологии",
+     "title": "Непрерывные и скоростные",
+     "note": "Bluetooth 5.3: задержка, дистанция и совместимость."
+    }
+   ],
+   "more": true
+  },
+  {
+   "id": "strap-2in1",
+   "title": "Ремешок-зарядка 2 в 1",
+   "short": "Ремешок-зарядка",
+   "lead": "Кабель на шее. Восемь слайдов: от заглавной до фиксатора.",
+   "more": true,
+   "cover": "img/strap/cover.webp",
+   "slides": [
+    {
+     "img": "img/strap/1.webp",
+     "thumb": "img/strap/1-t.webp",
+     "kind": "Заглавный слайд",
+     "title": "Ремешок-зарядка 2 в 1",
+     "note": "Название, металлическое крепление и разъём в увеличении."
+    },
+    {
+     "img": "img/strap/2.webp",
+     "thumb": "img/strap/2-t.webp",
+     "kind": "Сценарии",
+     "title": "Подходит под любой случай",
+     "note": "Два сценария на прогулке и длина кабеля 1,2 метра."
+    },
+    {
+     "img": "img/strap/3.webp",
+     "thumb": "img/strap/3-t.webp",
+     "kind": "Быстрая зарядка",
+     "title": "Которая всегда с тобой",
+     "note": "50% за 30 минут, Power Delivery и Type-C."
+    },
+    {
+     "img": "img/strap/4.webp",
+     "thumb": "img/strap/4-t.webp",
+     "kind": "Сценарии",
+     "title": "Удобно даже на работе",
+     "note": "Два кадра в офисе."
+    },
+    {
+     "img": "img/strap/5.webp",
+     "thumb": "img/strap/5-t.webp",
+     "kind": "Сравнение",
+     "title": "Удобнее, чем искать кабель в сумке",
+     "note": "Ремешок против кабеля в сумке."
+    },
+    {
+     "img": "img/strap/6.webp",
+     "thumb": "img/strap/6-t.webp",
+     "kind": "Сценарии",
+     "title": "Для любых прогулок",
+     "note": "Крепление и плетение как преимущества."
+    },
+    {
+     "img": "img/strap/7.webp",
+     "thumb": "img/strap/7-t.webp",
+     "kind": "Совместимость",
+     "title": "Универсально",
+     "note": "iPhone от 15 модели и Android, чехлы, с которыми работает."
+    },
+    {
+     "img": "img/strap/8.webp",
+     "thumb": "img/strap/8-t.webp",
+     "kind": "Использование",
+     "title": "Удобный фиксатор",
+     "note": "Три шага: нажать, повернуть, снять."
+    }
+   ]
+  },
+  {
+   "id": "cable-3in1",
+   "title": "Кабель 3 в 1 Premium",
+   "short": "Кабель 3 в 1",
+   "lead": "Два Type-C и Lightning. Одиннадцать слайдов: от заглавной до преимуществ.",
+   "more": true,
+   "cover": "img/cable3/cover.webp",
+   "slides": [
+    {
+     "img": "img/cable3/1.webp",
+     "thumb": "img/cable3/1-t.webp",
+     "kind": "Заглавный слайд",
+     "title": "Кабель 3в1 Premium",
+     "note": "Два Type-C и Lightning, USB для блока."
+    },
+    {
+     "img": "img/cable3/2.webp",
+     "thumb": "img/cable3/2-t.webp",
+     "kind": "Сценарии",
+     "title": "Три устройства, один кабель",
+     "note": "Одновременная зарядка трёх смартфонов."
+    },
+    {
+     "img": "img/cable3/3.webp",
+     "thumb": "img/cable3/3-t.webp",
+     "kind": "Сценарии",
+     "title": "Практичен в любой обстановке",
+     "note": "Два сценария: дома и в машине."
+    },
+    {
+     "img": "img/cable3/4.webp",
+     "thumb": "img/cable3/4-t.webp",
+     "kind": "Материалы",
+     "title": "Карбоновый дизайн",
+     "note": "Карбон, стойкость и гибкость, ресурс до 60 000 изгибов."
+    },
+    {
+     "img": "img/cable3/5.webp",
+     "thumb": "img/cable3/5-t.webp",
+     "kind": "Материалы",
+     "title": "Износостойкое нейлоновое плетение",
+     "note": "Крупный план оплётки."
+    },
+    {
+     "img": "img/cable3/6.webp",
+     "thumb": "img/cable3/6-t.webp",
+     "kind": "Безопасность",
+     "title": "Безопасен: чип C94IP-E75",
+     "note": "Конденсатор от скачков напряжения и предохранитель от замыканий."
+    },
+    {
+     "img": "img/cable3/7.webp",
+     "thumb": "img/cable3/7-t.webp",
+     "kind": "Гарантия",
+     "title": "Гарантия 12 месяцев",
+     "note": "Обслуживание в РФ и СНГ, связь 7 дней в неделю."
+    },
+    {
+     "img": "img/cable3/8.webp",
+     "thumb": "img/cable3/8-t.webp",
+     "kind": "Размеры",
+     "title": "Удобный: длина 120 см",
+     "note": "100 см основной кабель и 20 см разъёмы."
+    },
+    {
+     "img": "img/cable3/9.webp",
+     "thumb": "img/cable3/9-t.webp",
+     "kind": "Разъёмы",
+     "title": "Три разъёма для трёх устройств",
+     "note": "USB, Lightning и Type-C с подсказками по моделям."
+    },
+    {
+     "img": "img/cable3/10.webp",
+     "thumb": "img/cable3/10-t.webp",
+     "kind": "Комплектация",
+     "title": "Фиксатор кабеля в комплекте",
+     "note": "Липучка для аккуратной укладки."
+    },
+    {
+     "img": "img/cable3/11.webp",
+     "thumb": "img/cable3/11-t.webp",
+     "kind": "Итоговый слайд",
+     "title": "Все преимущества на одном слайде",
+     "note": "Шесть блоков: совместимость, чип, фиксация, сценарии, прочность, длина."
+    }
+   ]
+  },
+  {
+   "id": "cable-spiral-4in1",
+   "title": "Пружинный кабель 4 в 1",
+   "short": "Кабель 4 в 1",
+   "lead": "Растягивается от 45 до 150 см. Семь слайдов: от заглавной до итогового.",
+   "more": true,
+   "cover": "img/spiral/cover.webp",
+   "slides": [
+    {
+     "img": "img/spiral/1.webp",
+     "thumb": "img/spiral/1-t.webp",
+     "kind": "Заглавный слайд",
+     "title": "Кабель 4в1 для всех устройств",
+     "note": "Название, разъёмы Type-C, USB, Lightning и пружинный кабель."
+    },
+    {
+     "img": "img/spiral/2.webp",
+     "thumb": "img/spiral/2-t.webp",
+     "kind": "Материалы",
+     "title": "Металлические штекеры",
+     "note": "Прочные штекеры и ресурс более 10 000 защёлкиваний."
+    },
+    {
+     "img": "img/spiral/3.webp",
+     "thumb": "img/spiral/3-t.webp",
+     "kind": "Особенность",
+     "title": "Растягивается: мягкая пружина",
+     "note": "Длина от 45 до 150 см."
+    },
+    {
+     "img": "img/spiral/4.webp",
+     "thumb": "img/spiral/4-t.webp",
+     "kind": "Материалы",
+     "title": "Надёжный кабель",
+     "note": "Термостойкость, толстая оплётка и мягкая поверхность."
+    },
+    {
+     "img": "img/spiral/5.webp",
+     "thumb": "img/spiral/5-t.webp",
+     "kind": "Сценарии",
+     "title": "Удобно использовать в поездках",
+     "note": "Три сценария в автомобиле."
+    },
+    {
+     "img": "img/spiral/6.webp",
+     "thumb": "img/spiral/6-t.webp",
+     "kind": "Совместимость",
+     "title": "Универсальный для ваших устройств",
+     "note": "Телефоны, планшеты, консоли и аксессуары."
+    },
+    {
+     "img": "img/spiral/7.webp",
+     "thumb": "img/spiral/7-t.webp",
+     "kind": "Итоговый слайд",
+     "title": "Один универсальный вместо четырёх обычных",
+     "note": "Какие устройства и блоки подходят к двум разъёмам."
+    }
+   ]
+  }
+ ],
+ "slides": {
+  "title": "Заглавные слайды",
+  "items": [
+   {
+    "img": "^assets/zag/1.webp",
+    "title": "Зарядка 3в1 беспроводная, тёмная заглавка"
+   },
+   {
+    "img": "^assets/zag/2.webp",
+    "title": "Мощная зарядка с технологией GaN, 30 Вт"
+   },
+   {
+    "img": "^assets/zag/3.webp",
+    "title": "Кабель для iPhone, быстрая зарядка"
+   },
+   {
+    "img": "^assets/zag/4.webp",
+    "title": "Зарядка 3 в 1 беспроводная: смартфон, часы, наушники"
+   },
+   {
+    "img": "^assets/zag/5.webp",
+    "title": "Зарядка в автомобиль 52 Вт, Type-C и USB"
+   }
+  ]
+ },
+ "rich": {
+  "title": "Рич-контент",
+  "items": [
+   {
+    "title": "Зарядка 3в1: порядок на столе",
+    "note": "Длинный макет: сценарии, сравнение с альтернативами, история бренда.",
+    "img": "img/rich/1.webp",
+    "lq": "img/rich/1-lq.webp",
+    "cover": "img/rich/1-cover.webp",
+    "w": 1080,
+    "h": 5400
+   },
+   {
+    "title": "Беспроводная зарядка 3в1",
+    "note": "Длинный макет: сценарии дома и в офисе, проверка часов, сравнение, поддержка.",
+    "img": "img/rich/2.webp",
+    "lq": "img/rich/2-lq.webp",
+    "cover": "img/rich/2-cover.webp",
+    "w": 1080,
+    "h": 6750
+   },
+   {
+    "title": "Проводные наушники",
+    "note": "Длинный макет: сценарии, надёжность, сравнение с аналогами, о бренде.",
+    "img": "img/rich/3.webp",
+    "lq": "img/rich/3-lq.webp",
+    "cover": "img/rich/3-cover.webp",
+    "w": 1080,
+    "h": 6750
+   },
+   {
+    "title": "Магнитный кабель",
+    "note": "Макет из четырёх блоков: касание, магнит, поворот и изгиб, быстрая зарядка.",
+    "img": "img/rich/4.webp",
+    "lq": "img/rich/4-lq.webp",
+    "cover": "img/rich/4-cover.webp",
+    "w": 1080,
+    "h": 2700
+   },
+   {
+    "title": "Силиконовый кабель",
+    "note": "Длинный макет: цвета, фактура, сценарии использования.",
+    "img": "img/rich/5.webp",
+    "lq": "img/rich/5-lq.webp",
+    "cover": "img/rich/5-cover.webp",
+    "w": 1080,
+    "h": 5070
+   }
+  ]
+ }
+}
