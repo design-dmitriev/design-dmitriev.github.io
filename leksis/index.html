@@ -323,6 +323,29 @@ h3{font-size:24px}
 #prefs20 label:has(:checked){background:#503321;border-color:#ff9958}
 #quiz .tech20{color:#f4dfce;font-size:16px;max-width:68ch}
 @media(max-width:420px){.location .places{font-size:14px;column-gap:6px}.location{gap:5px}.location svg{width:16px}.places span:first-child{white-space:normal;text-wrap:balance}.places span+span:before{margin-right:6px}}
+
+.ticker a{flex:none;padding:14px 2vw;gap:4vw}
+.ticker a:before{display:none}
+.ticker a span{display:flex;align-items:center;gap:16px}
+.ticker img{width:92px;height:68px;border-radius:12px;object-fit:cover;object-position:center 68%}
+.options.gift21{grid-template-columns:repeat(2,minmax(0,1fr));gap:20px}
+.options.gift21 label{display:grid;grid-template-columns:auto 1fr;gap:16px 10px;padding:8px 8px 18px;border-radius:16px;align-content:start;overflow:hidden}
+.gift21 img{grid-column:1/-1;width:100%;aspect-ratio:2.5;object-fit:cover;object-position:50% 70%;border-radius:10px}
+.gift21 label+label img,.ticker span+span img{object-position:44% 51%}
+.gift21 input{margin-left:10px}
+.gift21 span{font-size:20px;line-height:1.3}
+.gift21 label:focus-within{outline:2px solid #ffac76;outline-offset:2px}
+@media(max-width:680px){
+.options.gift21{grid-template-columns:1fr;gap:12px}
+.options.gift21 label{grid-template-columns:30% 1fr auto;gap:10px;padding:8px;align-items:center}
+.gift21 img{grid-column:1;grid-row:1;aspect-ratio:1}
+.gift21 span{font-size:16px;grid-column:2;grid-row:1;overflow-wrap:anywhere}
+.gift21 input{grid-column:3;grid-row:1;margin:0 3px 0 0}
+.ticker a{animation:none;flex-direction:column;align-items:stretch;width:100%;padding:16px 4%;gap:12px;white-space:normal;font-size:16px;text-align:left}
+.ticker a+a{display:none}
+.ticker img{width:76px;height:60px;flex:none}
+}
+@media(prefers-reduced-motion:reduce){.ticker a{width:100%;white-space:normal;font-size:16px;text-align:left}}
 </style><meta content="noindex,nofollow" name="robots"/></head>
 <body id="top">
 <svg style="display:none" xmlns="http://www.w3.org/2000/svg"><defs>
@@ -574,7 +597,7 @@ function quiz(){
       options[2]=scale.map((v,i)=>(i?scale[i-1]+'–':'До ')+v+' тыс. ₽').concat('От '+scale.at(-1)+' тыс. ₽','Пока не определился');
     }
     body=`${step===4?'<p class="tech20">Если техники ещё нет, подберём её у партнёров и встроим в кухню. Доступные бренды — Gorenje, Midea, MAUNFELD, Bosch и Haier. Наличие модели уточним при заказе.</p>':''}${step===2?'<small>Кухня '+answers[1].toLowerCase()+'. Выберите желаемую сумму. Это ориентир для дизайнера, точную стоимость определят после согласования комплектации.</small>':''}
-    <div role="radiogroup" aria-labelledby="questionTitle" class="options ${step===0?'styles':''}">${options[step].map((o,i)=>`<label><input type="radio" name="choice" value="${i}" ${answers[step]===o?'checked':''}>${step===0?`<img src="${photo('style'+i)}" alt="">`:''}<span>${o}</span></label>`).join('')}</div>`;
+    <div role="radiogroup" aria-labelledby="questionTitle" class="options ${step===0?'styles':step===5?'gift21':''}">${options[step].map((o,i)=>`<label><input type="radio" name="choice" value="${i}" ${answers[step]===o?'checked':''}>${step===0?`<img src="${photo('style'+i)}" alt="">`:step===5?`<img src="${photo([3,1][i])}" alt="">`:''}<span>${o}</span></label>`).join('')}</div>`;
   }
   if(step===4)body+='<div id="prefs20" '+(!answers[4]||answers[4]===options[4][2]?'hidden':'')+'>'+choices20('Какие приборы подобрать? (необязательно)',devices20)+choices20('Предпочтения по брендам (необязательно)',brands20)+'</div>';
   box.innerHTML=`<div><h3 tabindex="-1" id="questionTitle">${questions[step]}</h3>${body}
@@ -707,6 +730,9 @@ document.querySelectorAll('.watch').forEach(button=>button.onclick=()=>{
  $('#modalTitle').textContent=label;
  $('.film20 a').href=link.href;
  $('.film20 iframe').src='https://vkvideo.ru/video_ext.php?oid=-160000574&id='+button.dataset.clip+'&autoplay=1';
+});
+document.querySelectorAll('.ticker a').forEach(a=>{
+ a.innerHTML=options[5].map((t,i)=>`<span><img src="${photo([3,1][i])}" alt="">${t}</span>`).join('');
 });
 </script></body></html>
 <!-- Copyright 2018 The Manrope Project Authors (https://github.com/googlefonts/manrope)
