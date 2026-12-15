@@ -702,6 +702,14 @@ main :is(.cta,.border),#works .center .under,#materials .under,#filter button,#s
 #reviews #vids .clip{background:#242629}
 #about h2{text-wrap:balance}
 @media(max-width:760px){#reviewsTitle a{font-size:clamp(22px,6.6vw,28px);gap:10px}#reviewsTitle img.vk32{width:32px;height:32px}#reviews #quote article{padding:18px}}
+</style><style>
+.hero .cover video{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:center 51%;opacity:0;transition:opacity .55s}
+.hero .cover video.ready{opacity:1}
+#reviews #reviewNav,#reviews #filmNav30,#reviews #vids .clip>a,#reviews #vids .watch span,#reviews #vids .watch:hover span{display:none!important}
+#reviews .review-foot{justify-content:center}
+#reviews #vids .clip{overflow:hidden;border-radius:16px}
+#reviews #vids .clip iframe{height:100%}
+@media(prefers-reduced-motion:no-preference){#quote article,#vids .visible30{animation:review34 .65s ease both}@keyframes review34{from{opacity:0}to{opacity:1}}}
 </style></head>
 <body id="top">
 <svg style="display:none" xmlns="http://www.w3.org/2000/svg"><defs>
@@ -725,9 +733,7 @@ main :is(.cta,.border),#works .center .under,#materials .under,#filter button,#s
 <p>Спроектируем и установим кухню по вашим размерам. Подберём и встроим <a href="#tech" style="color:#ffb786;font-weight:700">технику от партнёров</a> — Gorenje, Midea, MAUNFELD, Bosch и Haier.</p>
 <a class="cta" href="#quiz">Рассчитать стоимость · С подарком</a>
 </div>
-<div class="wrap herofoot"><div class="controls" id="heroNav"></div>
-<button aria-live="polite" id="project"></button></div>
-</section>
+<div class="wrap herofoot"></div></section>
 <section aria-labelledby="quizTitle" id="quiz"><div class="wrap quiz-inner">
 <h2 id="quizTitle"><span>Расчёт стоимости</span> кухни</h2>
 <div class="quiz-line"><p>Заявка за минуту. Выберите стиль кухни, укажите размеры и бюджет. Затем выберите технику и подарок.</p><small id="stage"></small></div>
@@ -848,12 +854,19 @@ function slider(root,n,render,area){
   move(0);return move;
 }
 const featured=[0,4,13];
-slider($('#heroNav'),featured.length,i=>{
-  let id=featured[i], [title,images]=projects[id];
-  if($('.cover img').getAttribute('src')!==photo(images[0]))$('.cover').innerHTML=`<img alt="${title}" src="${photo(images[0])}">`;
-  $('#project').textContent=title;
-  $('#project').onclick=()=>openProject(id);
-},$('.hero'));
+const bg34=document.createElement('video');
+bg34.muted=true;bg34.loop=true;bg34.playsInline=true;bg34.setAttribute('muted','');bg34.setAttribute('aria-hidden','true');
+$('.cover').append(bg34);
+bg34.onplaying=()=>bg34.classList.add('ready');
+const reduce34=matchMedia('(prefers-reduced-motion: reduce)');
+let seen34=false;
+function sync34(){
+ if(!seen34||document.hidden||reduce34.matches){bg34.pause();return}
+ if(!bg34.src)bg34.src='hero34.mp4';
+ bg34.play().catch(()=>{});
+}
+new IntersectionObserver(([e])=>{seen34=e.isIntersecting;sync34()}).observe($('.hero'));
+document.addEventListener('visibilitychange',sync34);reduce34.addEventListener('change',sync34);
 function focus22(id){
  const [title,photos]=projects[id];
  $('#price22').dataset.calc=id;
@@ -975,6 +988,19 @@ for(const nav of [$('#reviewNav'),$('#filmNav30')]){
  nav.addEventListener('keydown',e=>{
  if(e.key==='ArrowRight'||e.key==='ArrowLeft'){e.preventDefault();nav.querySelector(e.key==='ArrowRight'?'.next':'.prev').click()}
  });
+}
+let wait34=0;
+rev30.addEventListener('pointerdown',()=>wait34=Date.now()+15000);
+for(const el of [$('#quote'),$('#vids')]){
+ el.tabIndex=0;
+ const nav=el.id==='quote'?$('#reviewNav'):$('#filmNav30');
+ el.onkeydown=e=>{if(['ArrowRight','ArrowLeft'].includes(e.key)){e.preventDefault();nav.querySelector(e.key==='ArrowRight'?'.next':'.prev').click()}};
+ setInterval(()=>{
+ if(document.hidden||reduce34.matches||Date.now()<wait34||el.contains(document.activeElement)||document.querySelector('dialog[open]')||el.id==='vids'&&!small30.matches||matchMedia('(hover:hover)').matches&&el.matches(':hover'))return;
+ const box=el.getBoundingClientRect();
+ if(!box.height||box.bottom<80||box.top>innerHeight-80)return;
+ nav.querySelector('.next').click()
+ },el.id==='quote'?14000:9000)
 }
 const questions=['Выберите стиль вашей будущей кухни','Укажите общую длину кухни в погонных метрах','Сколько вы хотите потратить на кухню?','Что для вас важнее при выборе кухни?','Нужна ли помощь с подбором техники?','Выберите подарок','Оставьте свои контакты'];
 const options=[
