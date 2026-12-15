@@ -675,7 +675,7 @@ main :is(.cta,.border),#works .center .under,#materials .under,#filter button,#s
 #films31{margin:24px 0}
 .row31{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:var(--gap27)}
 .row31 article{background:#28292c;border-radius:16px;overflow:hidden}
-.movie31{display:grid;place-items:end center;position:relative;aspect-ratio:9/16;background:linear-gradient(145deg,#413730,#202124);padding:12px}
+.movie31{display:grid;place-items:end center;position:relative;aspect-ratio:4/5;background:linear-gradient(145deg,#413730,#202124);padding:12px}
 .movie31 iframe{position:absolute;inset:0;border:none;width:100%;height:100%;pointer-events:none}
 .movie31 span{position:relative;font-size:14px;background:#151515e6;border-radius:16px;padding:8px 12px}
 .photo31{padding:12px;display:block;line-height:1.35}
@@ -746,16 +746,13 @@ main :is(.cta,.border),#works .center .under,#materials .under,#filter button,#s
  #questions .q5{grid-template-columns:1fr}
 }
 </style><style>
-#questions .tiles35 button:has(img){aspect-ratio:auto;min-height:0;justify-content:flex-start}
-#questions .tiles35 button:has(img):before{display:none}
-#questions .tiles35 button:has(img) span{position:static;margin:0;padding:16px}
-#questions .tiles35 img,#grid .item img,#stage22 button:not(.round) img,#stage22 #zoom22 img,#thumb22 button img,#tech #oven26,#materials img,#about img{display:block;position:static;width:100%;height:auto;min-height:0;max-height:none;aspect-ratio:auto;object-fit:contain;transform:none;z-index:auto}
-#grid .item div{aspect-ratio:auto;width:100%;height:auto}
-#grid .item{justify-content:flex-start}
-#stage22,#thumb22{align-items:center}
-#stage22 button:not(.round),#thumb22 button{height:auto;aspect-ratio:auto;background:transparent}
-.ticker img{width:auto;height:68px;object-fit:contain}
-@media(max-width:760px){#questions .tiles35 button:has(img) span{padding:12px}}
+#grid .item img,#stage22 button:not(.round) img,#stage22 #zoom22 img,#thumb22 button img,#questions .tiles35 img,#materials img,#about img,#tech #oven26{object-fit:cover;object-position:center}
+#grid .item:hover img{transform:none}
+#about img{object-position:center 30%}
+#reviews #vids .frame40{position:relative;overflow:hidden;width:100%;aspect-ratio:3/4}
+@media(max-width:760px){#reviews #vids .frame40{aspect-ratio:9/14}}
+#reviews #vids .clip .frame40 iframe,.movie31 iframe{position:absolute;inset:50% auto auto 50%;transform:translate(-50%,-50%);width:100%;height:auto;aspect-ratio:9/16;border:none}
+.movie31{overflow:hidden}
 </style><style>
 #reviews #vids .clip>a.source37{display:flex!important;min-height:44px;background:transparent;color:#a7cef7;font-weight:500;align-items:center;justify-content:center;font-size:16px}
 #reviews #vids .clip>a.source37:hover{color:white;background:#30343a}
@@ -1298,7 +1295,7 @@ function mount35(card,i){
  source.href='https://vk.ru/clip-160000574_'+button.dataset.clip+'?c=1';
  source.className='source37';source.textContent='Открыть в ВК';
  source.setAttribute('aria-label','Открыть видеоотзыв '+(i+1)+' в ВК');
- button.replaceWith(frame);
+ const window40=document.createElement('div');window40.className='frame40';button.replaceWith(window40);window40.append(frame);
 }
 function prepare35(){clips35.forEach(mount35)}
 if(document.readyState==='complete')prepare35();else addEventListener('load',prepare35,{once:true});
