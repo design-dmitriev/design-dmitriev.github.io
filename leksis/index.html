@@ -603,6 +603,24 @@ header .bar .phone{font-size:14px}
 #questions .styles label span{font-size:clamp(14px,4vw,16px)}
 }
 @media(max-width:350px){#tech .list28 li{font-size:14px}}
+</style><style>
+header .bar,#steps,#tech,li+li,details,#steps details,.bottom{border:none}
+.under,a{text-decoration:none}
+.controls .track{display:none!important}
+.controls strong:after{content:" из ";font-weight:400}
+.controls>span{gap:4px}
+#steps li+li{padding-top:0}
+#materials details,#steps details{background:#28292c;margin:8px 0;padding:0 16px;border-radius:14px}
+#steps details{padding:14px 16px}
+#materials details[open]{padding-bottom:16px}
+#prefs20[hidden]{display:none}
+#prefs20 .extra29{display:grid;gap:6px;border:0;padding:0;max-width:480px;cursor:auto}
+#prefs20 #extra29{width:100%;height:48px;margin:0;padding:10px 12px;border:1px solid #878787;border-radius:12px;font:inherit;font-size:16px;color:#fff;background:#303135}
+#extra29::placeholder{color:#c8c8c8}
+#summary29{overflow-wrap:anywhere}
+#questions:has(#prefs20:not([hidden])){overflow:visible}
+#prefs20:not([hidden])+.actions{position:sticky;bottom:0;padding:10px 0 max(10px,env(safe-area-inset-bottom));background:#242529;z-index:2}
+#prefs20 input{scroll-margin-bottom:100px}
 </style></head>
 <body id="top">
 <svg style="display:none" xmlns="http://www.w3.org/2000/svg"><defs>
@@ -843,7 +861,7 @@ const questions=['Выберите стиль вашей будущей кухн
 const options=[
  ['Классическая кухня','Современная кухня','Кухня в скандинавском стиле','Кухня для загородного дома'],
  ['До 3 метров','3–4 метра','4–5 метров','5–6 метров','Более 6 метров'],[],
- ['Уложиться в бюджет','Красивый современный дизайн','Удобство и функциональность','Оптимальный баланс цены и качества'],['Подобрать полный комплект','Подобрать отдельные приборы','Техника уже есть','Нужна консультация'],['Скидка на столешницу из камня','Скидка на встраиваемую технику']
+ ['Уложиться в бюджет','Красивый современный дизайн','Удобство и функциональность','Оптимальный баланс цены и качества'],['Подобрать полный комплект','Подобрать отдельные приборы','Подбор не нужен','Нужна консультация'],['Скидка на столешницу из камня','Скидка на встраиваемую технику']
 ];
 
 options.splice(2,1);
@@ -853,7 +871,7 @@ const logo27=x=>'<img class="brand27" src="'+marks27[x]+'" alt="'+x+'">';
 document.querySelectorAll('.brands25 b').forEach(el=>el.innerHTML=logo27(el.textContent));
 const brands20=['Gorenje','Midea','MAUNFELD','Bosch','Haier'];
 const devices20=['Холодильник','Варочная панель','Духовой шкаф','Вытяжка','Посудомоечная машина','Микроволновая печь'];
-const picked20=new Set();
+const picked20=new Set();let extra29='';
 const icon28=x=>'<svg aria-hidden="true" viewBox="0 0 32 32" class="device28"><path d="'+[
 'M8 2h16v28H8z M8 18h16 M12 11v4 M12 21v3',
 'M3 3h26v26H3z M6 10a4 4 0 1 0 8 0a4 4 0 1 0-8 0 M18 10a4 4 0 1 0 8 0a4 4 0 1 0-8 0 M6 22a4 4 0 1 0 8 0a4 4 0 1 0-8 0 M18 22a4 4 0 1 0 8 0a4 4 0 1 0-8 0',
@@ -880,24 +898,39 @@ function transitionTo(n){
   if(innerWidth<=900){box.scrollIntoView({block:'start',behavior:'instant'})}else if($('#quiz').getBoundingClientRect().top<65||box.getBoundingClientRect().bottom>innerHeight)$('#quiz').scrollIntoView();
 }
 function quiz(){
-  const summary=[selected,...answers.map((a,i)=>i===2?'Желаемый бюджет — '+a:a),...picked20].filter(Boolean).join(' · ');
+  const summary=[selected,...answers.map((a,i)=>i===2?'Желаемый бюджет — '+a:a),...picked20,extra29.trim()].filter(Boolean).join(' · ');
   $('#progress').value=step+1;
   $('#stage').textContent=`Шаг ${step+1} из 7`;
   let body='';
   if(step===6){
     body=`<form id="request"><p>Проверьте выбранную комплектацию.</p>
-    <details><summary>Ваши ответы</summary>${summary}</details>
-    <label>Ваш телефон<input type="tel" autocomplete="tel" placeholder="+7 (___) ___-__-__" required maxlength="22"></label>
+    <details><summary>Ваши ответы</summary><span id="summary29"></span></details>
+    <label>Ваш телефон<input type="tel" autocomplete="tel" placeholder="+7 (900) 123 45 67" required maxlength="22"></label>
     <small>Демо. Телефон не сохраняется и не отправляется.</small></form>`;
   }else{
     body=`${step===4?'<p class="tech20">Если техники ещё нет, подберём её у партнёров и встроим в кухню. Доступные бренды — Gorenje, Midea, MAUNFELD, Bosch и Haier. Наличие модели уточним при заказе.</p>':''}${step===2?'<small>Выберите желаемую сумму. Это ориентир для дизайнера, точную стоимость определят после согласования комплектации.</small>':''}
     <div role="radiogroup" aria-labelledby="questionTitle" class="options ${step===0?'styles':step===5?'gift21':''}">${options[step].map((o,i)=>`<label><input type="radio" name="choice" value="${i}" ${answers[step]===o?'checked':''}>${step===0?`<img src="${photo('style'+i)}" alt="">`:step===5?`<img src="${photo([3,1][i])}" alt="">`:''}<span>${o}</span></label>`).join('')}</div>`;
   }
-  if(step===4)body+='<div id="prefs20" '+(!answers[4]||answers[4]===options[4][2]?'hidden':'')+'>'+choices20('Какие приборы подобрать? (необязательно)',devices20)+choices20('Предпочтения по брендам (необязательно)',brands20)+'</div>';
+  if(step===4)body+='<div id="prefs20" '+(![0,1].includes(options[4].indexOf(answers[4]))?'hidden':'')+'>'+choices20('Какие приборы нужны?',devices20)+'<label class="extra29">Другой прибор<input id="extra29" type="text" maxlength="90" autocomplete="off" placeholder="Например, встроенная кофемашина"></label>'+choices20('Предпочтения по брендам (необязательно)',brands20)+'</div>';
   box.innerHTML=`<div><h3 tabindex="-1" id="questionTitle">${questions[step]}</h3>${body}
   <div class="actions"><button id="back" class="border" ${step?'':'disabled'}>Назад</button>
   ${step===6?'<button class="cta" form="request" id="finish">Проверить заявку</button>':`<button id="next" class="cta" ${answers[step]?'':'disabled'}>Далее</button>`}</div></div>`;
-  if(step===4)$('#prefs20').onchange=e=>{if(e.target.checked)picked20.add(e.target.value);else picked20.delete(e.target.value)};
+  if(step===6)$('#summary29').textContent=summary;
+  if(step===4){
+    const prefs=$('#prefs20'),extra=$('#extra29');
+    extra.value=extra29;
+    extra.oninput=()=>extra29=extra.value;
+    prefs.onchange=e=>{
+      const el=e.target;
+      if(el.type!=='checkbox')return;
+      if(el.checked)picked20.add(el.value);else picked20.delete(el.value);
+      if(devices20.includes(el.value)){
+        const index=devices20.every(x=>picked20.has(x))?0:1;
+        answers[4]=options[4][index];
+        box.querySelectorAll('.options input')[index].checked=true;
+      }
+    };
+  }
   $('#back').onclick=()=>transitionTo(step-1);
   if(step===6){
     const tel=$('#request input[type=tel]');
@@ -922,20 +955,32 @@ function quiz(){
       const answer=options[step][e.target.value];
       
       answers[step]=answer;next.disabled=false;
-      if(step===4){const own=answer===options[4][2];$('#prefs20').hidden=own;if(own){picked20.clear();$('#prefs20').querySelectorAll('input').forEach(x=>x.checked=false)}return}
+      if(step===4){
+        const mode=options[4].indexOf(answer),prefs=$('#prefs20');
+        prefs.hidden=mode>=2;
+        if(mode>=2){
+          picked20.clear();extra29='';$('#extra29').value='';
+          prefs.querySelectorAll('input[type=checkbox]').forEach(x=>x.checked=false);
+        }else{
+          devices20.forEach(d=>mode===0?picked20.add(d):picked20.delete(d));
+          prefs.querySelectorAll('input[type=checkbox]').forEach(x=>x.checked=picked20.has(x.value));
+          if(!keyboardMode&&prefs.getBoundingClientRect().top>innerHeight-130)prefs.scrollIntoView({block:'start'});
+          return;
+        }
+      }
       if(e.target.matches(':focus-visible')&&keyboardMode)return;
-      autoTimer=setTimeout(()=>transitionTo(step+1),430);
+      autoTimer=setTimeout(()=>transitionTo(step+1),280);
     };
   }
 }
 let keyboardMode=false;
 document.addEventListener('keydown',()=>keyboardMode=true);
 document.addEventListener('pointerdown',()=>keyboardMode=false);
-function start(name){clearTimeout(autoTimer);selected=name;picked20.clear();answers=[];step=0;phoneDraft='';quiz()}
+function start(name){clearTimeout(autoTimer);selected=name;extra29='';picked20.clear();answers=[];step=0;phoneDraft='';quiz()}
 quiz();
 const privacy='Формы работают в тестовом режиме. Данные не отправляются и не сохраняются.';
 function lead(subject,context=''){
- show('<form autocomplete="off" class="sheet" id="meet19"><h2 id="modalTitle"></h2><p></p><label>Имя<input required pattern=".*[^ ].*" maxlength="70"></label><label>Телефон<input type="tel" required placeholder="+7 (___) ___-__-__"></label><label>Что планируете изготовить?</label><details id="select19"><summary>Выберите мебель</summary></details><small role="alert"></small><button class="cta">Проверить заявку</button><p>Демо. Заявка не отправляется.</p></form>');
+ show('<form autocomplete="off" class="sheet" id="meet19"><h2 id="modalTitle"></h2><p></p><label>Имя<input required pattern=".*[^ ].*" maxlength="70"></label><label>Телефон<input type="tel" required placeholder="+7 (900) 123 45 67"></label><label>Что планируете изготовить?</label><details id="select19"><summary>Выберите мебель</summary></details><small role="alert"></small><button class="cta">Проверить заявку</button><p>Демо. Заявка не отправляется.</p></form>');
  const f=$('#meet19'),picker=$('#select19'),summary=picker.querySelector('summary');
  $('#modalTitle').textContent=subject.includes('замер')?'Замер с руководителем компании':subject;
  f.querySelector('p').textContent=context;
