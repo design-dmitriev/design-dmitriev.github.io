@@ -621,6 +621,56 @@ header .bar,#steps,#tech,li+li,details,#steps details,.bottom{border:none}
 #questions:has(#prefs20:not([hidden])){overflow:visible}
 #prefs20:not([hidden])+.actions{position:sticky;bottom:0;padding:10px 0 max(10px,env(safe-area-inset-bottom));background:#242529;z-index:2}
 #prefs20 input{scroll-margin-bottom:100px}
+</style><style>
+:root{--surface30:16px;--button30:12px}
+body :is(.cta,.border,.calc22,#filter button,#switch22 button,.item .under,#materials .under,#works .center .under,#reviews .review-foot .under,#questions .options label,#questions .styles img,#prefs20 label,.brands25 b,#select19 summary,#select19 button,#meet19 input,#request input[type=tel]){border-radius:var(--button30)}
+body :is(#quote article,#vids .clip,#stage22 button:not(.round),#grid .item div,#materials img,#about img,#tech #oven26,dialog,.options.gift21 label){border-radius:var(--surface30)}
+#reviews .review-head{margin:0 0 24px}
+#reviews .review-head h2{margin:0}
+#reviews .review-foot{margin:20px 0 0;gap:12px}
+#reviews .review-foot .under,#works .center .under,#materials .under{display:inline-flex;align-items:center;justify-content:center;min-height:48px;padding:12px 20px}
+#reviews .round{height:48px;width:48px}
+#reviews .controls{gap:12px}
+#reviews .review-author{gap:12px;margin-bottom:16px}
+#reviews blockquote{margin:0;font:400 18px/1.5 "Google Sans",sans-serif;letter-spacing:normal}
+#reviews #quote article{border-radius:16px}
+.switch30,#filmNav30{display:none}
+#reviews #vids .watch span{opacity:1}
+#visit .actions{margin-top:20px}
+#visit .actions .cta{max-width:100%;text-align:center;justify-content:center}
+@media(max-width:760px){
+body .block,#quiz{padding-block:40px}
+body .pair{row-gap:16px}
+#visit .actions{margin-top:16px}
+#visit .actions .cta{font-size:16px;text-wrap:balance;padding:12px 16px}
+main :is(.cta,.border),#works .center .under,#materials .under,#filter button,#switch22 button,#reviews .review-foot .under,.sheet .cta{min-height:48px;line-height:1.3;justify-content:center}
+#reviews .review-head{margin-bottom:20px}
+#reviews .switch30{display:grid;grid-template-columns:1fr 1fr;gap:4px;padding:4px;border-radius:16px;background:#151619}
+.switch30 button{font-size:16px;font-weight:600;min-height:44px;border-radius:12px;color:#fafafa}
+.switch30 button[aria-pressed=true]{background:var(--accent);color:#161616}
+#reviews .controls{display:flex;align-items:center;justify-content:space-between;margin:16px 0;gap:12px}
+#reviews .controls .next{order:3}
+#reviews .controls>span{margin:0;font-size:16px;font-variant-numeric:tabular-nums}
+#reviews .controls .round{width:48px;height:48px;border-radius:50%;background:#38393c;border:0;color:white}
+#reviews #quote,#reviews #vids{grid-template-columns:100%;touch-action:pan-y pinch-zoom;margin:0}
+#reviews #quote article{padding:20px;min-height:0}
+#reviews .review-author strong{font-size:16px;line-height:1.3}
+#reviews .review-author small{margin-top:4px}
+#reviews blockquote{font-size:17px;line-height:1.52;text-wrap:pretty}
+#reviews:not(.films30) #vids,#reviews:not(.films30) #filmNav30,#reviews.films30 #quote,#reviews.films30 #reviewNav,#reviews #vids .clip:not(.visible30){display:none}
+#reviews #vids .clip{background:#161719;overflow:hidden}
+#reviews #vids .watch,#reviews #vids iframe{width:100%;height:min(88vw,42svh);aspect-ratio:auto}
+#reviews #vids .watch span{font-size:16px;padding:12px 20px}
+#reviews #vids .clip a{display:flex;align-items:center;justify-content:center;min-height:48px;border-radius:0;background:#171819}
+#reviews .review-foot{margin:16px 0 0}
+#reviews .review-foot .under{width:100%}
+#reviews.films30 .review-foot{display:none}
+.film20.sheet{padding:56px 12px 16px}
+.film20.sheet iframe{height:min(55dvh,520px);border-radius:12px}
+.film20.sheet h2{text-align:center;font-size:20px}
+.film20.sheet .cta{margin:0;width:100%}
+#works .center .under{padding:10px 6px}
+}
 </style></head>
 <body id="top">
 <svg style="display:none" xmlns="http://www.w3.org/2000/svg"><defs>
@@ -652,7 +702,7 @@ header .bar,#steps,#tech,li+li,details,#steps details,.bottom{border:none}
 <div class="quiz-line"><p>Заявка за минуту. Выберите стиль кухни, укажите размеры и бюджет. Затем выберите технику и подарок.</p><small id="stage"></small></div>
 <progress aria-label="Шаги расчёта" id="progress" max="7" value="1"></progress>
 <div aria-live="polite" id="questions"></div><div id="tech"><img id="oven26" loading="lazy" alt="Встроенная духовка"><div><h3>Подберём и встроим технику от партнёров</h3><div class="brands25"><b>Gorenje</b><b>Midea</b><b>MAUNFELD</b><b>Bosch</b><b>Haier</b></div><p>Подберём полный комплект или отдельные приборы под ваш бюджет. Предусмотрим в проекте место для варочной панели, духовки, вытяжки, микроволновой печи, холодильника и посудомоечной машины.</p><button class="cta" data-lead="Кухня с техникой">Подобрать технику</button></div></div></div></section>
-<section class="wrap block pair" id="visit"><div><h2>Боитесь ошибиться с выбором дизайна?</h2></div><div><p>Поможем продумать каждую деталь. На замер лично приедет руководитель компании. Разработаем индивидуальный проект с учётом вашего бюджета. В подарок — консультация по разводке электрики.</p><div class="actions"><button class="cta" data-lead="Встреча с дизайнером">Записаться на встречу с дизайнером</button><a class="phone" href="tel:+79885322868">+7 (988) 532-28-68</a></div></div></section><div class="ticker"><a href="#quiz" rel="noopener">Скидка на столешницу из камня или на встраиваемую технику</a></div>
+<section class="wrap block pair" id="visit"><div><h2>Боитесь ошибиться с выбором дизайна?</h2></div><div><p>Поможем продумать каждую деталь. На замер лично приедет руководитель компании. Разработаем индивидуальный проект с учётом вашего бюджета. В подарок — консультация по разводке электрики.</p><div class="actions"><button class="cta" data-lead="Встреча с дизайнером">Записаться на встречу с дизайнером</button></div></div></section><div class="ticker"><a href="#quiz" rel="noopener">Скидка на столешницу из камня или на встраиваемую технику</a></div>
 <section class="block wrap" id="works">
 <h2>Наши работы</h2>
 <div id="filter"></div><div id="feature22"><div><div id="stage22"><button id="zoom22" aria-label="Открыть проект"></button><div class="controls" id="nav22"></div></div><div id="thumb22"></div></div><div><h3 id="name22"></h3><div id="switch22"></div><button class="cta" id="price22">Рассчитать стоимость</button></div></div><div id="grid"></div><div class="center"><button class="border" id="more">Показать ещё</button><a class="under" href="https://vk.ru/albums-160000574" rel="noopener" target="_blank">Все фото в ВК</a><a class="under" href="https://vk.ru/clips-160000574" target="_blank" rel="noopener">Обзоры в ВК</a></div>
@@ -663,6 +713,7 @@ header .bar,#steps,#tech,li+li,details,#steps details,.bottom{border:none}
 <div><h2 id="reviewsTitle">Слово клиентам</h2></div>
 
 </div>
+<div class="switch30" role="group" aria-label="Вид отзывов"><button aria-pressed="true" aria-controls="quote">Отзывы</button><button aria-pressed="false" aria-controls="vids">Видеоотзывы</button></div><div class="controls" id="filmNav30" aria-label="Листать видеоотзывы"></div>
 <div aria-atomic="true" aria-live="polite" id="quote"></div>
 <div class="review-foot">
 <div aria-label="Страницы отзывов" class="controls" id="reviewNav"></div>
@@ -842,7 +893,7 @@ const quotes=[
 ];
 let reviewCount=0,reviewFirst=0;
 function layoutReviews(){
-  const count=innerWidth<720?1:innerWidth<1100?2:3;
+  const count=innerWidth<=760?1:innerWidth<1100?2:3;
   if(count===reviewCount)return;
   reviewCount=count;
   const page=Math.floor(reviewFirst/count);
@@ -857,6 +908,28 @@ function layoutReviews(){
 }
 layoutReviews();
 addEventListener('resize',layoutReviews);
+const rev30=$('#reviews'),clips30=Array.from(rev30.querySelectorAll('.clip'));
+const small30=matchMedia('(max-width:760px)');
+function place30(){
+ const nav=$('#reviewNav');
+ if(small30.matches)$('#quote').before(nav);
+ else rev30.querySelector('.review-foot').prepend(nav);
+}
+place30();small30.addEventListener('change',place30);
+slider($('#filmNav30'),clips30.length,i=>clips30.forEach((card,j)=>{
+ card.classList.toggle('visible30',i===j);
+ if(i!==j)card.querySelector('.watch').stopPreview?.()
+}),$('#vids'));
+const modes30=Array.from(rev30.querySelectorAll('.switch30 button'));
+modes30.forEach((btn,i)=>btn.onclick=()=>{
+ rev30.classList.toggle('films30',i===1);
+ modes30.forEach(el=>el.setAttribute('aria-pressed',el===btn));
+});
+for(const nav of [$('#reviewNav'),$('#filmNav30')]){
+ nav.addEventListener('keydown',e=>{
+ if(e.key==='ArrowRight'||e.key==='ArrowLeft'){e.preventDefault();nav.querySelector(e.key==='ArrowRight'?'.next':'.prev').click()}
+ });
+}
 const questions=['Выберите стиль вашей будущей кухни','Укажите общую длину кухни в погонных метрах','Сколько вы хотите потратить на кухню?','Что для вас важнее при выборе кухни?','Нужна ли помощь с подбором техники?','Выберите подарок','Оставьте свои контакты'];
 const options=[
  ['Классическая кухня','Современная кухня','Кухня в скандинавском стиле','Кухня для загородного дома'],
