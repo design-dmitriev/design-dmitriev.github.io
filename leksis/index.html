@@ -964,7 +964,7 @@ function place30(){
 place30();small30.addEventListener('change',place30);
 slider($('#filmNav30'),clips30.length,i=>clips30.forEach((card,j)=>{
  card.classList.toggle('visible30',i===j);
- if(i!==j)card.querySelector('.watch').stopPreview?.()
+
 }),$('#vids'));
 const modes30=Array.from(rev30.querySelectorAll('.switch30 button'));
 modes30.forEach((btn,i)=>btn.onclick=()=>{
@@ -1198,23 +1198,16 @@ const filmsObserver31=new IntersectionObserver(entries=>entries.forEach(({target
 function observe31(){filmsObserver31.disconnect();document.querySelectorAll('.movie31').forEach(a=>{a.querySelector('iframe')?.remove();if(!document.hidden)filmsObserver31.observe(a)})}
 document.addEventListener('visibilitychange',observe31);document.addEventListener('films31',observe31);observe31();
 const reviews26=new IntersectionObserver(entries=>entries.forEach(({target:b,isIntersecting:visible})=>{
- if(!visible){b.stopPreview?.();return}
- if(b.dataset.mounted){b.startPreview?.();return}
+ if(!visible||b.dataset.mounted)return;
+ reviews26.unobserve(b);
  b.dataset.mounted='1';
  const frame=document.createElement('iframe');frame.title=b.getAttribute('aria-label');frame.tabIndex=-1;frame.setAttribute('aria-hidden','true');
- frame.src='https://vk.com/video_ext.php?oid=-160000574&id='+b.dataset.clip+'&js_api=1&autoplay=0&muted=1&controls=0';
- frame.allow='autoplay';b.before(frame);
- let player,ready=false,active=true;
- const preview=()=>{if(!ready||!active||modal.open||document.hidden||matchMedia('(prefers-reduced-motion: reduce)').matches||navigator.connection?.saveData)return;player.mute();player.play()};
- b.startPreview=()=>{active=true;preview()};
- b.stopPreview=()=>{active=false;if(ready)player.pause()};
- b.addEventListener('click',b.stopPreview);
- loadVK().then(api=>{if(!api?.VideoPlayer)return;player=api.VideoPlayer(frame);player.on('inited',()=>{ready=true;preview()})}).catch(()=>{});
+ frame.src='https://vk.com/video_ext.php?oid=-160000574&id='+b.dataset.clip+'&autoplay=0&muted=1&controls=0';
+ frame.allow="autoplay 'none'";b.before(frame);
 }));
-function sync32(){document.querySelectorAll('.watch').forEach(b=>{reviews26.unobserve(b);b.stopPreview?.();if(!document.hidden&&!modal.open)reviews26.observe(b)})}
-sync32();document.addEventListener('visibilitychange',sync32);modal.addEventListener('close',sync32);
+document.querySelectorAll('.watch').forEach(button=>reviews26.observe(button));
 document.querySelectorAll('.watch').forEach(button=>button.onclick=()=>{
- const link=button.nextElementSibling;document.querySelectorAll('.watch').forEach(b=>b.stopPreview?.());
+ const link=button.nextElementSibling;
  const label='ВК Видео';
  show('<div class="sheet film20"><h2 id="modalTitle"></h2><iframe referrerpolicy="strict-origin-when-cross-origin" title="Видеоотзыв ВКонтакте" allow="autoplay; fullscreen; picture-in-picture" allowfullscreen></iframe><a class="cta" target="_blank" rel="noopener">Посмотреть в ВК</a></div>');
  $('#modalTitle').textContent=label;
