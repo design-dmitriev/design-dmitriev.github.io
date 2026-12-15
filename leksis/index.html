@@ -671,6 +671,18 @@ main :is(.cta,.border),#works .center .under,#materials .under,#filter button,#s
 .film20.sheet .cta{margin:0;width:100%}
 #works .center .under{padding:10px 6px}
 }
+</style><style>
+#films31{margin:24px 0}
+.row31{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:var(--gap27)}
+.row31 article{background:#28292c;border-radius:16px;overflow:hidden}
+.movie31{display:grid;place-items:end center;position:relative;aspect-ratio:4/5;background:linear-gradient(145deg,#413730,#202124);padding:12px}
+.movie31 iframe{position:absolute;inset:0;border:none;width:100%;height:100%;pointer-events:none}
+.movie31 span{position:relative;font-size:14px;background:#151515e6;border-radius:16px;padding:8px 12px}
+.photo31{padding:12px;display:block;line-height:1.35}
+.photo31 small{display:block;color:#ffaf78;font-size:14px;margin-top:8px}
+.more31{display:flex;flex-wrap:wrap;gap:8px}
+.more31 a{display:flex;align-items:center;margin-top:12px;padding:12px 16px;min-height:48px;background:#303135;border-radius:12px}
+@media(max-width:800px){.row31{grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}.movie31{padding:6px}.movie31 span{font-size:13px;padding:8px}.more31 a{width:100%;margin:0}.more31{margin-top:12px}}
 </style></head>
 <body id="top">
 <svg style="display:none" xmlns="http://www.w3.org/2000/svg"><defs>
@@ -705,7 +717,7 @@ main :is(.cta,.border),#works .center .under,#materials .under,#filter button,#s
 <section class="wrap block pair" id="visit"><div><h2>Боитесь ошибиться с выбором дизайна?</h2></div><div><p>Поможем продумать каждую деталь. На замер лично приедет руководитель компании. Разработаем индивидуальный проект с учётом вашего бюджета. В подарок — консультация по разводке электрики.</p><div class="actions"><button class="cta" data-lead="Встреча с дизайнером">Записаться на встречу с дизайнером</button></div></div></section><div class="ticker"><a href="#quiz" rel="noopener">Скидка на столешницу из камня или на встраиваемую технику</a></div>
 <section class="block wrap" id="works">
 <h2>Наши работы</h2>
-<div id="filter"></div><div id="feature22"><div><div id="stage22"><button id="zoom22" aria-label="Открыть проект"></button><div class="controls" id="nav22"></div></div><div id="thumb22"></div></div><div><h3 id="name22"></h3><div id="switch22"></div><button class="cta" id="price22">Рассчитать стоимость</button></div></div><div id="grid"></div><div class="center"><button class="border" id="more">Показать ещё</button><a class="under" href="https://vk.ru/albums-160000574" rel="noopener" target="_blank">Все фото в ВК</a><a class="under" href="https://vk.ru/clips-160000574" target="_blank" rel="noopener">Обзоры в ВК</a></div>
+<div id="filter"></div><div id="feature22"><div><div id="stage22"><button id="zoom22" aria-label="Открыть проект"></button><div class="controls" id="nav22"></div></div><div id="thumb22"></div></div><div><h3 id="name22"></h3><div id="switch22"></div><button class="cta" id="price22">Рассчитать стоимость</button></div></div><div id="films31"><div class="row31"></div><div class="more31"></div></div><div id="grid"></div><div class="center"><button class="border" id="more">Показать ещё</button><a class="under" href="https://vk.ru/albums-160000574" rel="noopener" target="_blank">Все фото в ВК</a><a class="under" href="https://vk.ru/clips-160000574" target="_blank" rel="noopener">Обзоры в ВК</a></div>
 </section>
 <section aria-labelledby="reviewsTitle" id="reviews">
 <div class="wrap block">
@@ -847,7 +859,21 @@ multi22.forEach(id=>{const b=document.createElement('button');b.value=id;b.textC
 focus22(multi22[0]);
 let group=-1,limit=6;
 const groups=['Все работы','Кухни','Шкафы','Гардеробные','Рабочие зоны','Мебель для ванной'];
+const vk31=[
+['Кухня для Натальи','market/product/kukhnya-dlya-natali-160000574-13027272',456240891,0],
+['Проект «ЛЕКСИС»','wall-160000574_9720',456241369,-1],
+['Проект «ЛЕКСИС»','wall-160000574_9740',456241481,-1],
+['Шкаф','wall-160000574_9673',456241205,1],
+['Кухня для Евгения и Ольги','market/product/kukhnya-dlya-evgenia-i-olgi-160000574-12884444',0,0],
+['Кухня для Ольги','market/product/kukhnya-dlya-olgi-160000574-13024616',0,0],
+['Мебель для Елены и Максима','market/product/polny-komplex-mebeli-dlya-eleny-i-maxima-160000574-13027315',0,-1]];
 function draw(){
+ const films=$('#films31');
+ films.hidden=group>1;
+ films.querySelector('.row31').innerHTML=vk31.filter(v=>v[2]&&(group===-1||v[3]===group)).map(([title,path,id])=>
+ `<article><a class="movie31" href="https://vk.ru/clip-160000574_${id}?c=1" target="_blank" rel="noopener" data-clip="${id}" aria-label="Смотреть видео в ВК — ${title}"><span>▶ Видео в ВК</span></a><a class="photo31" target="_blank" rel="noopener" href="https://vk.ru/${path}">${title}<small>Фото в ВК</small></a></article>`).join('');
+ films.querySelector('.more31').innerHTML=vk31.filter(v=>!v[2]&&(group===-1||v[3]===group)).map(([title,path])=>`<a href="https://vk.ru/${path}" target="_blank" rel="noopener">${title} · ВК</a>`).join('');
+ document.dispatchEvent(new Event('films31'));
   $('#feature22').hidden=group>0;const filtered=projects.map((p,i)=>i).filter(i=>i!==0&&!multi22.includes(i)&&(group===-1||(projects[i][3]||0)===group));
   $('#grid').innerHTML=filtered.slice(0,limit).map(id=>{
     const [name,photos]=projects[id];
@@ -888,18 +914,19 @@ const quotes=[
   ['Юля Новопашина','6 мая 2025',5,'Кухня получилась именно такой, как я и хотела — красивая, эргономичная и комфортная для всей семьи.'],
   ['Виктория Родина','9 апреля 2025',5,'Все было выполнено в срок, сборка прошла идеально и очень быстро.'],
   ['Алёна Золотухина','22 декабря 2024',5,'На замерах Николай предложил несколько вариантов. Выбрали самый оптимальный! Замечательный специалист! Учёл все нюансы наших стен.'],
-  ['Иванна Лазаренко','6 октября 2024',2,'Между стенкой и верхними шкафами образовался зазор который предложили убрать с помощью планки дополнительной.'],
-  ['Олеся Емельянова','20 июня 2024',3,'Договор подписали 24.10.2023г. установку кухни начали 28.12.2023г. и по сей день а точнее 10.05.2024 г. конечного результата нет.']
 ];
 let reviewCount=0,reviewFirst=0;
 function layoutReviews(){
   const count=innerWidth<=760?1:innerWidth<1100?2:3;
   if(count===reviewCount)return;
   reviewCount=count;
-  const page=Math.floor(reviewFirst/count);
-  const move=slider($('#reviewNav'),quotes.length/count,i=>{
-    reviewFirst=i*count;
-    $('#quote').innerHTML=quotes.slice(reviewFirst,reviewFirst+count).map(([name,date,rating,text])=>
+  const pages=count===3?[0,3,6,8]:Array.from({length:Math.ceil(quotes.length/count)},(_,i)=>i*count);
+  const page=pages.filter(x=>x<=reviewFirst).length-1;
+  const move=slider($('#reviewNav'),pages.length,i=>{
+    reviewFirst=pages[i];
+    const chunk=quotes.slice(reviewFirst,pages[i+1]??quotes.length);
+    $('#quote').style.gridTemplateColumns='repeat('+chunk.length+',minmax(0,1fr))';
+    $('#quote').innerHTML=chunk.map(([name,date,rating,text])=>
       `<article><div class="review-author"><span aria-hidden="true">${name.split(' ').map(w=>w[0]).join('')}</span><div><strong>${name}</strong><small>${date}</small></div></div>
       <blockquote>«${text}»</blockquote></article>`
     ).join('');
@@ -1138,6 +1165,19 @@ const loadVK=()=>vkSDK||(vkSDK=new Promise(resolve=>{
  const script=document.createElement('script');script.src='https://vk.com/js/api/videoplayer.js';
  script.onload=()=>resolve(window.VK);script.onerror=()=>resolve(null);document.head.append(script);
 }));
+const filmsObserver31=new IntersectionObserver(entries=>entries.forEach(({target:a,intersectionRatio:r})=>{
+ if(r<0.45||document.hidden){a.querySelector('iframe')?.remove();return}
+ if(a.querySelector('iframe'))return;
+ const f=document.createElement('iframe');
+ f.tabIndex=-1;f.title=a.getAttribute('aria-label');f.setAttribute('aria-hidden','true');
+ f.allow='autoplay';f.src='https://vk.com/video_ext.php?oid=-160000574&id='+a.dataset.clip+'&js_api=1&autoplay=0&muted=1';
+ a.prepend(f);
+ if(matchMedia('(prefers-reduced-motion: reduce)').matches||navigator.connection?.saveData)return;
+ loadVK().then(api=>{if(!api?.VideoPlayer||!f.isConnected)return;
+ const player=api.VideoPlayer(f);player.on('inited',()=>{if(f.isConnected){player.mute();player.play()}})}).catch(()=>{});
+}),{threshold:[0,.45]});
+function observe31(){filmsObserver31.disconnect();document.querySelectorAll('.movie31').forEach(a=>{a.querySelector('iframe')?.remove();if(!document.hidden)filmsObserver31.observe(a)})}
+document.addEventListener('visibilitychange',observe31);document.addEventListener('films31',observe31);observe31();
 const reviews26=new IntersectionObserver(entries=>entries.forEach(({target:b,isIntersecting:visible})=>{
  if(!visible){b.stopPreview?.();return}
  if(b.dataset.mounted)return;
