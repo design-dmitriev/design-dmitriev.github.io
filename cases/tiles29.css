@@ -12,3 +12,10 @@
 #product-card .track30{position:relative;height:calc(var(--w) * 4 / 3);width:100%;overflow:visible}
 #product-card .track30 img{position:absolute;inset:0 auto auto 0;width:var(--w);height:100%;display:block;max-width:none;object-fit:contain;opacity:1}
 @media(max-width:760px){#product-card.moving29 .wall29{--w:32cqw;--gap:8px;height:calc(156cqw + 16px)}#product-card.moving29 .roll29{width:128%}}
+
+#product-card .view29:not([hidden]){display:inline-flex;align-items:center;gap:2px;box-sizing:border-box;padding:2px;background:#222;border:1px solid #444;color:#f5f4ef;flex:none}
+#product-card .view29 button{appearance:none;min-height:40px;padding:7px 12px;border:0;border-radius:0;background:transparent;color:inherit;font:inherit;font-size:14px;cursor:pointer}
+#product-card .view29 button[aria-pressed=true]{background:#f5f4ef;color:#171717;font-weight:650}
+#product-card .view29 button:hover:not([aria-pressed=true]){background:#383838}
+#product-card .view29 button:focus-visible{outline:2px solid #6f86ff;outline-offset:-2px}
+#product-card .work-sector-head{flex-wrap:wrap;row-gap:12px}

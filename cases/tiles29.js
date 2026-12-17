@@ -1,8 +1,12 @@
 (()=>{
-const root=document.querySelector('#product-card'),roll=root.querySelector('.roll29'),btn=root.querySelector('.layout29'),items=[...roll.children],motion=matchMedia('(prefers-reduced-motion: reduce)');
+const root=document.querySelector('#product-card');
+if(!root)return;
+const roll=root.querySelector('.roll29'),controls=root.querySelector('.view29');
+if(!roll||!controls||!roll.children.length)return;
+const buttons=[...controls.querySelectorAll('[data-card-view]')],items=[...roll.children],motion=matchMedia('(prefers-reduced-motion: reduce)');
 const loadFull=el=>{el.src=el.dataset.full};
-const thumbs=items.map(img=>img.cloneNode());
-let rows=[],active=false,frame=0,last=0,offset=0,width=0,step=0,version=0,ready=false;
+const thumbs=items.map(img=>{const thumb=img.cloneNode();thumb.addEventListener('error',()=>{if(thumb.dataset.full&&thumb.getAttribute('src')!==thumb.dataset.full)loadFull(thumb)});return thumb});
+let rows=[],active=false,frame=0,last=0,offset=0,width=0,step=0,ready=false;
 function draw(now){
  frame=0;
  if(!active||!ready||!step)return;
@@ -25,16 +29,16 @@ function resume(){
  cancelAnimationFrame(frame);last=0;
  if(!ready||!active)return;
  width=roll.clientWidth;
- const sample=rows[0].find(el=>!el.hidden);
- step=parseFloat(getComputedStyle(sample).width)+parseFloat(getComputedStyle(roll).gap);
- frame=requestAnimationFrame(draw)
+ const sample=rows[0]?.find(el=>!el.hidden);
+ if(!sample||!width)return;
+ step=parseFloat(getComputedStyle(sample).width)+(parseFloat(getComputedStyle(roll).columnGap)||0);
+ if(step>0)frame=requestAnimationFrame(draw)
 }
-async function layout(grid){
- const current=++version;
+function layout(grid){
  ready=false;cancelAnimationFrame(frame);roll.classList.remove('ready30');
  root.classList.toggle('moving29',!grid);
- btn.textContent=grid?'Показать лентой':'Показать сеткой';
- btn.setAttribute('aria-pressed',String(grid));roll.replaceChildren();
+ buttons.forEach(btn=>btn.setAttribute('aria-pressed',String((btn.dataset.cardView==='grid')===grid)));
+ roll.replaceChildren();
  if(grid){items.forEach(loadFull);roll.append(...items);return}
  const list=thumbs.slice();
  for(let i=list.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[list[i],list[j]]=[list[j],list[i]]}
@@ -44,13 +48,13 @@ async function layout(grid){
  row.forEach(img=>{img.loading='eager';img.hidden=false;img.style.display='block'});
  track.append(...row);roll.append(track);return row
  });
- await Promise.all(list.map(async img=>{try{await img.decode()}catch{loadFull(img);await img.decode()}}));
- if(current!==version)return;
  ready=true;resume()
 }
 new ResizeObserver(resume).observe(roll.parentElement);
 new IntersectionObserver(([entry])=>{active=entry.isIntersecting;resume()},{rootMargin:'320px'}).observe(roll.parentElement);
-btn.onclick=()=>layout(root.classList.contains('moving29'));
-root.querySelector('details').ontoggle=e=>{if(e.target.open)e.target.querySelectorAll('img').forEach(loadFull)};
-layout(motion.matches)
+buttons.forEach(btn=>btn.addEventListener('click',()=>{
+ if(btn.getAttribute('aria-pressed')!=='true')layout(btn.dataset.cardView==='grid');
+}));
+layout(motion.matches);
+controls.hidden=false;
 })();
