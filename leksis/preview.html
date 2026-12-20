@@ -945,7 +945,8 @@ html{scrollbar-gutter:stable}
 #contacts nav a[href]:hover{color:var(--accent)}
 body #modal #meet19 button.cta:hover,body #questions #finish:hover{outline:2px solid var(--accent);outline-offset:3px}
 body #modal #meet19 button.cta:focus-visible,body #questions #finish:focus-visible{outline-offset:3px}
-</style></head>
+</style><style>dialog>.close{display:grid;place-items:center;padding:0;width:44px;height:44px}dialog>.close>svg{display:block;width:20px;height:20px;margin:0;pointer-events:none}</style>
+</head>
 <body id="top">
 <svg style="display:none" xmlns="http://www.w3.org/2000/svg"><defs>
 <symbol id="arrow" viewbox="0 0 24 24"><path d="M2 12h19m-8-8 8 8-8 8"></path></symbol>
@@ -1012,7 +1013,7 @@ body #modal #meet19 button.cta:focus-visible,body #questions #finish:focus-visib
 <nav><a href="https://vk.ru/im/convo/-160000574">ВКонтакте</a><a href="https://t.me/LEKSIS_MEBEL">Телеграм</a><a href="https://wa.me/79281124999">WhatsApp</a></nav></div></div>
 <div class="wrap bottom">© ЛЕКСИС · Тестовые формы без отправки <button data-info="privacy">Политика обработки данных</button></div></footer>
 <a aria-label="Наверх" href="#top" id="up"><svg><use href="#arrow"></use></svg></a>
-<dialog aria-labelledby="modalTitle" id="modal"><button aria-label="Закрыть" class="close">×</button><div id="content"></div></dialog>
+<dialog aria-labelledby="modalTitle" id="modal"><button aria-label="Закрыть" class="close" type="button"><svg aria-hidden="true" focusable="false" viewBox="0 0 24 24"><path d="M6 6l12 12M18 6 6 18" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round"/></svg></button><div id="content"></div></dialog>
 <dialog class="legal43" id="consent43" aria-labelledby="consent-title43"><div class="sheet"><h2 id="consent-title43">Согласие на обработку персональных данных</h2><p class="legal-note43">Проект для согласования. Демо не принимает заявки.</p><p>Отмечая отдельный флажок, я даю согласие индивидуальному предпринимателю Шеваракову Николаю Александровичу (ИНН 132611479551, ОГРНИП 323619600061898) на обработку сведений, которые я указываю в форме «ЛЕКСИС», чтобы рассмотреть мою заявку, связаться со мной по указанному номеру, уточнить параметры мебели и по моему запросу подготовить предварительный расчёт или согласовать встречу либо замер.</p><p><strong>Данные:</strong> номер телефона, имя (если запрашивается формой), выбранный вид мебели и ответы на вопросы расчёта. <strong>Действия:</strong> сбор, запись, систематизация, хранение, уточнение, извлечение, использование для ответа, блокирование, удаление и уничтожение, с автоматизацией и без неё.</p><p>Согласие действует до обработки заявки либо до его отзыва, в зависимости от того, что наступит раньше, если для дальнейшей обработки нет отдельного законного основания. Отозвать согласие можно письмом на <a href="mailto:stydia_leksis-mebel@mail.ru">stydia_leksis-mebel@mail.ru</a>. Это согласие не распространяется на рекламу и рассылки.</p><form method="dialog"><button class="border" type="submit">Закрыть</button></form></div></dialog>
 <dialog class="legal43" id="privacy43" aria-labelledby="privacy-title43"><div class="sheet"><h2 id="privacy-title43">Политика обработки персональных данных</h2><p class="legal-note43">Проект для согласования. Демо не принимает заявки.</p><p><strong>Оператор:</strong> ИП Шевараков Николай Александрович (ИНН 132611479551, ОГРНИП 323619600061898). Вопросы об обработке данных и запросы на отзыв согласия: <a href="mailto:stydia_leksis-mebel@mail.ru">stydia_leksis-mebel@mail.ru</a>.</p><p><strong>Формы заявок.</strong> Для обратного звонка, консультации, замера, подбора материалов или расчёта стоимости оператору нужны телефон, имя там, где его запрашивает форма, и сведения о проекте. Запрашиваемые сведения используются для рассмотрения заявки и связи по ней. Предлагаемое основание для этих форм: отдельное согласие посетителя. Автоматизированная обработка и обработка без автоматизации ограничены этой целью.</p><p><strong>Срок и права.</strong> После достижения цели или отзыва согласия обработка прекращается, а данные удаляются в порядке и сроки статьи 21 Федерального закона № 152-ФЗ, если нет другого законного основания. Можно запросить сведения об обработке, исправление, блокирование или удаление данных, отозвать согласие и обжаловать действия оператора.</p><p><strong>Режим демо.</strong> Введённые в формы данные никуда не отправляются и не сохраняются сайтом. Перед запуском оператор должен подтвердить место хранения, обработчиков, сроки для незавершённых заявок и меры защиты. Настройки внешних виджетов и технических журналов проверяются отдельно.</p><form method="dialog"><button class="border" type="submit">Закрыть</button></form></div></dialog>
 <script>'use strict';
@@ -1590,50 +1591,72 @@ document.querySelectorAll('.ticker a').forEach(a=>{
  a.innerHTML=options[4].map((t,i)=>`<span><img src="${photo(giftPhotos43[i])}" alt="">${t}</span>`).join('');
 });
 </script><script>
-/* Light, once-per-element reveals. Never hide content while waiting for JS. */
+/* One reveal rhythm for all in-flow content; interactive overlays stay immediate. */
 (() => {
   if (!('IntersectionObserver' in window) || !Element.prototype.animate) return;
   const reduce = matchMedia('(prefers-reduced-motion: reduce)');
   if (reduce.matches) return;
-  const targets = '#visit > div, #grid .item, #films31 .row31 > article, #about > img, #about > div, #steps ol > li, #materials .swatch-grid a';
-  const seen = new WeakSet(), active = new Set();
-  const observer = new IntersectionObserver(entries => {
-    const ready = entries.filter(entry => entry.isIntersecting &&
-      entry.intersectionRect.height > 0 && entry.intersectionRect.width > 0);
-    ready.forEach(({target}, index) => {
-      observer.unobserve(target);
-      if (reduce.matches || !target.isConnected || target.matches(':focus-within')) return;
-      const small = innerWidth <= 760;
-      const animation = target.animate(
-        [{opacity: .38, transform: 'translateY(' + (small ? 10 : 16) + 'px)'},
-         {opacity: 1, transform: 'translateY(0px)'}],
-        {duration: small ? 360 : 460, delay: Math.min(index, small ? 1 : 2) * 42,
-         easing: 'cubic-bezier(.22, 1, .36, 1)', fill: 'backwards'}
-      );
-      active.add(animation);
-      const cleanup = () => active.delete(animation);
-      animation.onfinish = cleanup;
-      animation.oncancel = cleanup;
+  const groups = '.bar, .herofoot, .ticker, #grid .item, #films31 .row31 article, #quote article, #vids .clip, #steps ol > li, .terms42, .swatch-grid a, .bottom, #request .consent43';
+  const leaves = 'h1,h2,h3,h4,h5,h6,p,.contact43 > span,#summary29,small,label,summary,button,a,input:not([type=hidden]),select,textarea,progress,img,picture,figure,video,iframe,blockquote,li,hr';
+  const units = groups + ',' + leaves;
+  const media = 'img,picture,figure,#grid .item,#films31 .row31 article,.swatch-grid a';
+  const roots = 'header,main,footer';
+  const seen = new WeakSet(), active = new Map();
+  const animate = (target, order, initial = false) => {
+    if (reduce.matches || !target.isConnected || target.matches(':focus-within')) return;
+    const mask = target.matches(media);
+    const small = innerWidth <= 760;
+    const frames = mask
+      ? [{opacity: .34, clipPath: 'inset(0 0 15% 0 round 2px)'},{opacity: 1, clipPath: 'inset(0 0 0 0 round 2px)'}]
+      : [{opacity: initial && target.matches('.bar,video') ? .78 : .24},{opacity: 1}];
+    const animation = target.animate(frames, {
+      duration: mask ? (small ? 370 : 470) : (small ? 270 : 360),
+      delay: Math.min(order, small ? 2 : 3) * 25,
+      easing:'cubic-bezier(.22,.74,.24,1)',fill:'backwards'
     });
-  }, {threshold: .08, rootMargin: '0px 0px -24px'});
-  function add(element) {
-    if (seen.has(element)) return;
-    seen.add(element);
-    const rect = element.getBoundingClientRect();
-    if (rect.height && rect.top < innerHeight - 24 && rect.bottom > 0) return;
-    observer.observe(element);
+    animation.id = 'lexis-reveal';
+    active.set(target, animation);
+    const cleanup = () => {if (active.get(target) === animation) active.delete(target)};
+    animation.onfinish = cleanup;
+    animation.oncancel = cleanup;
+  };
+  const observer = new IntersectionObserver(entries => {
+    entries.filter(e => e.isIntersecting && e.intersectionRect.height > 0 && e.intersectionRect.width > 0)
+      .sort((a,b) => a.boundingClientRect.top - b.boundingClientRect.top || a.boundingClientRect.left - b.boundingClientRect.left)
+      .forEach(({target}, index) => {
+        observer.unobserve(target);
+        animate(target, index);
+      });
+  }, {threshold: .04, rootMargin: '0px 0px -14px'});
+  function collect(root, initial = false) {
+    const picks = [];
+    if (root instanceof Element && root.matches(units)) picks.push(root);
+    picks.push(...root.querySelectorAll(units));
+    let index = 0;
+    for (const element of picks) {
+      if (seen.has(element) || !element.closest(roots) ||
+          element.closest('dialog,[aria-hidden=true]:not(video),#panel') ||
+          element.parentElement?.closest(units)) continue;
+      seen.add(element);
+      const r = element.getBoundingClientRect();
+      if (r.height > 0 && r.top < innerHeight - 14 && r.bottom > 0) {
+        if (initial) animate(element, index++, true);
+      } else if (r.bottom >= 0) observer.observe(element);
+    }
   }
-  document.querySelectorAll(targets).forEach(add);
-  const grid = document.getElementById('grid');
+  document.querySelectorAll(roots).forEach(root => collect(root, true));
   const changes = new MutationObserver(records => records.forEach(record => {
     record.removedNodes.forEach(node => {
-      if (node instanceof Element) node.querySelectorAll('.item').forEach(el => observer.unobserve(el));
+      if (!(node instanceof Element) || !node.matches(units) && !node.childElementCount) return;
+      if (seen.has(node)) observer.unobserve(node);
+      for (const el of node.querySelectorAll(units)) if (seen.has(el)) observer.unobserve(el);
     });
-    record.addedNodes.forEach(node => {
-      if (node instanceof Element) node.querySelectorAll('.item').forEach(add);
-    });
+    record.addedNodes.forEach(node => {if (node instanceof Element) collect(node)});
   }));
-  if (grid) changes.observe(grid, {childList: true});
+  document.querySelectorAll('main,footer').forEach(root => changes.observe(root,{childList:true,subtree:true}));
+  document.addEventListener('focusin', ({target}) => {
+    for (let el=target; el instanceof Element; el=el.parentElement) active.get(el)?.cancel();
+  });
   reduce.addEventListener?.('change', event => {
     if (!event.matches) return;
     observer.disconnect();
