@@ -1100,6 +1100,21 @@ body :is(#meet19,#request) .consent51{margin:0;padding:0;background:transparent;
 @media(max-width:1080px){#questions .tiles35.q2{grid-template-columns:repeat(2,minmax(0,1fr))}}
 @media(max-width:600px){#questions .tiles35.q2{grid-template-columns:minmax(0,1fr)}#questions .tiles35.q2 button[type=button]{min-height:64px}}
 </style>
+<style>
+#questions .tiles35.qLayout{grid-template-columns:repeat(4,minmax(0,1fr));gap:12px;margin:20px 0}
+#questions .tiles35.qLayout button{display:flex;flex-direction:column;justify-content:flex-start;align-items:stretch;aspect-ratio:auto;min-width:0;gap:0;padding:0;overflow:hidden;border:1px solid var(--control-border);border-radius:14px;background:var(--section);text-align:center}
+#questions .tiles35.qLayout button:after{display:none}
+#questions .tiles35.qLayout button>span{display:block;position:static;padding:11px 6px;margin:0;font-size:15px;line-height:1.35;overflow-wrap:anywhere}
+#questions .tiles35.qLayout button>span.layout-photo{padding:0;aspect-ratio:3/2;background:var(--card) url('./works-photos/quiz-layout-examples.webp') no-repeat;background-size:200% 200%}
+#questions .qLayout [data-layout="0"]{background-position:0 0!important}
+#questions .qLayout [data-layout="1"]{background-position:100% 0!important}
+#questions .qLayout [data-layout="2"]{background-position:0 100%!important}
+#questions .qLayout [data-layout="3"]{background-position:100% 100%!important}
+#questions .tiles35.qLayout button:last-child{grid-column:1/-1;min-height:48px;justify-content:center}
+#questions .tiles35.qLayout button:hover,#questions .tiles35.qLayout button[aria-pressed=true]{border-color:var(--accent)}
+#questions .tiles35.qLayout button[aria-pressed=true]{background:var(--accent);color:var(--accent-ink)}
+@media(max-width:760px){#questions .tiles35.qLayout{grid-template-columns:repeat(2,minmax(0,1fr));gap:8px}}
+</style>
 </head>
 <body id="top">
 <svg style="display:none" xmlns="http://www.w3.org/2000/svg"><defs>
@@ -1126,8 +1141,8 @@ body :is(#meet19,#request) .consent51{margin:0;padding:0;background:transparent;
 <div class="wrap herofoot"></div></section>
 <section aria-labelledby="quizTitle" id="quiz"><div class="wrap quiz-inner">
 <h2 id="quizTitle"><span>Расчёт стоимости</span> кухни</h2>
-<div class="quiz-line"><p>Сделайте расчёт за 1 минуту. Выберите стиль кухни, укажите размеры и бюджет.</p><small id="stage"></small></div>
-<progress aria-label="Шаги расчёта" id="progress" max="6" value="1"></progress>
+<div class="quiz-line"><p>Сделайте расчёт за 1 минуту. Выберите стиль и планировку кухни, укажите размеры и бюджет.</p><small id="stage"></small></div>
+<progress aria-label="Шаги расчёта" id="progress" max="7" value="1"></progress>
 <div aria-live="polite" id="questions"></div></div></section>
 <section class="wrap block pair" id="visit"><div><h2>Боитесь ошибиться с выбором дизайна?</h2></div><div><p>Поможем продумать каждую деталь. На замер лично приедет руководитель компании и разработает индивидуальный 3D-проект с учётом всех ваших пожеланий. В подарок — консультация по разводке электрики.</p><div class="actions"><button class="cta" data-lead="Встреча с дизайнером">Записаться на встречу с дизайнером</button></div></div></section><div class="ticker"><a href="#quiz" rel="noopener">Скидка на столешницу из камня или на встраиваемую технику</a></div>
 <section class="block wrap" id="works">
@@ -1607,15 +1622,16 @@ for(const el of [$('#quote'),$('#vids')]){
 }
 const giftPhotos43=[3,46];
 const budgetNotes45=["Обсудим, какие варианты возможны в этом бюджете.","Практичные фасады и удобное хранение.","Больше вариантов отделки и систем хранения.","Выразительная отделка и акцент на долговечности.","Дизайн под интерьер и продуманная эргономика.","Индивидуальная концепция и широкий выбор материалов.","Дизайнер поможет подобрать бюджет под ваши пожелания."];
-const questions=['Выберите стиль','Укажите примерные размеры вашей будущей кухни.','В какой примерный бюджет вы рассчитываете уложиться?','Что для вас важнее при выборе кухни?','Выберите подарок','Оставьте свои контакты'];
+const questions=['Выберите стиль','Какую кухню планируете?','Укажите примерные размеры вашей будущей кухни.','В какой примерный бюджет вы рассчитываете уложиться?','Что для вас важнее при выборе кухни?','Выберите подарок','Оставьте свои контакты'];
 const options=[
  ['Классический стиль','Современный стиль','Скандинавский стиль','Минимализм'],
+ ['Прямая','Угловая','П-образная','Двухрядная','Ещё не определились'],
  ['До 3 м','3–4 м','4–5 м','5–6 м','Более 6 м','Нужен замер'],[],
  ['Уложиться в бюджет','Красивый современный дизайн','Удобство и функциональность','Оптимальный баланс цены и качества'],['Скидка на столешницу из камня','Скидка на встраиваемую технику']
 ];
 
-options.splice(2,1);
-options.splice(2,0,['До 300 тыс. ₽','300–350 тыс. ₽','350–450 тыс. ₽','450–550 тыс. ₽','550–650 тыс. ₽','От 650 тыс. ₽','Пока не определился']);
+options.splice(3,1);
+options.splice(3,0,['До 300 тыс. ₽','300–350 тыс. ₽','350–450 тыс. ₽','450–550 тыс. ₽','550–650 тыс. ₽','От 650 тыс. ₽','Пока не определился']);
 function phoneParts50(raw,shortPrefix=false){
  const digits=raw.replace(/\D/g,'');
  const plus=raw.trimStart().startsWith('+');
@@ -1705,25 +1721,26 @@ function transitionTo(n){
 }
 function quiz(){
   delete box.dataset.busy;
-  const summary=[selected,...answers.map((a,i)=>i===2?'Желаемый бюджет — '+a:a)].filter(Boolean).join(' · ');
+  const kind=[0,'Layout',1,2,3,4,5][step];
+  const summary=[selected,...answers.map((a,i)=>i===3?'Желаемый бюджет — '+a:a)].filter(Boolean).join(' · ');
   $('#progress').value=step+1;
   $('#stage').textContent=`Шаг ${step+1} из ${questions.length}`;
   let body='';
-  if(step===5){
+  if(kind===5){
     body=`<form method="dialog" id="request" autocomplete="off">
     <label>Ваш телефон<input type="tel" name="phone" autocomplete="off" placeholder="Например, +7 (900) 123-45-67" required maxlength="22"></label>
     <details><summary>Ваши ответы</summary><span id="summary29"></span></details>${consent43("quiz")}
     <small>Демо. Телефон не сохраняется и не отправляется.</small></form>`;
   }else{
-    body=`${step===2?'<small>Выберите желаемую сумму — это ориентир для дизайнера. Точную стоимость определим после согласования комплектации.</small>':''}
-    <div role="group" aria-labelledby="questionTitle" class="tiles35 q${step}">${options[step].map((o,i)=>`<button type="button" aria-pressed="${answers[step]===o}" value="${i}">${step===0||step===4?`<img alt="" src="${photo(step===0?(i===3?61:'style'+i):giftPhotos43[i])}">`:''}<span>${step===2?`<strong>${o}</strong><small>${budgetNotes45[i]}</small>`:o}</span></button>`).join('')}</div>`;
+    body=`${kind===2?'<small>Выберите желаемую сумму — это ориентир для дизайнера. Точную стоимость определим после согласования комплектации.</small>':kind==='Layout'?'<small>Картинки показывают примеры планировок. Если ещё не решили, можно пропустить выбор.</small>':''}
+    <div role="group" aria-labelledby="questionTitle" class="tiles35 q${kind}">${options[step].map((o,i)=>`<button type="button" aria-pressed="${answers[step]===o}" value="${i}">${kind===0||kind===4?`<img alt="" src="${photo(kind===0?(i===3?61:'style'+i):giftPhotos43[i])}">`:kind==='Layout'&&i<4?`<span class="layout-photo" data-layout="${i}" aria-hidden="true"></span>`:''}<span>${kind===2?`<strong>${o}</strong><small>${budgetNotes45[i]}</small>`:o}</span></button>`).join('')}</div>`;
   }
   box.innerHTML=`<div><h3 tabindex="-1" id="questionTitle">${questions[step]}</h3>${body}
   <div class="actions"><button id="back" class="border" ${step?'':'disabled'}>Назад</button>
-  ${step===5?'<button class="cta" form="request" id="finish">Проверить заявку</button>':''}</div></div>`;
-  if(step===5)$('#summary29').textContent=summary;
+  ${kind===5?'<button class="cta" form="request" id="finish">Проверить заявку</button>':''}</div></div>`;
+  if(kind===5)$('#summary29').textContent=summary;
   $('#back').onclick=()=>transitionTo(step-1);
-  if(step===5){
+  if(kind===5){
     const tel=$('#request input[type=tel]');
     tel.value=phoneDraft;
     bindPhone50(tel,value=>{phoneDraft=value});
@@ -1972,7 +1989,7 @@ function mount35(card,i){
 }
 clips35.forEach((card,i)=>card.querySelector('.watch')?.addEventListener('click',()=>mount35(card,i)));
 document.querySelectorAll('.ticker a').forEach(a=>{
- a.innerHTML=options[4].map((t,i)=>`<span><img src="${photo(giftPhotos43[i])}" alt="">${t}</span>`).join('');
+ a.innerHTML=options[5].map((t,i)=>`<span><img src="${photo(giftPhotos43[i])}" alt="">${t}</span>`).join('');
 });
 </script></body></html>
 <!-- Copyright 2018 The Manrope Project Authors (https://github.com/googlefonts/manrope)
