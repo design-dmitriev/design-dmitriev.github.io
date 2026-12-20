@@ -1146,17 +1146,46 @@ main,main > :is(#quiz,#reviews,.dark),body > #contacts{background:transparent}
 @media(max-width:1024px){#films31 .row31{grid-auto-columns:calc((100% - var(--film-gap)) / 2)}}
 @media(max-width:600px){#films31 .row31{--film-gap:10px;grid-auto-columns:86%}}
 </style>
-<style id="studio-slides-css">
-body #about.studio-slides{display:grid;grid-template-columns:minmax(0,1fr);gap:clamp(12px,2vw,24px)}
-#about .studio-board,#about .studio-slides-caption,#about .studio-slides-action{width:min(100%,1120px);margin-inline:auto}
-#about .studio-board{margin-block:0}
-#about .studio-board>a{display:block;border-radius:var(--surface30)}
-#about .studio-board img{display:block;width:100%;height:auto;max-height:none;aspect-ratio:16/9;object-fit:contain;object-position:center;background:var(--section)}
-#about .studio-slides-caption{color:var(--muted)}
-#about .studio-slides-caption summary{cursor:pointer;width:fit-content;color:var(--ink);padding-block:6px}
-#about .studio-slides-caption p{max-width:76ch;margin-block:8px 12px}
-#about .studio-slides-action{display:flex}
-#about .studio-visual-heading{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%);white-space:nowrap;margin:0}
+<style id="studio-site-css">
+#about .studio-founder{position:relative;isolation:isolate;min-height:clamp(420px,46vw,680px);display:grid;background:#151515;overflow:hidden}
+#about .studio-founder-photo{position:absolute;inset:0;z-index:-2}
+body #about .studio-founder-photo img{width:100%;height:100%;max-height:none;object-fit:cover;object-position:center 8%;border-radius:0;display:block}
+#about .studio-founder::after{content:"";position:absolute;inset:0;z-index:-1;background:linear-gradient(90deg,transparent 35%,#11111176 52%,#111111eb 76%,#111 100%);pointer-events:none}
+#about .studio-founder-grid{display:grid;grid-template-columns:1.04fr 1fr;align-items:end;padding-block:clamp(24px,4vw,60px)}
+#about .studio-founder-copy{grid-column:2;display:grid;gap:12px;max-width:570px;justify-self:end;width:100%;min-width:0}
+body #about .studio-brand-mark{display:block;width:clamp(92px,12vw,166px);height:auto;max-height:none;aspect-ratio:1;object-fit:contain;object-position:center;justify-self:end;border-radius:0;margin-bottom:clamp(12px,3vw,40px)}
+#about .studio-eyebrow{color:var(--accent);font-weight:600;font-size:14px}
+#about .studio-founder h2,#about .studio-overview h2{margin:0;font-size:clamp(32px,4.3vw,72px);line-height:1.03}
+#about .studio-founder p,#about .studio-overview p{margin:0;max-width:62ch;color:var(--muted);font-size:clamp(16px,1.45vw,20px);line-height:1.55}
+#about .studio-founder p{color:var(--ink)}
+#about .studio-overview{display:grid;grid-template-columns:1fr 1fr;gap:clamp(24px,4vw,68px);align-items:end}
+#about .studio-overview-copy,#about .studio-overview-side{display:grid;gap:16px}
+#about p.studio-statement{color:var(--ink);font-weight:650;font-size:clamp(18px,2vw,26px)}
+#about .studio-metrics{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px;margin:0}
+#about .studio-metrics div{display:flex;flex-direction:column-reverse;justify-content:flex-end;gap:8px;min-width:0;padding:16px 10px;background:var(--card);border-radius:14px}
+#about .studio-metrics dt{color:var(--muted);font-size:clamp(12px,1.2vw,15px);line-height:1.25}
+#about .studio-metrics dd{color:var(--accent);font-size:clamp(19px,2.4vw,40px);font-weight:700;line-height:1;margin:0;white-space:nowrap}
+#about .studio-overview-side .cta{justify-self:start}
+@media(max-width:760px){
+ #about .studio-founder{min-height:0;display:block}
+ #about .studio-founder-photo{position:relative;display:block;aspect-ratio:16/9}
+ body #about .studio-founder-photo img{position:absolute;inset:0;object-position:center}
+ #about .studio-founder::after{display:none}
+ #about .studio-founder-grid{display:block;padding-block:20px 24px}
+ #about .studio-founder-copy{display:grid;justify-self:stretch}
+ body #about .studio-brand-mark{position:absolute;z-index:1;top:12px;right:var(--pad27);width:clamp(62px,17vw,108px);margin:0}
+ #about .studio-overview{grid-template-columns:minmax(0,1fr)}
+}
+</style>
+<style id="kitchen-batches-css">
+#works .works-more43{display:flex;justify-content:center;align-items:center;gap:8px 14px;flex-wrap:wrap;margin:0 0 24px}
+#works .works-more43[hidden],#works .works-more43 button[hidden]{display:none}
+#works .works-more-count43{color:var(--muted);font-size:14px}
+#grid .item .card-angles43{inset:0;border-radius:0;padding:0 6px;align-items:center;gap:0;background:transparent;pointer-events:none}
+#grid .item .card-angles43 button{padding:0;min-width:44px;min-height:44px;border-radius:50%;background:#151515db;pointer-events:auto}
+#grid .item .card-angles43 button:hover{background:#262626}
+#grid .item .card-angles43 span{position:absolute;left:50%;bottom:8px;transform:translateX(-50%);border-radius:20px;padding:3px 8px;background:#151515e6}
+#grid .item .card-angles43 button:focus-visible{outline-offset:-3px}
 </style>
 </head>
 <body id="top">
@@ -1190,7 +1219,7 @@ body #about.studio-slides{display:grid;grid-template-columns:minmax(0,1fr);gap:c
 <section class="wrap block pair" id="visit"><div><h2>Боитесь ошибиться с выбором дизайна?</h2></div><div><p>Поможем продумать каждую деталь. На замер лично приедет руководитель компании и разработает индивидуальный 3D-проект с учётом всех ваших пожеланий. В подарок — консультация по разводке электрики.</p><div class="actions"><button class="cta" data-lead="Встреча с дизайнером">Записаться на встречу с дизайнером</button></div></div></section><div class="ticker"><a href="#quiz" rel="noopener">Скидка на столешницу из камня или на встраиваемую технику</a></div>
 <section class="block wrap" id="works">
 <h2>Наши работы</h2>
-<div id="filter" role="group" aria-label="Категории работ"></div><div id="grid" aria-live="polite"></div><div id="films31" role="region" aria-labelledby="filmsTitle31">
+<div id="filter" role="group" aria-label="Категории работ"></div><div id="grid"></div><div class="works-more43" id="worksMore43" hidden><button type="button" class="border" aria-controls="grid">Смотреть далее</button><span class="works-more-count43" role="status"></span></div><div id="films31" role="region" aria-labelledby="filmsTitle31">
  <div class="film-head31"><h3 id="filmsTitle31">Видеообзоры</h3><div class="film-nav31" role="group" aria-label="Листать видеообзоры">
   <button type="button" class="round prev" data-film-step="-1" aria-controls="filmRail31" aria-label="Предыдущий видеообзор" aria-disabled="true"><svg aria-hidden="true"><use href="#arrow"></use></svg></button>
   <span class="film-count31"></span>
@@ -1222,17 +1251,37 @@ body #about.studio-slides{display:grid;grid-template-columns:minmax(0,1fr);gap:c
 <details><summary>Столешницы</summary><div class="swatch-group"><h3>Компакт-ламинат HPL</h3><div class="swatch-grid"><a href="material-photos/hpl-1.webp" target="_blank" rel="noopener" aria-label="Компакт-ламинат HPL: открыть фото 1"><img src="material-photos/hpl-1.webp" width="860" height="594" loading="lazy" decoding="async" alt="Компакт-ламинат HPL, образец 1"></a><a href="material-photos/hpl-2.webp" target="_blank" rel="noopener" aria-label="Компакт-ламинат HPL: открыть фото 2"><img src="material-photos/hpl-2.webp" width="960" height="535" loading="lazy" decoding="async" alt="Компакт-ламинат HPL, образец 2"></a><a href="material-photos/hpl-3.webp" target="_blank" rel="noopener" aria-label="Компакт-ламинат HPL: открыть фото 3"><img src="material-photos/hpl-3.webp" width="699" height="960" loading="lazy" decoding="async" alt="Компакт-ламинат HPL, образец 3"></a><a href="material-photos/hpl-4.webp" target="_blank" rel="noopener" aria-label="Компакт-ламинат HPL: открыть фото 4"><img src="material-photos/hpl-4.webp" width="770" height="770" loading="lazy" decoding="async" alt="Компакт-ламинат HPL, образец 4"></a></div></div><div class="swatch-group"><h3>Искусственный камень</h3><div class="swatch-grid"><a href="material-photos/stone-1-framed.webp" target="_blank" rel="noopener" aria-label="Искусственный камень: открыть фото 1"><img src="material-photos/stone-1-framed.webp" width="960" height="858" loading="lazy" decoding="async" alt="Искусственный камень, образец 1"></a><a href="material-photos/stone-2.webp" target="_blank" rel="noopener" aria-label="Искусственный камень: открыть фото 2"><img src="material-photos/stone-2.webp" width="736" height="960" loading="lazy" decoding="async" alt="Искусственный камень, образец 2"></a></div></div><div class="swatch-group"><h3>Столешницы на основе ДСП</h3><div class="swatch-grid"><a href="material-photos/dsp-1.webp" target="_blank" rel="noopener" aria-label="Столешницы на основе ДСП: открыть фото 1"><img src="material-photos/dsp-1.webp" width="960" height="960" loading="lazy" decoding="async" alt="Столешницы на основе ДСП, образец 1"></a></div></div></details>
 <details><summary>Фурнитура</summary><p>Черновик для согласования: работаем с фурнитурой стандартного, среднего и премиального сегмента. Подбираем решения китайских, немецких и австрийских производителей.</p></details>
 <button class="under" data-lead="Подбор материалов">Подобрать материалы</button></div></section>
-<section class="wrap block studio-slides" id="about" aria-labelledby="studioTitle">
- <h2 class="studio-visual-heading" id="studioTitle">О студии «ЛЕКСИС»</h2>
- <figure class="studio-board"><a href="./works-photos/studio-nikolai.webp" target="_blank" rel="noopener" aria-label="Увеличить слайд: Николай Шевараков, основатель студии «ЛЕКСИС»"><img src="./works-photos/studio-nikolai.webp" width="1600" height="900" loading="lazy" decoding="async" alt="Николай Шевараков на фоне кухни. Справа логотип «ЛЕКСИС» и обращение основателя."></a></figure>
- <figure class="studio-board"><a href="./works-photos/studio-about.webp" target="_blank" rel="noopener" aria-label="Увеличить слайд «О нас»"><img src="./works-photos/studio-about.webp" width="1600" height="900" loading="lazy" decoding="async" alt="О нас: 10 лет на рынке, более 3 000 проектов и более 1 500 довольных клиентов."></a></figure>
- <details class="studio-slides-caption"><summary>Читать текст слайдов</summary>
-  <p>Меня зовут Николай Шевараков. Основатель и руководитель студии мебели ЛЕКСИС. Уже 10 лет я вместе со своей командой радую заказчиков современной, стильной и долговечной мебелью. Мебелью, которая становится неотъемлемой частью интерьера.</p>
-  <p><strong>Мы воплощаем дизайн-проекты в жизнь — точно, красиво и в срок.</strong></p>
-  <p>Студия ЛЕКСИС в мебельной индустрии с 2015 года. За это время реализовано более 3 000 проектов, заработали доверие более 1 500 клиентов по всему югу России. Принимаем заказы в Ростове-на-Дону, Ростовской области, Краснодарском крае, ЛНР и ДНР.</p>
-  <p>Собственное производство — полный контроль качества, чёткие сроки и никаких посредников между клиентом и результатом.</p>
- </details>
- <div class="studio-slides-action"><button class="cta" data-lead="Консультация дизайнера">Задать вопрос дизайнеру</button></div>
+<section class="studio-site" id="about" aria-labelledby="studioTitle">
+ <div class="studio-founder">
+  <picture class="studio-founder-photo">
+   <source media="(max-width:760px)" srcset="./works-photos/studio-founder-mobile.webp">
+   <img src="./works-photos/studio-founder-photo.webp" width="1800" height="1005" loading="lazy" decoding="async" alt="Николай Шевараков на фоне кухни с тёмными фасадами">
+  </picture>
+  <div class="wrap studio-founder-grid">
+   <div class="studio-founder-copy">
+    <img class="studio-brand-mark" src="./works-photos/studio-brand-mark.webp" width="420" height="420" loading="lazy" decoding="async" alt="ЛЕКСИС, студия мебели">
+    <span class="studio-eyebrow">Основатель студии «ЛЕКСИС»</span>
+    <h2 id="studioTitle">Николай Шевараков</h2>
+    <p>Уже 10 лет мы с командой делаем современную, стильную и долговечную мебель, которая становится неотъемлемой частью интерьера.</p>
+   </div>
+  </div>
+ </div>
+ <div class="wrap block studio-overview">
+  <div class="studio-overview-copy">
+   <h2>О нас</h2>
+   <p class="studio-statement">Мы воплощаем дизайн-проекты в жизнь точно, красиво и в срок.</p>
+   <p>«ЛЕКСИС» работает в мебельной индустрии с 2015 года. Принимаем заказы в Ростове-на-Дону и Ростовской области, Краснодарском крае, ЛНР и ДНР.</p>
+   <p>Собственное производство помогает нам контролировать качество и сроки без посредников.</p>
+  </div>
+  <div class="studio-overview-side">
+   <dl class="studio-metrics">
+    <div><dt>На рынке</dt><dd>10 лет</dd></div>
+    <div><dt>Проектов</dt><dd>3&nbsp;000+</dd></div>
+    <div><dt>Довольных клиентов</dt><dd>1&nbsp;500+</dd></div>
+   </dl>
+   <button class="cta" data-lead="Консультация дизайнера">Задать вопрос дизайнеру</button>
+  </div>
+ </div>
 </section>
 </main>
 <footer class="dark" id="contacts"><div class="wrap block pair"><div><h2>Обсудим <em>проект?</em></h2><p><span class="places"><span>Ростов-на-Дону и Ростовская область</span> <span>Краснодарский край</span> <span>ЛНР и ДНР</span></span></p><button class="cta" data-lead="Обратный звонок">Обратный звонок <svg><use href="#call"></use></svg></button></div>
@@ -1509,7 +1558,10 @@ function sync34(){
 }
 new IntersectionObserver(([e])=>{seen34=e.isIntersecting;sync34()}).observe($('.hero'));
 document.addEventListener('visibilitychange',sync34);reduce34.addEventListener('change',sync34);
+projects.push(...[["Графитовая кухня с древесной нишей",["./works-photos/portfolio-kitchen-graphite.webp"],"Графитовые фасады, отделка рабочей зоны под дерево и встроенная техника.",0],["Белая угловая кухня с древесным фартуком",["./works-photos/portfolio-kitchen-white.webp"],"Гладкие белые фасады, древесная отделка рабочей зоны и контрастная техника.",0],["Синяя кухня с обеденной зоной",["./works-photos/portfolio-kitchen-blue.webp"],"Глубокие синие фасады и отдельная обеденная зона с круглым столом.",0]]);
 let group=0;
+const kitchenBatchSize=matchMedia('(max-width:760px)').matches?4:3;
+let kitchenShown=kitchenBatchSize;
 const groups=['Кухни','Шкафы','Гардеробные','Рабочие зоны','Прихожие'];
 const vk31=[
  ['Обзор кухни от ЛЕКСИС',456240663],
@@ -1522,7 +1574,7 @@ const vk31=[
 function card43(id){
  const [name,photos]=projects[id];
  const arrows=photos.length>1?`<div class="card-angles43"><button data-angle-card="${id}" data-dir="-1" aria-label="Предыдущий ракурс: ${name}">${icon()}</button><span aria-live="polite">1 / ${photos.length}</span><button data-angle-card="${id}" data-dir="1" aria-label="Следующий ракурс: ${name}">${icon()}</button></div>`:'';
- return `<article class="item"><div class="card-photo43"><button data-project="${id}" data-angle="0" aria-label="Смотреть проект: ${name}"><img loading="lazy" src="${photo(photos[0])}" alt="${name}"></button>${arrows}</div><strong>${name}</strong><button class="under" data-calc="${id}">Рассчитать стоимость</button></article>`;
+ return `<article class="item"><div class="card-photo43"><button data-project="${id}" data-angle="0" aria-label="Смотреть проект: ${name}"><img loading="lazy" src="${photo(photos[0])}" alt="${name}"></button>${arrows}</div><strong>${name}</strong><button class="under" data-calc="${id}">${(projects[id][3]??0)===0?'Хочу такую кухню':'Рассчитать стоимость'}</button></article>`;
 }
 function drawVideosWorks(){
  const films=$('#films31');
@@ -1531,13 +1583,35 @@ function drawVideosWorks(){
    return `<article><a class="movie31" href="${url}" target="_blank" rel="noopener" data-clip="${id}" aria-label="Смотреть видео в ВК — ${title}"><span>▶ Видео в ВК</span></a><a class="photo31" target="_blank" rel="noopener" href="${url}">${title}<small>Видеообзор в ВК</small></a></article>`;
  }).join('');
 }
+function idsForWorkGroup43(){
+ return projects.map((p,i)=>i).filter(i=>(projects[i][3]??0)===group);
+}
+const worksMore43=$('#worksMore43'),worksMoreBtn43=worksMore43.querySelector('button');
+function syncWorksMore43(total){
+ worksMore43.hidden=group!==0||total<=kitchenBatchSize;
+ worksMoreBtn43.hidden=kitchenShown>=total;
+ worksMore43.querySelector('[role=status]').textContent=group===0?'Показано '+Math.min(kitchenShown,total)+' из '+total:'';
+}
 function draw(){
- const ids=projects.map((p,i)=>i).filter(i=>(projects[i][3]??0)===group);
+ const ids=idsForWorkGroup43();
+ const visible=group===0?ids.slice(0,kitchenShown):ids;
  $('#grid').innerHTML=ids.length
-  ? `<section class="workgroup43" aria-label="${groups[group]}"><div class="workgrid43">${ids.map(card43).join('')}</div></section>`
+  ? `<section class="workgroup43" aria-label="${groups[group]}"><div class="workgrid43">${visible.map(card43).join('')}</div></section>`
   : '<p class="works-empty44">Фотографии проектов скоро появятся.</p>';
  [...$('#filter').children].forEach((el,i)=>el.setAttribute('aria-pressed',i===group));
+ syncWorksMore43(ids.length);
 }
+worksMoreBtn43.addEventListener('click',()=>{
+ if(group!==0)return;
+ const ids=idsForWorkGroup43(),grid=$('#grid .workgrid43'),offset=kitchenShown;
+ const added=ids.slice(offset,offset+kitchenBatchSize);
+ if(!grid||!added.length)return;
+ kitchenShown+=added.length;
+ grid.insertAdjacentHTML('beforeend',added.map(card43).join(''));
+ syncWorksMore43(ids.length);
+ grid.children[offset]?.querySelector('[data-project]')?.focus({preventScroll:true});
+ grid.children[offset]?.scrollIntoView({block:'nearest',behavior:'instant'});
+});
 groups.forEach((g,i)=>{
  const btn=document.createElement('button');btn.type='button';btn.textContent=g;btn.setAttribute('aria-controls','grid');
  btn.onclick=()=>{group=i;draw()};$('#filter').append(btn);
