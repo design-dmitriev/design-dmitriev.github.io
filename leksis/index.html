@@ -1579,6 +1579,80 @@ const options=[
 
 options.splice(2,1);
 options.splice(2,0,['До 300 тыс. ₽','300–350 тыс. ₽','350–450 тыс. ₽','450–550 тыс. ₽','550–650 тыс. ₽','От 650 тыс. ₽','Пока не определился']);
+function phoneParts50(raw,shortPrefix=false){
+ const digits=raw.replace(/\D/g,'');
+ const plus=raw.trimStart().startsWith('+');
+ if(plus&&digits[0]&&digits[0]!=='7')return null;
+ let skip=(plus&&digits[0]==='7')?1:0;
+ if(!plus&&/^[78]/.test(digits)&&(digits.length>10||(shortPrefix&&digits.length<10)))skip=1;
+ while(skip<2&&digits.length-skip>10&&/[78]/.test(digits[skip]))skip++;
+ if(digits.length-skip>10)return null;
+ return {number:digits.slice(skip),skip,plus};
+}
+function phoneFormat50(digits){
+ if(!digits)return '+7';
+ let out='+7 ('+digits.slice(0,3);
+ if(digits.length>3)out+=') '+digits.slice(3,6);
+ if(digits.length>6)out+='-'+digits.slice(6,8);
+ if(digits.length>8)out+='-'+digits.slice(8,10);
+ return out;
+}
+function bindPhone50(tel,save=()=>{}){
+ function rewrite(raw,caret){
+   tel.setCustomValidity('');
+   const parsed=phoneParts50(raw,true);
+   if(!parsed||!raw.replace(/\D/g,'')){
+     tel.value=raw.trim()==='+'?'+':(parsed?'':raw);
+     save(tel.value);return;
+   }
+   const next=phoneFormat50(parsed.number);
+   if(next!==tel.value){
+     tel.value=next;
+     let cursor=next.length;
+     if(caret<raw.length){
+       let before=raw.slice(0,caret).replace(/\D/g,'').length-parsed.skip;
+       cursor=next.length<=2?next.length:4;
+       while(before>0&&cursor<next.length){if(/\d/.test(next[cursor]))before--;cursor++;}
+     }
+     tel.setSelectionRange(cursor,cursor);
+   }
+   save(tel.value);
+ }
+ tel.addEventListener('input',()=>rewrite(tel.value,tel.selectionStart??tel.value.length));
+ tel.addEventListener('paste',event=>{
+   const text=event.clipboardData?.getData('text')||'';
+   const parsed=phoneParts50(text);
+   if(parsed?.number.length!==10)return;
+   event.preventDefault();
+   tel.value=phoneFormat50(parsed.number);
+   tel.setCustomValidity('');
+   save(tel.value);
+ });
+ tel.addEventListener('beforeinput',event=>{
+   if(!event.cancelable||!/^deleteContent(?:Backward|Forward)$/.test(event.inputType)||tel.selectionStart!==tel.selectionEnd||!tel.value.startsWith('+7'))return;
+   const start=tel.selectionStart,back=event.inputType==='deleteContentBackward';
+   if(back&&tel.value==='+7'&&start===2){
+     event.preventDefault();tel.value='';tel.setCustomValidity('');save('');return;
+   }
+   const dir=back?-1:1;
+   let i=start-(back?1:0);
+   if(i<2||i>=tel.value.length||/\d/.test(tel.value[i]))return;
+   while(i>=2&&i<tel.value.length&&!/\d/.test(tel.value[i]))i+=dir;
+   if(i<2||i>=tel.value.length)return;
+   event.preventDefault();
+   rewrite(tel.value.slice(0,i)+tel.value.slice(i+1),i);
+ });
+}
+function validatePhone50(tel){
+ const parsed=phoneParts50(tel.value);
+ if(parsed?.number.length!==10){
+   tel.setCustomValidity('Введите 10 цифр номера после +7.');
+   tel.reportValidity();
+   return false;
+ }
+ tel.value=phoneFormat50(parsed.number);
+ return true;
+}
 let step=0,answers=[],selected='',autoTimer,phoneDraft='';
 const box=$('#questions');
 function transitionTo(n){
@@ -1615,14 +1689,10 @@ function quiz(){
   if(step===5){
     const tel=$('#request input[type=tel]');
     tel.value=phoneDraft;
-    tel.oninput=()=>{
-      tel.setCustomValidity('');
-      phoneDraft=tel.value;
-    };
+    bindPhone50(tel,value=>{phoneDraft=value});
     $('#request').onsubmit=e=>{
       e.preventDefault();
-      const digits=tel.value.replace(/\D/g,'');
-      if(!/^([78])?\d{10}$/.test(digits)){tel.setCustomValidity('Введите 10 цифр номера после +7');tel.reportValidity();return}
+      if(!validatePhone50(tel))return;
       start('');box.innerHTML=checked43+'<div class="actions"><button type="button" class="border" id="restart43">Рассчитать заново</button></div>';
       $('#restart43').onclick=()=>start('');box.querySelector('[role=status]').focus({preventScroll:true});
     };
@@ -1743,10 +1813,10 @@ function lead(subject,context=''){
    const next=event.key==='Home'?0:event.key==='End'?all.length-1:(i+all.length+(event.key==='ArrowDown'?1:-1))%all.length;
    focusOption(all[next]);
  });
- tel.addEventListener('input',()=>tel.setCustomValidity(''));
+ bindPhone50(tel);
  f.onsubmit=e=>{
  e.preventDefault();
- if(!/^(?:7|8)?[0-9]{10}$/.test(tel.value.replace(/\D/g,''))){tel.setCustomValidity('Введите 10 цифр номера после +7');tel.reportValidity();return;}
+ if(!validatePhone50(tel))return;
  const testData=new FormData(f);
  if(!testData.get('furniture')){feedback.hidden=false;trigger.setAttribute('aria-invalid','true');trigger.focus({preventScroll:true});return;}
  const kind=testData.get('furniture');
