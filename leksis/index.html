@@ -1115,6 +1115,25 @@ body :is(#meet19,#request) .consent51{margin:0;padding:0;background:transparent;
 #questions .tiles35.qLayout button[aria-pressed=true]{background:var(--accent);color:var(--accent-ink)}
 @media(max-width:760px){#questions .tiles35.qLayout{grid-template-columns:repeat(2,minmax(0,1fr));gap:8px}}
 </style>
+<style id="lexis-presentation-background">
+#reviews svg.vk32{stroke:none}
+body{
+  --showroom-diagonal:repeating-linear-gradient(61deg,#ffffff06 0 46px,#ffffff02 46px 83px,transparent 83px 126px,#00000030 126px 166px,transparent 166px 192px);
+  --showroom-glow:rgb(255 121 14 / .1);
+}
+main{
+  background-color:#111;
+  background-image:radial-gradient(ellipse 52vw 36rem at 91% 11%,var(--showroom-glow),transparent 74%),radial-gradient(ellipse 50vw 35rem at 4% 68%,rgb(255 121 14 / .07),transparent 72%),var(--showroom-diagonal);
+}
+main > :is(#quiz,#reviews,.dark),body > #contacts{
+  background-color:#151515;
+  background-image:radial-gradient(ellipse 34rem 22rem at 100% 0%,var(--showroom-glow),transparent 76%),var(--showroom-diagonal);
+}
+main > #reviews{
+  background-color:#111;
+  background-image:radial-gradient(ellipse 32rem 20rem at 0% 12%,rgb(255 121 14 / .06),transparent 75%),var(--showroom-diagonal);
+}
+</style>
 </head>
 <body id="top">
 <svg style="display:none" xmlns="http://www.w3.org/2000/svg"><defs>
