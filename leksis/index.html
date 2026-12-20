@@ -1205,19 +1205,17 @@ body #about .studio-brand-mark{display:block;width:clamp(92px,12vw,166px);height
 <style id="promo-swipe-css54">
 .promo-ribbon54{display:flex;align-items:stretch;background:var(--accent);color:var(--accent-ink);overflow:hidden}
 .promo-ribbon54 .promo-link54{display:block;flex:1;min-width:0;overflow:hidden;color:inherit;text-decoration:none}
-.promo-ribbon54 .promo-link54:focus-visible,.promo-ribbon54 button:focus-visible{outline:2px solid #171717;outline-offset:-4px}
-.promo-track54{display:flex;width:max-content;animation:promo-run54 30s linear infinite}
+.promo-ribbon54 .promo-link54:focus-visible{outline:2px solid #171717;outline-offset:-4px}
+.promo-track54{display:flex;width:max-content;animation:promo-run54 36s linear infinite}
 .promo-cycle54{display:flex;align-items:center;justify-content:space-around;flex:none;min-width:100vw}
 .promo-cycle54>span{display:flex;align-items:center;justify-content:center;gap:12px;min-width:clamp(215px,27vw,350px);padding:10px 16px;font-weight:650;font-size:clamp(16px,2.4vw,25px);white-space:nowrap}
 .promo-cycle54 b{font-size:1.55em;line-height:1;font-weight:750}
 .promo-cycle54 i{font-style:normal;font-size:.72em;opacity:.7;margin-left:12px}
-.promo-ribbon54 .promo-pause54{display:grid;place-items:center;align-self:stretch;min-width:48px;color:inherit;background:rgb(0 0 0 / .08);border:0}
-.promo-pause54 svg{width:20px;height:20px;fill:none;stroke-width:1.9}
-.promo-pause54[aria-pressed=false] .promo-play-icon54,.promo-pause54[aria-pressed=true] .promo-pause-icon54,.promo-static54{display:none}
-.promo-ribbon54.is-paused .promo-track54{animation-play-state:paused}
+.promo-static54{display:none}
+.promo-link54:focus-visible .promo-track54{animation-play-state:paused}
 @keyframes promo-run54{to{transform:translateX(-50%)}}
 @media(prefers-reduced-motion:reduce){
- .promo-ribbon54 .promo-track54,.promo-ribbon54 .promo-pause54{display:none}
+ .promo-ribbon54 .promo-track54{display:none}
  .promo-static54{display:block;text-align:center;padding:12px 16px;font-weight:650}
 }
 #quiz .quiz-offer54{width:fit-content;margin:6px 0 12px;padding:5px 12px;border:1px solid var(--accent);border-radius:8px;color:var(--ink);font-size:14px;line-height:1.4}
@@ -1277,7 +1275,7 @@ body #about .studio-brand-mark{display:block;width:clamp(92px,12vw,166px);height
   <span class="promo-track54" aria-hidden="true"><span class="promo-cycle54"><span><b>15%</b> скидка на заказ <i>✦</i></span><span><b>15%</b> скидка на заказ <i>✦</i></span><span><b>15%</b> скидка на заказ <i>✦</i></span><span><b>15%</b> скидка на заказ <i>✦</i></span></span><span class="promo-cycle54"><span><b>15%</b> скидка на заказ <i>✦</i></span><span><b>15%</b> скидка на заказ <i>✦</i></span><span><b>15%</b> скидка на заказ <i>✦</i></span><span><b>15%</b> скидка на заказ <i>✦</i></span></span></span>
   <span class="promo-static54" aria-hidden="true">Скидка <b>15%</b> на заказ</span>
  </a>
- <button type="button" class="promo-pause54" aria-label="Пауза бегущей строки" aria-pressed="false"><svg viewBox="0 0 24 24" aria-hidden="true"><path class="promo-pause-icon54" d="M9 5v14m6-14v14"/><path class="promo-play-icon54" d="m9 5 10 7-10 7z"/></svg></button>
+
 </div>
 <section class="block wrap" id="works">
 <h2>Наши работы</h2>
@@ -1381,12 +1379,6 @@ function scrollUI(){
   const rect45=$('#questions').getBoundingClientRect();$('#up').classList.toggle('show',scrollY>innerHeight&&(rect45.bottom<innerHeight-100||rect45.top>innerHeight));
 }
 addEventListener('scroll',scrollUI,{passive:true});scrollUI();
-const promo54=$('#promoRibbon54'),pausePromo54=promo54.querySelector('button');
-pausePromo54.onclick=()=>{
- const stop=pausePromo54.getAttribute('aria-pressed')!=='true';
- pausePromo54.setAttribute('aria-pressed',String(stop));
- promo54.classList.toggle('is-paused',stop);
-};
 function show(html, gallery=false){
   modal.classList.toggle('gallery',gallery);
   content.innerHTML=html;
