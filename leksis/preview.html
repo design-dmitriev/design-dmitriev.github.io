@@ -749,7 +749,7 @@ main :is(.cta,.border),#works .center .under,#materials .under,#filter button,#s
 @media(max-width:1000px){#steps ol li,#steps details{padding:16px}#steps li h3{font-size:20px}#steps summary{font-size:16px}}
 @media(max-width:720px){#steps,#steps ol{grid-template-columns:1fr;gap:12px}#steps>div:first-child{display:contents}#steps h2{margin-bottom:8px}#steps .cta{grid-row:3;width:100%;justify-content:center;margin:4px 0}#steps summary{min-height:32px}}
 </style><style>
-body img.full41{object-fit:contain!important;object-position:center!important;background-position:center;background-size:100% 100%;background-repeat:no-repeat}
+
 </style><style>
 #steps .terms42{display:flex;align-items:flex-start;gap:16px;margin-top:20px;padding:0 24px}
 #steps .terms42 svg{flex:none;width:28px;height:28px;color:#ff790e}
@@ -870,6 +870,72 @@ body #materials .swatch-grid img{display:block;width:100%;height:100%;max-height
 @media(max-width:600px){#materials .swatch-grid{grid-template-columns:repeat(2,minmax(0,1fr));gap:8px}}
 </style>
 <style>.legal43{width:min(calc(100% - 24px),620px);max-height:calc(100dvh - 24px);overflow:auto}.legal43 .sheet{padding:clamp(16px,4vw,36px);display:grid;gap:12px}.legal43 h2{font-size:clamp(22px,5vw,32px);line-height:1.15}.legal43 p{margin:0;line-height:1.5;overflow-wrap:anywhere}.legal43 a{color:inherit;text-decoration:underline}.legal43 .legal-note43{font-size:14px;color:#e3e3e5}.legal-links43{display:flex;flex-wrap:wrap;column-gap:16px}.consent43 .legal-links43 button{min-height:44px}</style>
+<style>
+/* Preview polish: fixed media frames and a shared control rhythm. */
+#grid .item{display:flex;flex-direction:column;align-items:stretch;min-width:0}
+#grid .item strong{display:block;line-height:1.26;overflow-wrap:anywhere;margin:12px 0}
+#grid .item button[data-calc]{margin-top:auto;min-height:44px;background:#2c2d30!important;border:0!important;color:#ff9a4f;box-shadow:none;padding:8px 10px}
+#grid .item button[data-calc]:hover{background:#39312b!important;box-shadow:none}
+#grid .item .card-photo43{flex-shrink:0}
+#grid .item .card-photo43>button>img,#questions .tiles35 img,#materials .swatch-grid a img,.ticker img{object-fit:cover;object-position:center}
+#grid .item .card-angles43{inset:auto 0 0;padding:0 4px;gap:4px;background:linear-gradient(transparent,#101113da);border-radius:0;font-variant-numeric:tabular-nums}
+#works .center{gap:12px}
+#works .center .under,#works .center .vk-reviews43{flex:0 1 270px;background:#35363a;color:white;border:0;padding:10px 16px;min-height:48px;text-align:center;line-height:1.25}
+#works .center .under:hover{background:#45464a}
+#works #filter button{border:0;background:#303135;color:white;text-align:center;line-height:1.2}
+#works #filter [aria-pressed=true]{background:var(--accent);color:#171717}
+#reviews .switch30 button[aria-pressed=true]{border:0;background:var(--accent);color:#171717}
+#quote-strip43>.round{border:0;background:#393a3d}
+#questions .tiles35 button{border-color:transparent}
+#questions .tiles35 button:not([aria-pressed=true]):after{display:none}
+#questions .tiles35 button[aria-pressed=true]:after{inset:10px 10px auto auto}
+#contacts .bottom{justify-content:flex-start;column-gap:24px}
+#contacts .contact43 span{line-height:1.35}
+#steps h2 em{white-space:normal}
+
+#modal:has(#meet19){width:min(calc(100% - 24px),560px);max-width:560px;max-height:calc(100dvh - 24px);color:#fff;background:#222326;overflow:auto;scrollbar-width:thin}
+#modal:has(#meet19)>.close{top:12px;right:12px;width:44px;height:44px;color:#fff;background:#36373b;border:0}
+#modal:has(#meet19)>.close:hover{background:#505157}
+#meet19{display:grid;gap:16px;padding:24px;min-width:0}
+#meet19 h2{margin:0;padding-right:46px;font-size:clamp(22px,5vw,32px);line-height:1.15;text-wrap:pretty}
+#meet19 .form-context45,#meet19>p:last-child{margin:0;color:#d0d0d3;font-size:14px;line-height:1.4}
+#meet19>p:last-child{text-align:center}
+.form-fields45{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}
+.form-fields45>label:last-child{grid-column:1/-1}
+:is(#meet19,#request) label:not(.consent43 label){display:grid;gap:6px;min-width:0;font-size:16px;font-weight:600;line-height:1.25}
+#meet19 input:not([type=checkbox]),#meet19 select,#quiz #request input[type=tel]{display:block;width:100%;margin:0;min-height:48px;padding:10px 12px;border:1px solid #74757a;border-radius:10px;line-height:1.35;font-family:inherit;font-weight:400;font-size:16px;background:#2b2c30!important;color:white;color-scheme:dark;box-sizing:border-box}
+#meet19 select{padding-inline-end:24px;cursor:pointer}
+#meet19 select:focus-visible{outline:2px solid var(--accent);outline-offset:2px}
+:is(#meet19,#request) input:not([type=checkbox])::placeholder{color:#b4b4ba;opacity:1}
+:is(#meet19,#request) .consent43{margin:0;gap:2px;background:#2c2d31;padding:4px 12px;border-radius:12px}
+:is(#meet19,#request) .consent43 label{min-height:44px;align-items:center;font-size:14px;cursor:pointer}
+:is(#meet19,#request) .legal-links43{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:6px 12px}
+:is(#meet19,#request) .legal-links43 button{display:flex;align-items:flex-start;width:100%;padding-block:8px;line-height:1.25;min-height:44px;font-size:14px;}
+body #modal #meet19 button.cta,body #questions #finish{margin:0;background:var(--accent)!important;color:#171717;border:0!important;box-shadow:none;min-height:48px;line-height:1.25;padding:10px 16px}
+body #modal #meet19 button.cta:hover,body #questions #finish:hover{background:#ff953f!important}
+#questions #request{display:grid;margin:16px 0 12px;gap:12px;width:min(100%,520px)}
+#request details{background:#2c2d31;margin:0;padding:0 12px;border-radius:10px}
+#request details summary{min-height:44px;display:flex;align-items:center;justify-content:space-between;gap:8px;cursor:pointer}
+#request details summary::after{content:"＋"}
+#request details[open] summary::after{content:"−"}
+#request details span{display:block;padding-bottom:12px}
+#questions #request small{margin:0;color:#d0d0d3}
+#questions #request+.actions{display:grid;grid-template-columns: minmax(88px,auto) minmax(0,1fr);gap:10px;width:min(100%,520px)}
+#questions #request+.actions #back{border:0;background:#38393c;color:#fff}
+@media(max-width:760px){
+ #works .center{grid-template-columns:repeat(2,minmax(0,1fr));gap:8px}
+ #works .center .under{padding:10px 8px}
+ #contacts .bottom{display:grid;gap:2px;justify-content:start;padding-block:12px 24px}
+ #contacts .bottom button{justify-self:start;text-align:left}
+}
+@media(max-width:480px){
+ #meet19{padding:20px 16px 16px;gap:12px}
+ .form-fields45{grid-template-columns:minmax(0,1fr);gap:10px}
+ #grid .item strong{font-size:clamp(14px,4vw,16px)}
+ #grid .item button[data-calc]{font-size:13px}
+}
+@media(max-width:360px){#works .center{grid-template-columns:minmax(0,1fr)}}
+</style>
 </head>
 <body id="top">
 <svg style="display:none" xmlns="http://www.w3.org/2000/svg"><defs>
@@ -935,7 +1001,7 @@ body #materials .swatch-grid img{display:block;width:100%;height:100%;max-height
 <footer class="dark" id="contacts"><div class="wrap block pair"><div><h2>Обсудим <em>проект?</em></h2><p><span class="places"><span>Ростов-на-Дону и Ростовская область</span> <span>Краснодарский край</span> <span>ЛНР и ДНР</span></span></p><button class="cta" data-lead="Обратный звонок">Обратный звонок <svg><use href="#call"></use></svg></button></div>
 <div class="links"><div class="contact43"><span>Консультация дизайнера и запись на замер</span><a href="tel:+79281124999">+7 (928) 112-49-99</a></div><div class="contact43"><span>Руководитель компании</span><a href="tel:+79518402038">+7 (951) 840-20-38</a></div>
 <nav><a href="https://vk.ru/im/convo/-160000574">ВКонтакте</a><a href="https://t.me/LEKSIS_MEBEL">Телеграм</a><a href="https://wa.me/79281124999">WhatsApp</a></nav></div></div>
-<div class="wrap bottom">© ЛЕКСИС · Тестовые формы без отправки <button data-info="privacy">Политика обработки данных</button><a href="#top">Наверх</a></div></footer>
+<div class="wrap bottom">© ЛЕКСИС · Тестовые формы без отправки <button data-info="privacy">Политика обработки данных</button></div></footer>
 <a aria-label="Наверх" href="#top" id="up"><svg><use href="#arrow"></use></svg></a>
 <dialog aria-labelledby="modalTitle" id="modal"><button aria-label="Закрыть" class="close">×</button><div id="content"></div></dialog>
 <dialog class="legal43" id="consent43" aria-labelledby="consent-title43"><div class="sheet"><h2 id="consent-title43">Согласие на обработку персональных данных</h2><p class="legal-note43">Проект для согласования. Демо не принимает заявки.</p><p>Отмечая отдельный флажок, я даю согласие индивидуальному предпринимателю Шеваракову Николаю Александровичу (ИНН 132611479551, ОГРНИП 323619600061898) на обработку сведений, которые я указываю в форме «ЛЕКСИС», чтобы рассмотреть мою заявку, связаться со мной по указанному номеру, уточнить параметры мебели и по моему запросу подготовить предварительный расчёт или согласовать встречу либо замер.</p><p><strong>Данные:</strong> номер телефона, имя (если запрашивается формой), выбранный вид мебели и ответы на вопросы расчёта. <strong>Действия:</strong> сбор, запись, систематизация, хранение, уточнение, извлечение, использование для ответа, блокирование, удаление и уничтожение, с автоматизацией и без неё.</p><p>Согласие действует до обработки заявки либо до его отзыва, в зависимости от того, что наступит раньше, если для дальнейшей обработки нет отдельного законного основания. Отозвать согласие можно письмом на <a href="mailto:stydia_leksis-mebel@mail.ru">stydia_leksis-mebel@mail.ru</a>. Это согласие не распространяется на рекламу и рассылки.</p><form method="dialog"><button class="border" type="submit">Закрыть</button></form></div></dialog>
@@ -1350,9 +1416,9 @@ function quiz(){
   $('#stage').textContent=`Шаг ${step+1} из ${questions.length}`;
   let body='';
   if(step===5){
-    body=`<form method="dialog" id="request"><p>Проверьте свои ответы.</p>
-    <details><summary>Ваши ответы</summary><span id="summary29"></span></details>
-    <label>Ваш телефон<input type="tel" name="phone" autocomplete="tel" placeholder="+7 (900) 123 45 67" required maxlength="22"></label>${consent43}
+    body=`<form method="dialog" id="request">
+    <label>Ваш телефон<input type="tel" name="phone" autocomplete="tel" placeholder="+7 (900) 123 45 67" required maxlength="22"></label>
+    <details><summary>Ваши ответы</summary><span id="summary29"></span></details>${consent43}
     <small>Демо. Телефон не сохраняется и не отправляется.</small></form>`;
   }else{
     body=`${step===2?'<small>Выберите желаемую сумму — это ориентир для дизайнера. Точную стоимость определим после согласования комплектации.</small>':''}
@@ -1368,8 +1434,6 @@ function quiz(){
     tel.value=phoneDraft;
     tel.oninput=()=>{
       tel.setCustomValidity('');
-      let n=tel.value.replace(/\D/g,'').replace(/^[78]/,'').slice(0,10);
-      if(tel.value.length>phoneDraft.length&&n)tel.value='+7 ('+n.slice(0,3)+(n.length>3?') '+n.slice(3,6):'')+(n.length>6?'-'+n.slice(6,8):'')+(n.length>8?'-'+n.slice(8):'');
       phoneDraft=tel.value;
     };
     $('#request').onsubmit=e=>{
@@ -1397,17 +1461,18 @@ const consent43='<div class="consent43"><label><input type="checkbox" name="cons
 const furniture43=['Кухня','Шкаф','Гардеробная','Прихожая','Рабочая зона','Мебель для ванной','Другая мебель'];
 const checked43='<div class="test-result43" role="status" tabindex="-1"><h3>Данные проверены</h3><p>Это предпросмотр: данные очищены, заявка не отправлена.</p></div>';
 function lead(subject,context=''){
- show('<form method="dialog" class="sheet" id="meet19"><h2 id="modalTitle"></h2><p></p><label>Имя<input name="name" autocomplete="given-name" required pattern=".*[^ ].*" maxlength="70"></label><label>Телефон<input name="phone" type="tel" autocomplete="tel" required maxlength="22" placeholder="+7 (900) 123 45 67"></label><label>Что планируете изготовить?</label><details id="select19"><summary>Выберите мебель</summary></details><input type="hidden" name="furniture"><small role="alert"></small>'+consent43+'<button class="cta">Проверить заявку</button><p>Демо. Заявка не отправляется.</p></form>');
- const f=$('#meet19'),picker=$('#select19'),summary=picker.querySelector('summary');
+ show('<form method="dialog" class="sheet" id="meet19"><h2 id="modalTitle"></h2><p class="form-context45"></p><div class="form-fields45"><label>Имя<input name="name" autocomplete="given-name" placeholder="Как к вам обращаться" required pattern=".*[^ ].*" maxlength="70"></label><label>Телефон<input name="phone" type="tel" autocomplete="tel" required maxlength="22" placeholder="+7 (900) 123 45 67"></label><label>Что планируете изготовить?<select id="furniture45" name="furniture" required><option value="" disabled selected>Выберите мебель</option></select></label></div>'+consent43+'<button class="cta">Проверить заявку</button><p>Демо. Заявка не отправляется.</p></form>');
+ const f=$('#meet19'),picker=f.elements.furniture,tel=f.elements.phone;
  $('#modalTitle').textContent=subject.includes('замер')?'Замер с руководителем компании':subject;
- f.querySelector('p').textContent=context;
- let choice='';
- for(const name of furniture43){
- const option=document.createElement('button');option.type='button';option.textContent=name;option.onclick=()=>{choice=name;f.elements.furniture.value=name;summary.textContent=name;picker.open=false;f.querySelector('small').textContent='';summary.focus()};picker.append(option);
- if(subject===name)option.click()
- }
- f.onsubmit=e=>{e.preventDefault();if(!choice){f.querySelector('small').textContent='Выберите мебель';summary.focus();return}
- if(!/^(?:7|8)?[0-9]{10}$/.test(f.querySelector('[type=tel]').value.replace(/[^0-9]/g,''))){f.querySelector('small').textContent='Проверьте номер телефона';return}
+ const description=f.querySelector('.form-context45');
+ description.hidden=!context;
+ description.textContent=context;
+ for(const name of furniture43)picker.add(new Option(name,name));
+ if(furniture43.includes(subject))picker.value=subject;
+ tel.addEventListener('input',()=>tel.setCustomValidity(''));
+ f.onsubmit=e=>{
+ e.preventDefault();
+ if(!/^(?:7|8)?[0-9]{10}$/.test(tel.value.replace(/\D/g,''))){tel.setCustomValidity('Введите 10 цифр номера после +7');tel.reportValidity();return;}
  const testData=new FormData(f);
  const kind=testData.get('furniture');
  f.reset();show('<div class="sheet test-result43"><h2 id="modalTitle">Данные проверены</h2><p class="selected43"></p><p>Это предпросмотр: данные очищены, заявка не отправлена.</p></div>');
@@ -1515,26 +1580,6 @@ clips35.forEach((card,i)=>card.querySelector('.watch')?.addEventListener('click'
 document.querySelectorAll('.ticker a').forEach(a=>{
  a.innerHTML=options[4].map((t,i)=>`<span><img src="${photo(giftPhotos43[i])}" alt="">${t}</span>`).join('');
 });
-</script><script>
-(()=>{
- const selector='#grid .item img,#questions .tiles35 img,#about img,.ticker img';
- const cache=new Map();
- function fit(img){
-  if(!(img instanceof HTMLImageElement)||!img.matches(selector)||!img.naturalWidth)return;
-  img.classList.add('full41');
-  const key=img.currentSrc||img.src;
-  if(!cache.has(key)){
-   const canvas=document.createElement('canvas');canvas.width=canvas.height=48;
-   const ctx=canvas.getContext('2d');
-   ctx.filter='blur(4px) brightness(74%)';
-   ctx.drawImage(img,-12,-12,72,72);
-   try{cache.set(key,canvas.toDataURL('image/jpeg',.85))}catch{return}
-  }
-  img.style.backgroundImage='url("'+cache.get(key)+'")';
- }
- document.addEventListener('load',e=>fit(e.target),true);
- document.querySelectorAll(selector).forEach(fit);
-})();
 </script></body></html>
 <!-- Copyright 2018 The Manrope Project Authors (https://github.com/googlefonts/manrope)
 
