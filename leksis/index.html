@@ -1090,6 +1090,16 @@ body :is(#meet19,#request) .consent51{margin:0;padding:0;background:transparent;
 :is(#meet19,#request) .consent51 .consent-policy51 button{display:inline-flex;align-items:center;min-height:44px;color:inherit;text-align:left}
 :is(#meet19,#request) .consent51 .consent-policy51 button:hover{color:var(--accent)}
 </style>
+<style>
+#questions .tiles35.q2{grid-template-columns:repeat(3,minmax(0,1fr))}
+#questions .tiles35.q2 button[type=button]{height:100%;min-height:76px;text-align:left}
+#questions .tiles35.q2 button:last-child{grid-column:1/-1}
+#questions .tiles35.q2 strong{display:block;font-weight:650}
+#questions .tiles35.q2 button small{margin-top:4px;font-size:14px;line-height:1.4;color:var(--muted)}
+#questions .tiles35.q2 button[aria-pressed=true] small{color:inherit}
+@media(max-width:1080px){#questions .tiles35.q2{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media(max-width:600px){#questions .tiles35.q2{grid-template-columns:minmax(0,1fr)}#questions .tiles35.q2 button[type=button]{min-height:64px}}
+</style>
 </head>
 <body id="top">
 <svg style="display:none" xmlns="http://www.w3.org/2000/svg"><defs>
@@ -1596,7 +1606,7 @@ for(const el of [$('#quote'),$('#vids')]){
  },el.id==='quote'?14000:9000)
 }
 const giftPhotos43=[3,46];
-const budgetNotes45=[];
+const budgetNotes45=["Обсудим, какие варианты возможны в этом бюджете.","Практичные фасады и удобное хранение.","Больше вариантов отделки и систем хранения.","Выразительная отделка и акцент на долговечности.","Дизайн под интерьер и продуманная эргономика.","Индивидуальная концепция и широкий выбор материалов.","Дизайнер поможет подобрать бюджет под ваши пожелания."];
 const questions=['Выберите стиль','Укажите примерные размеры вашей будущей кухни.','В какой примерный бюджет вы рассчитываете уложиться?','Что для вас важнее при выборе кухни?','Выберите подарок','Оставьте свои контакты'];
 const options=[
  ['Классический стиль','Современный стиль','Скандинавский стиль','Минимализм'],
@@ -1706,7 +1716,7 @@ function quiz(){
     <small>Демо. Телефон не сохраняется и не отправляется.</small></form>`;
   }else{
     body=`${step===2?'<small>Выберите желаемую сумму — это ориентир для дизайнера. Точную стоимость определим после согласования комплектации.</small>':''}
-    <div role="group" aria-labelledby="questionTitle" class="tiles35 q${step}">${options[step].map((o,i)=>`<button type="button" aria-pressed="${answers[step]===o}" value="${i}">${step===0||step===4?`<img alt="" src="${photo(step===0?(i===3?61:'style'+i):giftPhotos43[i])}">`:''}<span>${o}${step===2&&budgetNotes45[i]?`<small>${budgetNotes45[i]}</small>`:""}</span></button>`).join('')}</div>`;
+    <div role="group" aria-labelledby="questionTitle" class="tiles35 q${step}">${options[step].map((o,i)=>`<button type="button" aria-pressed="${answers[step]===o}" value="${i}">${step===0||step===4?`<img alt="" src="${photo(step===0?(i===3?61:'style'+i):giftPhotos43[i])}">`:''}<span>${step===2?`<strong>${o}</strong><small>${budgetNotes45[i]}</small>`:o}</span></button>`).join('')}</div>`;
   }
   box.innerHTML=`<div><h3 tabindex="-1" id="questionTitle">${questions[step]}</h3>${body}
   <div class="actions"><button id="back" class="border" ${step?'':'disabled'}>Назад</button>
