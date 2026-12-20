@@ -1265,8 +1265,8 @@ function layoutReviews(){
     reviewFirst=pages[i];
     const chunk=quotes.slice(reviewFirst,pages[i+1]??quotes.length);
     $('#quote').style.gridTemplateColumns='repeat('+chunk.length+',minmax(0,1fr))';
-    $('#quote').innerHTML=chunk.map(([name,date,rating,text],idx)=>
-      `<article><div class="review-author"><span aria-hidden="true" style="background:${['#3879bb','#885bbb','#327d73','#a75458','#4966ad'][(reviewFirst+idx)%5]}">${name.split(' ').map(w=>w[0]).join('')}</span><div><strong>${name}</strong><small>${date} · <span class="rating37">${rating} из 5</span></small></div></div>
+    $('#quote').innerHTML=chunk.map(([name,date,,text],idx)=>
+      `<article><div class="review-author"><span aria-hidden="true" style="background:${['#3879bb','#885bbb','#327d73','#a75458','#4966ad'][(reviewFirst+idx)%5]}">${name.split(' ').map(w=>w[0]).join('')}</span><div><strong>${name}</strong><small>${date}</small></div></div>
       <blockquote>${text}</blockquote></article>`
     ).join('');
   },$('#quote'));
