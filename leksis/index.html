@@ -1262,6 +1262,18 @@ header .bar .phone{font-variant-numeric:tabular-nums}
  header .bar .calc22{width:100%}
 }
 </style>
+<style id="help-offer-style55">
+#modal:has(.help-offer55){background:#f4f3f0;color:#212121;border:1px solid #fff9;box-shadow:0 18px 64px #0e0e0e45}
+#modal:has(.help-offer55)::backdrop{background:#10101080}
+#modal .help-offer55{padding:clamp(62px,10vw,76px) clamp(20px,5vw,36px) clamp(24px,6vw,36px)}
+#modal .help-offer55 h2{color:#212121;margin:0 0 12px;font-size:clamp(25px,6vw,36px);line-height:1.13;text-wrap:balance}
+#modal .help-offer55 p{color:#494949;margin:0;line-height:1.55}
+#modal .help-offer55 .cta{margin-top:22px;background:var(--accent)!important;color:#171717!important;border:1px solid var(--accent)!important;box-shadow:none}
+#modal .help-offer55 .cta:hover{background:#ff922f!important}
+#modal:has(.help-offer55)>.close{background:#e8e6e2;color:#292929;border:0}
+#modal:has(.help-offer55)>.close:hover{background:#dddad5}
+@media(max-width:480px){#modal .help-offer55 .cta{width:100%}}
+</style>
 </head>
 <body id="top">
 <svg style="display:none" xmlns="http://www.w3.org/2000/svg"><defs>
@@ -2184,7 +2196,7 @@ let prompted=false;
 function offer(){
   if(matchMedia("(pointer:coarse)").matches||prompted||modal.open||!$('#panel').inert||document.hidden||step>0||scrollY<150)return;
   prompted=true;
-  show('<div class="sheet"><h2 id="modalTitle">Нужна помощь с выбором?</h2><p>На замер лично приедет руководитель компании. Прямо на месте составим 3D-проект. </p><button class="cta" data-lead="Запись на замер">Записаться на замер</button></div>');
+  show('<div class="sheet help-offer55"><h2 id="modalTitle">Нужна помощь с выбором?</h2><p>На замер лично приедет руководитель компании. Прямо на месте составим 3D-проект. </p><button class="cta" data-lead="Запись на замер">Записаться на замер</button></div>');
 }
 setTimeout(()=>document.addEventListener('mouseleave',e=>{if(e.clientY<=0)offer()}),10000);
 setTimeout(offer,120000);
