@@ -225,7 +225,7 @@ dialog::backdrop{background:#101010c2}
 @keyframes appear{from{opacity:.5;transform:scale(1.035)}to{opacity:1;transform:none}}
 @media(hover:hover){
 nav a:hover,.under:hover,.phone:hover,#panel a:hover,#project:hover,.links a:hover,summary:hover{color:var(--accent)}
-.cta:hover,.round:hover,.border:hover,.close:hover,#filter button:hover{background:var(--accent);color:var(--accent-ink);border-color:var(--accent)}
+.cta:hover,.round:hover,.border:hover,#filter button:hover{background:var(--accent);color:var(--accent-ink);border-color:var(--accent)}
 .item:hover img{transform:scale(1.045)}
 }
 @media(max-width:1180px){
@@ -391,6 +391,8 @@ body .pair>*{min-width:0}
 #quote .review-author small,.links{color:var(--muted)}
 li:before,h2 em{color:var(--accent)}
 .close{color:var(--accent-ink)}
+button.close:hover{background:#e8e6e2;color:#292929;border-color:transparent}
+button.close:focus-visible{outline:2px solid #858585;outline-offset:3px}
 #filter [aria-pressed=true],#switch22 [aria-pressed=true],.cta,#nav22 button{background:var(--accent);color:var(--accent-ink);border-color:transparent}
 #filter button,#switch22 button{min-height:44px;font-size:16px}
 #works .center .under,#materials .under,.review-foot .under{background:var(--control);color:#fff}
@@ -1455,13 +1457,14 @@ function scrollUI(){
 function queueScroll59(){if(!scrollFrame59)scrollFrame59=requestAnimationFrame(scrollUI);}
 addEventListener('scroll',queueScroll59,{passive:true});
 addEventListener('resize',queueScroll59,{passive:true});scrollUI();
+const mainClose60=modal.querySelector(':scope > button.close');
 function show(html, gallery=false){
   modal.classList.toggle('gallery',gallery);
   content.innerHTML=html;
   if(!modal.open)modal.showModal();
-  modal.scrollTop=0;$('.close').focus({preventScroll:true});
+  modal.scrollTop=0;mainClose60.focus({preventScroll:true});
 }
-$('.close').onclick=()=>modal.close();
+mainClose60.addEventListener('click',()=>modal.close());
 modal.onclick=e=>{if(e.target===modal)modal.close()};
 const projects=[
   [
@@ -1754,7 +1757,7 @@ groups.forEach((g,i)=>{
 });
 draw();drawVideosWorks();
 const videoDialog59=$('#videoDialog59'),videoSlot59=videoDialog59.querySelector('.video-slot59');
-videoDialog59.querySelector('button').onclick=()=>videoDialog59.close();
+videoDialog59.querySelector(':scope > button.close').addEventListener('click',()=>videoDialog59.close());
 videoDialog59.addEventListener('click',e=>{if(e.target===videoDialog59)videoDialog59.close();});
 videoDialog59.addEventListener('close',()=>{if(!videoDialog59.open)videoSlot59.replaceChildren();});
 function openVideo59(trigger){
