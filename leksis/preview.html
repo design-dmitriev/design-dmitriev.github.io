@@ -820,6 +820,13 @@ header .calc22,.hero .intro a.cta{color:#fff!important;text-shadow:0 1px 5px #00
 #reviews.films30 #quote-strip43{display:none}
 #reviews #vids .clip>a{display:flex!important}
 #reviews.films30 #filmNav30{display:flex!important}
+#reviewsTitle{display:flex;align-items:center;gap:12px;letter-spacing:-.03em}
+#reviews .switch30{display:flex;gap:8px;flex-wrap:wrap;margin:0 0 16px}
+#reviews .switch30 button{padding:8px 14px;min-height:44px;border-radius:12px;background:#242529;color:#fff}
+#reviews .switch30 button[aria-pressed=true]{border:1px solid var(--accent)}
+#reviews:not(.films30) #vids{display:none}
+#reviews.films30 .review-foot{display:none}
+@media(max-width:760px){#reviews.films30 #vids{display:grid;grid-template-columns:100%;overflow:visible;touch-action:pan-y pinch-zoom}#reviews.films30 #vids article.clip:not(.visible30){display:none!important}}
 #reviews #vids .clip .watch{background:#242529;border:1px solid #fff4;min-height:72px;width:100%}
 #reviews #vids .clip .watch span{display:flex!important;position:static;transform:none;justify-content:center;align-items:center;background:transparent}
 #contacts .contact43{display:grid;gap:4px;margin-bottom:16px}
@@ -954,7 +961,7 @@ const projects=[
  ['Кухня с островом',[0],'Матовые графитовые фасады, светлая столешница с прожилками и подсветка витрины. У окна расположена мойка, у острова — два места для завтрака.'],
  ['Гардеробная',[66],'Открытые секции для одежды на плечиках, выдвижные ящики и узкие полки для аксессуаров.',2],
  ['Кухня с витриной',[38,33],'Тёплый свет объединяет рабочую поверхность и вертикальную витрину за стеклом.'],
- ['Белый и графит',[46,45,43,44],'Светлые высокие фасады и контрастная рабочая зона. Столешницу продлили, чтобы оставить место для барных стульев.'],
+ ['Светлая кухня с графитовым островом',[46,45,43,44],'Светлые высокие фасады и контрастная рабочая зона. Столешницу продлили, чтобы оставить место для барных стульев.'],
  ['Кухня у окна',[37],'П-образная рабочая поверхность проходит вдоль окна. В торце расположена колонна со встроенной техникой.'],
  ['Гардеробная под дерево',[55,54],'Вертикальные секции с полками и центральный блок выдвижных ящиков.',2],
  ['Встроенный шкаф',[67],'Светлый встроенный шкаф с открытыми полками.',1],
@@ -1105,8 +1112,7 @@ function place30(){
 place30();small30.addEventListener('change',place30);
 slider($('#filmNav30'),clips30.length,i=>clips30.forEach((card,j)=>{
  card.classList.toggle('visible30',i===j);
-
-}));
+}),$('#vids'));
 const modes30=Array.from(rev30.querySelectorAll('.switch30 button'));
 modes30.forEach((btn,i)=>btn.onclick=()=>{
  rev30.classList.toggle('films30',i===1);
