@@ -1589,6 +1589,59 @@ clips35.forEach((card,i)=>card.querySelector('.watch')?.addEventListener('click'
 document.querySelectorAll('.ticker a').forEach(a=>{
  a.innerHTML=options[4].map((t,i)=>`<span><img src="${photo(giftPhotos43[i])}" alt="">${t}</span>`).join('');
 });
+</script><script>
+/* Light, once-per-element reveals. Never hide content while waiting for JS. */
+(() => {
+  if (!('IntersectionObserver' in window) || !Element.prototype.animate) return;
+  const reduce = matchMedia('(prefers-reduced-motion: reduce)');
+  if (reduce.matches) return;
+  const targets = '#visit > div, #grid .item, #films31 .row31 > article, #about > img, #about > div, #steps ol > li, #materials .swatch-grid a';
+  const seen = new WeakSet(), active = new Set();
+  const observer = new IntersectionObserver(entries => {
+    const ready = entries.filter(entry => entry.isIntersecting &&
+      entry.intersectionRect.height > 0 && entry.intersectionRect.width > 0);
+    ready.forEach(({target}, index) => {
+      observer.unobserve(target);
+      if (reduce.matches || !target.isConnected || target.matches(':focus-within')) return;
+      const small = innerWidth <= 760;
+      const animation = target.animate(
+        [{opacity: .38, transform: 'translateY(' + (small ? 10 : 16) + 'px)'},
+         {opacity: 1, transform: 'translateY(0px)'}],
+        {duration: small ? 360 : 460, delay: Math.min(index, small ? 1 : 2) * 42,
+         easing: 'cubic-bezier(.22, 1, .36, 1)', fill: 'backwards'}
+      );
+      active.add(animation);
+      const cleanup = () => active.delete(animation);
+      animation.onfinish = cleanup;
+      animation.oncancel = cleanup;
+    });
+  }, {threshold: .08, rootMargin: '0px 0px -24px'});
+  function add(element) {
+    if (seen.has(element)) return;
+    seen.add(element);
+    const rect = element.getBoundingClientRect();
+    if (rect.height && rect.top < innerHeight - 24 && rect.bottom > 0) return;
+    observer.observe(element);
+  }
+  document.querySelectorAll(targets).forEach(add);
+  const grid = document.getElementById('grid');
+  const changes = new MutationObserver(records => records.forEach(record => {
+    record.removedNodes.forEach(node => {
+      if (node instanceof Element) node.querySelectorAll('.item').forEach(el => observer.unobserve(el));
+    });
+    record.addedNodes.forEach(node => {
+      if (node instanceof Element) node.querySelectorAll('.item').forEach(add);
+    });
+  }));
+  if (grid) changes.observe(grid, {childList: true});
+  reduce.addEventListener?.('change', event => {
+    if (!event.matches) return;
+    observer.disconnect();
+    changes.disconnect();
+    active.forEach(animation => animation.cancel());
+    active.clear();
+  });
+})();
 </script></body></html>
 <!-- Copyright 2018 The Manrope Project Authors (https://github.com/googlefonts/manrope)
 
