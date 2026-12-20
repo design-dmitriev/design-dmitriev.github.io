@@ -855,6 +855,7 @@ header .calc22,.hero .intro a.cta{color:#fff!important;text-shadow:0 1px 5px #00
 }
 </style><style>
 #works #filter{margin:20px 0 24px}
+@media(max-width:760px){#works #filter button:last-child:nth-child(odd){grid-column:1/-1}}
 #works #grid{margin-top:0}
 #works #films31{margin-top:32px}
 #works #films31 h3{margin:0 0 16px}
@@ -1143,6 +1144,37 @@ const projects=[
     ],
     "Столешница под дерево, белые шкафчики, выдвижные ящики и открытые полки.",
     3
+  ],
+  [
+    "Прихожая с реечной панелью",
+    [
+      "./works-photos/h1-1.webp",
+      "./works-photos/h1-2.webp",
+      "./works-photos/h1-3.webp",
+      "./works-photos/h1-4.webp"
+    ],
+    "Светлый шкаф, мягкая скамья и открытые полки с тёплой подсветкой.",
+    4
+  ],
+  [
+    "Прихожая со встроенной скамьёй",
+    [
+      "./works-photos/h2-1.webp",
+      "./works-photos/h2-2.webp",
+      "./works-photos/h2-3.webp"
+    ],
+    "Шкафы до потолка, зеркало и мягкое сиденье у входной двери.",
+    4
+  ],
+  [
+    "Прихожая с навесной скамьёй",
+    [
+      "./works-photos/h3-1.webp",
+      "./works-photos/h3-2.webp",
+      "./works-photos/h3-3.webp"
+    ],
+    "Белый шкаф, деревянные рейки с крючками и подсветка под скамьёй.",
+    4
   ]
 ];
 function slider(root,n,render,area){
@@ -1176,7 +1208,7 @@ function sync34(){
 new IntersectionObserver(([e])=>{seen34=e.isIntersecting;sync34()}).observe($('.hero'));
 document.addEventListener('visibilitychange',sync34);reduce34.addEventListener('change',sync34);
 let group=0;
-const groups=['Кухни','Шкафы','Гардеробные','Рабочие зоны'];
+const groups=['Кухни','Шкафы','Гардеробные','Рабочие зоны','Прихожие'];
 const vk31=[
  ['Кухня для Натальи',456240891],
  ['Проект «ЛЕКСИС»',456241369],
