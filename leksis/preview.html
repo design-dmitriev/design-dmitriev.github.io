@@ -143,7 +143,7 @@ progress{margin:20px 0}
 .ticker{overflow:hidden;background:var(--section);color:white;display:flex}
 .ticker a{gap:20px;padding:16px 3vw;white-space:nowrap;animation:run 23s infinite linear}
 
-.ticker:is(:hover,:focus-within) a{animation-play-state:paused}
+.ticker:has(a:focus-visible) a{animation-play-state:paused}
 @keyframes run{to{transform:translateX(-100%)}}
 #filter,.center{gap:12px;flex-wrap:wrap}
 #filter button{border:1px solid var(--line);border-radius:30px;font-size:14px;padding:11px 22px}
