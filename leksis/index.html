@@ -1191,7 +1191,6 @@ body #about .studio-brand-mark{display:block;width:clamp(92px,12vw,166px);height
 #grid .item .card-angles43{inset:0;border-radius:0;padding:0 6px;align-items:center;gap:0;background:transparent;pointer-events:none}
 #grid .item .card-angles43 button{padding:0;min-width:44px;min-height:44px;border-radius:50%;background:#151515db;pointer-events:auto}
 #grid .item .card-angles43 button:hover{background:#262626}
-#grid .item .card-angles43 span{position:absolute;left:50%;bottom:8px;transform:translateX(-50%);border-radius:20px;padding:3px 8px;background:#151515e6}
 #grid .item .card-angles43 button:focus-visible{outline-offset:-3px}
 @media(max-width:760px){#works .works-more43{display:grid;justify-items:center;gap:8px}#works .works-more43 button{width:min(100%,360px);min-height:48px}}
 </style>
@@ -1313,6 +1312,15 @@ body footer#contacts>.block{padding-block:var(--section-pad62)}
 body main>#about{padding-block-start:var(--section-pad62)}
 body #works #films31{margin-block-end:0}
 @media(max-width:760px){body{--section-pad62:32px}}
+</style>
+<style id="photo-thumbnails63">
+#grid .item .card-thumbs63{display:grid;grid-template-columns:repeat(var(--thumbs63),minmax(0,1fr));gap:6px;max-width:calc(var(--thumbs63) * 74px);width:100%;margin-top:8px;align-self:start}
+#grid .item .card-thumbs63 button{display:block;width:100%;min-width:0;height:clamp(44px,4.8vw,60px);padding:2px;border-radius:8px;border:2px solid transparent;background:var(--card);overflow:hidden}
+#grid .item .card-thumbs63 img{display:block;width:100%;height:100%;border-radius:4px;object-fit:cover;pointer-events:none}
+#grid .item .card-thumbs63 button[aria-current="true"]{border-color:var(--accent)}
+#grid .item .card-thumbs63 button[aria-current="false"] img{opacity:.72}
+#grid .item .card-thumbs63 button:hover img{opacity:1}
+#grid .item .card-thumbs63 button:focus-visible{outline-offset:1px}
 </style>
 </head>
 <body id="top">
@@ -1725,8 +1733,9 @@ const vk31=[
 ];
 function card43(id){
  const [name,photos]=projects[id];
- const arrows=photos.length>1?`<div class="card-angles43"><button data-angle-card="${id}" data-dir="-1" aria-label="Предыдущий ракурс: ${name}">${icon()}</button><span aria-live="polite">1 / ${photos.length}</span><button data-angle-card="${id}" data-dir="1" aria-label="Следующий ракурс: ${name}">${icon()}</button></div>`:'';
- return `<article class="item"><div class="card-photo43"><button data-project="${id}" data-angle="0" aria-label="Смотреть проект: ${name}"><img loading="lazy" src="${photo(photos[0])}" alt="${name}"></button>${arrows}</div><strong>${name}</strong><button class="under" data-calc="${id}">${(projects[id][3]??0)===0?'Хочу такую кухню':'Рассчитать стоимость'}</button></article>`;
+ const arrows=photos.length>1?`<div class="card-angles43"><button data-angle-card="${id}" data-dir="-1" aria-label="Предыдущий ракурс: ${name}">${icon()}</button><button data-angle-card="${id}" data-dir="1" aria-label="Следующий ракурс: ${name}">${icon()}</button></div>`:'';
+ const thumbs=photos.length>1?`<span class="card-thumbs63" role="group" aria-label="Ракурсы: ${name}" style="--thumbs63:${photos.length}">${photos.map((src,i)=>`<button type="button" data-thumb-card63="${i}" aria-label="Ракурс ${i+1} из ${photos.length}" aria-current="${i===0}"><img src="${photo(src)}" alt="" width="68" height="48" loading="lazy" decoding="async"></button>`).join('')}</span>`:'';
+ return `<article class="item"><div class="card-photo43"><button data-project="${id}" data-angle="0" aria-label="Смотреть проект: ${name}"><img loading="lazy" src="${photo(photos[0])}" alt="${name}"></button>${arrows}</div>${thumbs}<strong>${name}</strong><button class="under" data-calc="${id}">${(projects[id][3]??0)===0?'Хочу такую кухню':'Рассчитать стоимость'}</button></article>`;
 }
 function drawVideosWorks(){
  const films=$('#films31');
@@ -2274,16 +2283,18 @@ document.addEventListener('click',e=>{
   if(data.reviewDir)$('#reviewNav .'+data.reviewDir).click();
   if(data.lead)lead(data.lead);
   if(data.info==='privacy'||data.info==='consent'){e.preventDefault();const doc=document.getElementById(data.info+'43');if(!doc.open)doc.showModal();}
-  if(data.angleCard){
+  if(data.angleCard!==undefined||data.thumbCard63!==undefined){
     const card=el.closest('.item'), opener=card.querySelector('[data-project]');
-    const id=Number(data.angleCard),[title,photos]=projects[id];
-    const next=(Number(opener.dataset.requestAngle??opener.dataset.angle)+Number(data.dir)+photos.length)%photos.length;
-    opener.dataset.requestAngle=next;
-    const readout=el.parentElement.querySelector('span');
-    crossfade49(opener,photo(photos[next]),title+', ракурс '+(next+1),()=>{
-      opener.dataset.angle=next;
-      readout.textContent=(next+1)+' / '+photos.length;
-    },()=>{opener.dataset.requestAngle=opener.dataset.angle});
+    const id=Number(opener.dataset.project),[title,photos]=projects[id];
+    const pending=Number(opener.dataset.requestAngle??opener.dataset.angle);
+    const next=data.thumbCard63!==undefined?Number(data.thumbCard63):(pending+Number(data.dir)+photos.length)%photos.length;
+    if(next!==pending&&next>=0&&next<photos.length){
+      opener.dataset.requestAngle=next;
+      crossfade49(opener,photo(photos[next]),title+', ракурс '+(next+1),()=>{
+        opener.dataset.angle=next;
+        card.querySelectorAll('[data-thumb-card63]').forEach(thumb=>thumb.setAttribute('aria-current',String(Number(thumb.dataset.thumbCard63)===next)));
+      },()=>{opener.dataset.requestAngle=opener.dataset.angle});
+    }
   }
   if(data.project)openProject(+data.project,Number(data.angle)||0);
   if(data.request)lead('Заявка на проект',projects[data.request][0]);
