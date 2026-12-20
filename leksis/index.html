@@ -1284,16 +1284,7 @@ header .bar .phone{font-variant-numeric:tabular-nums}
 <style id="step-copy-style58">
 #steps ol li .step-copy58{margin:8px 0 0;font-size:clamp(15px,1.3vw,16px);line-height:1.55;color:var(--muted);overflow-wrap:anywhere}
 </style>
-<style id="video-bridge59">
-#films31 .movie31.video-embed53,#reviews #vids .frame40.video-embed53{background:#242424}
-.video-cover59{position:absolute;inset:0;display:grid;place-content:center;justify-items:center;gap:12px;width:100%;height:100%;min-height:44px;padding:12px;border:0;background:radial-gradient(ellipse at 50% 40%,#373737,#242424 71%);color:#fff;font-size:15px;line-height:1.35;text-align:center;touch-action:pan-x pan-y pinch-zoom}
-.video-cover59 svg{display:block;width:52px;height:52px;padding:16px;border-radius:50%;background:var(--accent);color:#171717}
-.video-cover59:hover svg{background:#ff922f}
-.video-cover59:focus-visible{outline:2px solid var(--accent);outline-offset:-5px}
-#films31 .video-close61,#reviews .video-close61{display:block;width:100%;margin:0;padding:0 12px;border:0;border-bottom:1px solid #ffffff24;background:var(--section);color:var(--ink);font-size:14px;min-height:44px;text-align:center}
-#films31 .video-close61:hover,#reviews .video-close61:hover{background:var(--control-hover)}
-#films31 .video-close61:focus-visible,#reviews .video-close61:focus-visible{outline-offset:-3px}
-</style>
+
 <style id="materials-desktop62">
 @media(min-width:1000px){
  #materials>div{max-width:none}
@@ -1311,6 +1302,17 @@ header .bar .phone{font-variant-numeric:tabular-nums}
  #materials .swatch-grid:has(>a:nth-child(2):last-child) a{aspect-ratio:8/9}
  #materials .swatch-grid a:nth-child(3):last-child{grid-column:1/-1;aspect-ratio:32/9}
 }
+</style>
+<style id="section-rhythm62">
+body{--section-pad62:clamp(34px,4.2vw,64px)}
+body main>:is(#quiz,#visit,#works,#steps,#materials),
+body main>#reviews>.block,
+body main>section.dark>.block,
+body main>#about>.studio-overview,
+body footer#contacts>.block{padding-block:var(--section-pad62)}
+body main>#about{padding-block-start:var(--section-pad62)}
+body #works #films31{margin-block-end:0}
+@media(max-width:760px){body{--section-pad62:32px}}
 </style>
 </head>
 <body id="top">
@@ -1377,7 +1379,7 @@ header .bar .phone{font-variant-numeric:tabular-nums}
 <div aria-label="Страницы отзывов" class="controls" id="reviewNav"></div>
 <a class="under" href="https://vk.ru/topic-160000574_38483633" rel="noopener" target="_blank">Все отзывы в ВК</a>
 </div>
-<div id="vids" tabindex="0" role="group" aria-label="Горизонтальная лента видеоотзывов"><article class="clip"><div class="frame40 video-embed53"><button type="button" class="video-cover59" data-video59="456240329" data-kind59="review" aria-label="Смотреть видеоотзыв 1"><svg aria-hidden="true" viewBox="0 0 24 24" fill="currentColor"><path d="M8 5v14l11-7z"/></svg><span>Смотреть видеоотзыв</span></button></div><a class="source37 video-source53" href="https://vk.ru/clip-160000574_456240329?c=1" rel="noopener" target="_blank" aria-label="Смотреть видеоотзыв 1 в ВК"><img class="vk32" src="data:image/svg+xml,%3Csvg%20width%3D%2248%22%20height%3D%2248%22%20viewBox%3D%220%200%2048%2048%22%20fill%3D%22none%22%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%3E%3Cpath%20d%3D%22M0%2023.04C0%2012.1788%200%206.74826%203.37413%203.37413C6.74826%200%2012.1788%200%2023.04%200H24.96C35.8212%200%2041.2517%200%2044.6259%203.37413C48%206.74826%2048%2012.1788%2048%2023.04V24.96C48%2035.8212%2048%2041.2517%2044.6259%2044.6259C41.2517%2048%2035.8212%2048%2024.96%2048H23.04C12.1788%2048%206.74826%2048%203.37413%2044.6259C0%2041.2517%200%2035.8212%200%2024.96V23.04Z%22%20fill%3D%22%230077FF%22%2F%3E%3Cpath%20d%3D%22M25.54%2034.5801C14.6%2034.5801%208.3601%2027.0801%208.1001%2014.6001H13.5801C13.7601%2023.7601%2017.8%2027.6401%2021%2028.4401V14.6001H26.1602V22.5001C29.3202%2022.1601%2032.6398%2018.5601%2033.7598%2014.6001H38.9199C38.0599%2019.4801%2034.4599%2023.0801%2031.8999%2024.5601C34.4599%2025.7601%2038.5601%2028.9001%2040.1201%2034.5801H34.4399C33.2199%2030.7801%2030.1802%2027.8401%2026.1602%2027.4401V34.5801H25.54Z%22%20fill%3D%22white%22%2F%3E%3C%2Fsvg%3E" alt="" width="40" height="40" decoding="async">Смотреть в ВК</a></article><article class="clip"><div class="frame40 video-embed53"><button type="button" class="video-cover59" data-video59="456240299" data-kind59="review" aria-label="Смотреть видеоотзыв 2"><svg aria-hidden="true" viewBox="0 0 24 24" fill="currentColor"><path d="M8 5v14l11-7z"/></svg><span>Смотреть видеоотзыв</span></button></div><a class="source37 video-source53" href="https://vk.ru/clip-160000574_456240299?c=1" rel="noopener" target="_blank" aria-label="Смотреть видеоотзыв 2 в ВК"><img class="vk32" src="data:image/svg+xml,%3Csvg%20width%3D%2248%22%20height%3D%2248%22%20viewBox%3D%220%200%2048%2048%22%20fill%3D%22none%22%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%3E%3Cpath%20d%3D%22M0%2023.04C0%2012.1788%200%206.74826%203.37413%203.37413C6.74826%200%2012.1788%200%2023.04%200H24.96C35.8212%200%2041.2517%200%2044.6259%203.37413C48%206.74826%2048%2012.1788%2048%2023.04V24.96C48%2035.8212%2048%2041.2517%2044.6259%2044.6259C41.2517%2048%2035.8212%2048%2024.96%2048H23.04C12.1788%2048%206.74826%2048%203.37413%2044.6259C0%2041.2517%200%2035.8212%200%2024.96V23.04Z%22%20fill%3D%22%230077FF%22%2F%3E%3Cpath%20d%3D%22M25.54%2034.5801C14.6%2034.5801%208.3601%2027.0801%208.1001%2014.6001H13.5801C13.7601%2023.7601%2017.8%2027.6401%2021%2028.4401V14.6001H26.1602V22.5001C29.3202%2022.1601%2032.6398%2018.5601%2033.7598%2014.6001H38.9199C38.0599%2019.4801%2034.4599%2023.0801%2031.8999%2024.5601C34.4599%2025.7601%2038.5601%2028.9001%2040.1201%2034.5801H34.4399C33.2199%2030.7801%2030.1802%2027.8401%2026.1602%2027.4401V34.5801H25.54Z%22%20fill%3D%22white%22%2F%3E%3C%2Fsvg%3E" alt="" width="40" height="40" decoding="async">Смотреть в ВК</a></article><article class="clip"><div class="frame40 video-embed53"><button type="button" class="video-cover59" data-video59="456240403" data-kind59="review" aria-label="Смотреть видеоотзыв 3"><svg aria-hidden="true" viewBox="0 0 24 24" fill="currentColor"><path d="M8 5v14l11-7z"/></svg><span>Смотреть видеоотзыв</span></button></div><a class="source37 video-source53" href="https://vk.ru/clip-160000574_456240403?c=1" rel="noopener" target="_blank" aria-label="Смотреть видеоотзыв 3 в ВК"><img class="vk32" src="data:image/svg+xml,%3Csvg%20width%3D%2248%22%20height%3D%2248%22%20viewBox%3D%220%200%2048%2048%22%20fill%3D%22none%22%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%3E%3Cpath%20d%3D%22M0%2023.04C0%2012.1788%200%206.74826%203.37413%203.37413C6.74826%200%2012.1788%200%2023.04%200H24.96C35.8212%200%2041.2517%200%2044.6259%203.37413C48%206.74826%2048%2012.1788%2048%2023.04V24.96C48%2035.8212%2048%2041.2517%2044.6259%2044.6259C41.2517%2048%2035.8212%2048%2024.96%2048H23.04C12.1788%2048%206.74826%2048%203.37413%2044.6259C0%2041.2517%200%2035.8212%200%2024.96V23.04Z%22%20fill%3D%22%230077FF%22%2F%3E%3Cpath%20d%3D%22M25.54%2034.5801C14.6%2034.5801%208.3601%2027.0801%208.1001%2014.6001H13.5801C13.7601%2023.7601%2017.8%2027.6401%2021%2028.4401V14.6001H26.1602V22.5001C29.3202%2022.1601%2032.6398%2018.5601%2033.7598%2014.6001H38.9199C38.0599%2019.4801%2034.4599%2023.0801%2031.8999%2024.5601C34.4599%2025.7601%2038.5601%2028.9001%2040.1201%2034.5801H34.4399C33.2199%2030.7801%2030.1802%2027.8401%2026.1602%2027.4401V34.5801H25.54Z%22%20fill%3D%22white%22%2F%3E%3C%2Fsvg%3E" alt="" width="40" height="40" decoding="async">Смотреть в ВК</a></article><article class="clip"><div class="frame40 video-embed53"><button type="button" class="video-cover59" data-video59="456240816" data-kind59="review" aria-label="Смотреть видеоотзыв 4"><svg aria-hidden="true" viewBox="0 0 24 24" fill="currentColor"><path d="M8 5v14l11-7z"/></svg><span>Смотреть видеоотзыв</span></button></div><a class="source37 video-source53" href="https://vk.ru/clip-160000574_456240816?c=1" rel="noopener" target="_blank" aria-label="Смотреть видеоотзыв 4 в ВК"><img class="vk32" src="data:image/svg+xml,%3Csvg%20width%3D%2248%22%20height%3D%2248%22%20viewBox%3D%220%200%2048%2048%22%20fill%3D%22none%22%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%3E%3Cpath%20d%3D%22M0%2023.04C0%2012.1788%200%206.74826%203.37413%203.37413C6.74826%200%2012.1788%200%2023.04%200H24.96C35.8212%200%2041.2517%200%2044.6259%203.37413C48%206.74826%2048%2012.1788%2048%2023.04V24.96C48%2035.8212%2048%2041.2517%2044.6259%2044.6259C41.2517%2048%2035.8212%2048%2024.96%2048H23.04C12.1788%2048%206.74826%2048%203.37413%2044.6259C0%2041.2517%200%2035.8212%200%2024.96V23.04Z%22%20fill%3D%22%230077FF%22%2F%3E%3Cpath%20d%3D%22M25.54%2034.5801C14.6%2034.5801%208.3601%2027.0801%208.1001%2014.6001H13.5801C13.7601%2023.7601%2017.8%2027.6401%2021%2028.4401V14.6001H26.1602V22.5001C29.3202%2022.1601%2032.6398%2018.5601%2033.7598%2014.6001H38.9199C38.0599%2019.4801%2034.4599%2023.0801%2031.8999%2024.5601C34.4599%2025.7601%2038.5601%2028.9001%2040.1201%2034.5801H34.4399C33.2199%2030.7801%2030.1802%2027.8401%2026.1602%2027.4401V34.5801H25.54Z%22%20fill%3D%22white%22%2F%3E%3C%2Fsvg%3E" alt="" width="40" height="40" decoding="async">Смотреть в ВК</a></article></div></div>
+<div id="vids" tabindex="0" role="group" aria-label="Горизонтальная лента видеоотзывов"><article class="clip"><div class="frame40 video-embed53"><template class="video-preview62"><iframe title="Видеоотзыв 1 о «ЛЕКСИС»" loading="lazy" src="https://vkvideo.ru/video_ext.php?oid=-160000574&amp;id=456240329&amp;autoplay=0&amp;playsinline=1" allow="autoplay; fullscreen; picture-in-picture; encrypted-media" allowfullscreen sandbox="allow-scripts allow-same-origin allow-presentation" referrerpolicy="strict-origin-when-cross-origin"></iframe></template></div><a class="source37 video-source53" href="https://vk.ru/clip-160000574_456240329?c=1" rel="noopener" target="_blank" aria-label="Смотреть видеоотзыв 1 в ВК"><img class="vk32" src="data:image/svg+xml,%3Csvg%20width%3D%2248%22%20height%3D%2248%22%20viewBox%3D%220%200%2048%2048%22%20fill%3D%22none%22%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%3E%3Cpath%20d%3D%22M0%2023.04C0%2012.1788%200%206.74826%203.37413%203.37413C6.74826%200%2012.1788%200%2023.04%200H24.96C35.8212%200%2041.2517%200%2044.6259%203.37413C48%206.74826%2048%2012.1788%2048%2023.04V24.96C48%2035.8212%2048%2041.2517%2044.6259%2044.6259C41.2517%2048%2035.8212%2048%2024.96%2048H23.04C12.1788%2048%206.74826%2048%203.37413%2044.6259C0%2041.2517%200%2035.8212%200%2024.96V23.04Z%22%20fill%3D%22%230077FF%22%2F%3E%3Cpath%20d%3D%22M25.54%2034.5801C14.6%2034.5801%208.3601%2027.0801%208.1001%2014.6001H13.5801C13.7601%2023.7601%2017.8%2027.6401%2021%2028.4401V14.6001H26.1602V22.5001C29.3202%2022.1601%2032.6398%2018.5601%2033.7598%2014.6001H38.9199C38.0599%2019.4801%2034.4599%2023.0801%2031.8999%2024.5601C34.4599%2025.7601%2038.5601%2028.9001%2040.1201%2034.5801H34.4399C33.2199%2030.7801%2030.1802%2027.8401%2026.1602%2027.4401V34.5801H25.54Z%22%20fill%3D%22white%22%2F%3E%3C%2Fsvg%3E" alt="" width="40" height="40" decoding="async">Смотреть в ВК</a></article><article class="clip"><div class="frame40 video-embed53"><template class="video-preview62"><iframe title="Видеоотзыв 2 о «ЛЕКСИС»" loading="lazy" src="https://vkvideo.ru/video_ext.php?oid=-160000574&amp;id=456240299&amp;autoplay=0&amp;playsinline=1" allow="autoplay; fullscreen; picture-in-picture; encrypted-media" allowfullscreen sandbox="allow-scripts allow-same-origin allow-presentation" referrerpolicy="strict-origin-when-cross-origin"></iframe></template></div><a class="source37 video-source53" href="https://vk.ru/clip-160000574_456240299?c=1" rel="noopener" target="_blank" aria-label="Смотреть видеоотзыв 2 в ВК"><img class="vk32" src="data:image/svg+xml,%3Csvg%20width%3D%2248%22%20height%3D%2248%22%20viewBox%3D%220%200%2048%2048%22%20fill%3D%22none%22%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%3E%3Cpath%20d%3D%22M0%2023.04C0%2012.1788%200%206.74826%203.37413%203.37413C6.74826%200%2012.1788%200%2023.04%200H24.96C35.8212%200%2041.2517%200%2044.6259%203.37413C48%206.74826%2048%2012.1788%2048%2023.04V24.96C48%2035.8212%2048%2041.2517%2044.6259%2044.6259C41.2517%2048%2035.8212%2048%2024.96%2048H23.04C12.1788%2048%206.74826%2048%203.37413%2044.6259C0%2041.2517%200%2035.8212%200%2024.96V23.04Z%22%20fill%3D%22%230077FF%22%2F%3E%3Cpath%20d%3D%22M25.54%2034.5801C14.6%2034.5801%208.3601%2027.0801%208.1001%2014.6001H13.5801C13.7601%2023.7601%2017.8%2027.6401%2021%2028.4401V14.6001H26.1602V22.5001C29.3202%2022.1601%2032.6398%2018.5601%2033.7598%2014.6001H38.9199C38.0599%2019.4801%2034.4599%2023.0801%2031.8999%2024.5601C34.4599%2025.7601%2038.5601%2028.9001%2040.1201%2034.5801H34.4399C33.2199%2030.7801%2030.1802%2027.8401%2026.1602%2027.4401V34.5801H25.54Z%22%20fill%3D%22white%22%2F%3E%3C%2Fsvg%3E" alt="" width="40" height="40" decoding="async">Смотреть в ВК</a></article><article class="clip"><div class="frame40 video-embed53"><template class="video-preview62"><iframe title="Видеоотзыв 3 о «ЛЕКСИС»" loading="lazy" src="https://vkvideo.ru/video_ext.php?oid=-160000574&amp;id=456240403&amp;autoplay=0&amp;playsinline=1" allow="autoplay; fullscreen; picture-in-picture; encrypted-media" allowfullscreen sandbox="allow-scripts allow-same-origin allow-presentation" referrerpolicy="strict-origin-when-cross-origin"></iframe></template></div><a class="source37 video-source53" href="https://vk.ru/clip-160000574_456240403?c=1" rel="noopener" target="_blank" aria-label="Смотреть видеоотзыв 3 в ВК"><img class="vk32" src="data:image/svg+xml,%3Csvg%20width%3D%2248%22%20height%3D%2248%22%20viewBox%3D%220%200%2048%2048%22%20fill%3D%22none%22%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%3E%3Cpath%20d%3D%22M0%2023.04C0%2012.1788%200%206.74826%203.37413%203.37413C6.74826%200%2012.1788%200%2023.04%200H24.96C35.8212%200%2041.2517%200%2044.6259%203.37413C48%206.74826%2048%2012.1788%2048%2023.04V24.96C48%2035.8212%2048%2041.2517%2044.6259%2044.6259C41.2517%2048%2035.8212%2048%2024.96%2048H23.04C12.1788%2048%206.74826%2048%203.37413%2044.6259C0%2041.2517%200%2035.8212%200%2024.96V23.04Z%22%20fill%3D%22%230077FF%22%2F%3E%3Cpath%20d%3D%22M25.54%2034.5801C14.6%2034.5801%208.3601%2027.0801%208.1001%2014.6001H13.5801C13.7601%2023.7601%2017.8%2027.6401%2021%2028.4401V14.6001H26.1602V22.5001C29.3202%2022.1601%2032.6398%2018.5601%2033.7598%2014.6001H38.9199C38.0599%2019.4801%2034.4599%2023.0801%2031.8999%2024.5601C34.4599%2025.7601%2038.5601%2028.9001%2040.1201%2034.5801H34.4399C33.2199%2030.7801%2030.1802%2027.8401%2026.1602%2027.4401V34.5801H25.54Z%22%20fill%3D%22white%22%2F%3E%3C%2Fsvg%3E" alt="" width="40" height="40" decoding="async">Смотреть в ВК</a></article><article class="clip"><div class="frame40 video-embed53"><template class="video-preview62"><iframe title="Видеоотзыв 4 о «ЛЕКСИС»" loading="lazy" src="https://vkvideo.ru/video_ext.php?oid=-160000574&amp;id=456240816&amp;autoplay=0&amp;playsinline=1" allow="autoplay; fullscreen; picture-in-picture; encrypted-media" allowfullscreen sandbox="allow-scripts allow-same-origin allow-presentation" referrerpolicy="strict-origin-when-cross-origin"></iframe></template></div><a class="source37 video-source53" href="https://vk.ru/clip-160000574_456240816?c=1" rel="noopener" target="_blank" aria-label="Смотреть видеоотзыв 4 в ВК"><img class="vk32" src="data:image/svg+xml,%3Csvg%20width%3D%2248%22%20height%3D%2248%22%20viewBox%3D%220%200%2048%2048%22%20fill%3D%22none%22%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%3E%3Cpath%20d%3D%22M0%2023.04C0%2012.1788%200%206.74826%203.37413%203.37413C6.74826%200%2012.1788%200%2023.04%200H24.96C35.8212%200%2041.2517%200%2044.6259%203.37413C48%206.74826%2048%2012.1788%2048%2023.04V24.96C48%2035.8212%2048%2041.2517%2044.6259%2044.6259C41.2517%2048%2035.8212%2048%2024.96%2048H23.04C12.1788%2048%206.74826%2048%203.37413%2044.6259C0%2041.2517%200%2035.8212%200%2024.96V23.04Z%22%20fill%3D%22%230077FF%22%2F%3E%3Cpath%20d%3D%22M25.54%2034.5801C14.6%2034.5801%208.3601%2027.0801%208.1001%2014.6001H13.5801C13.7601%2023.7601%2017.8%2027.6401%2021%2028.4401V14.6001H26.1602V22.5001C29.3202%2022.1601%2032.6398%2018.5601%2033.7598%2014.6001H38.9199C38.0599%2019.4801%2034.4599%2023.0801%2031.8999%2024.5601C34.4599%2025.7601%2038.5601%2028.9001%2040.1201%2034.5801H34.4399C33.2199%2030.7801%2030.1802%2027.8401%2026.1602%2027.4401V34.5801H25.54Z%22%20fill%3D%22white%22%2F%3E%3C%2Fsvg%3E" alt="" width="40" height="40" decoding="async">Смотреть в ВК</a></article></div></div>
 </section>
 
 <section class="wrap pair block" id="steps"><div><h2>7 шагов <em>до вашей идеальной кухни</em></h2><button class="cta" data-lead="Запись на замер" style="white-space:normal;text-align:left">Записаться на замер </button></div>
@@ -1730,7 +1732,7 @@ function drawVideosWorks(){
  const films=$('#films31');
  films.querySelector('.row31').innerHTML=vk31.map(([title,id])=>{
    const url=`https://vk.ru/clip-160000574_${id}?c=1`;
-   return `<article><div class="movie31 video-embed53"><button type="button" class="video-cover59" data-video59="${id}" data-kind59="review-of-work" aria-label="Смотреть видеообзор: ${title}"><svg aria-hidden="true" viewBox="0 0 24 24" fill="currentColor"><path d="M8 5v14l11-7z"/></svg><span>Смотреть видеообзор</span></button></div><div class="photo31"><strong>${title}</strong><a class="video-source53" target="_blank" rel="noopener" href="${url}" aria-label="Смотреть в ВК: ${title}">Смотреть в ВК ↗</a></div></article>`;
+   return `<article><div class="movie31 video-embed53"><template class="video-preview62"><iframe title="${title} — видеообзор" loading="lazy" src="https://vk.com/video_ext.php?oid=-160000574&amp;id=${id}&amp;autoplay=0&amp;playsinline=1" allow="autoplay; fullscreen; picture-in-picture; encrypted-media" allowfullscreen referrerpolicy="strict-origin-when-cross-origin"></iframe></template></div><div class="photo31"><strong>${title}</strong><a class="video-source53" target="_blank" rel="noopener" href="${url}" aria-label="Смотреть в ВК: ${title}">Смотреть в ВК ↗</a></div></article>`;
  }).join('');
 }
 function idsForWorkGroup43(){
@@ -1767,43 +1769,16 @@ groups.forEach((g,i)=>{
  btn.onclick=()=>{group=i;draw()};$('#filter').append(btn);
 });
 draw();drawVideosWorks();
-let activeVideo61=null;
-function resetVideo61(restoreFocus=false){
- if(!activeVideo61)return;
- const {slot,trigger,close}=activeVideo61;
- activeVideo61=null;
- slot.replaceChildren(trigger);
- close.remove();
- if(restoreFocus)trigger.focus({preventScroll:true});
-}
-function openVideo59(trigger){
- const id=trigger.dataset.video59;
- const slot=trigger.closest('.video-embed53');
- if(!/^\d+$/.test(id)||!slot)return;
- resetVideo61();
- const review=trigger.dataset.kind59==='review';
- const title=review?(trigger.getAttribute('aria-label')||'Видеоотзыв').replace(/^Смотреть /,'').replace(/^в/,'В'):
-   trigger.closest('article').querySelector('.photo31 strong').textContent;
- const close=document.createElement('button');
- close.type='button';
- close.className='video-close61';
- close.textContent='Закрыть видео';
- close.addEventListener('click',()=>resetVideo61(true));
- const frame=document.createElement('iframe');
- frame.title=title+' — плеер ВК';
- frame.allow='autoplay; fullscreen; picture-in-picture; encrypted-media';
- frame.allowFullscreen=true;
- frame.referrerPolicy='strict-origin-when-cross-origin';
- frame.setAttribute('sandbox','allow-scripts allow-same-origin allow-presentation');
- frame.src='https://'+(review?'vkvideo.ru':'vk.com')+'/video_ext.php?oid=-160000574&id='+id+'&autoplay=1&playsinline=1';
- activeVideo61={slot,trigger,close};
- const hadFocus=document.activeElement===trigger;
- slot.replaceChildren(frame);
- slot.after(close);
- if(hadFocus)close.focus({preventScroll:true});
-}
-document.addEventListener('click',e=>{const trigger=e.target.closest('[data-video59]');if(trigger)openVideo59(trigger);});
-document.addEventListener('keydown',e=>{if(e.key==='Escape'&&activeVideo61)resetVideo61(true);});
+// Restore provider thumbnails when a card approaches the viewport.
+const previews62=new IntersectionObserver(entries=>{
+ for(const entry of entries){
+   if(!entry.isIntersecting)continue;
+   const slot=entry.target,template=slot.querySelector(':scope > template.video-preview62');
+   if(template)slot.replaceChildren(template.content.cloneNode(true));
+   previews62.unobserve(slot);
+ }
+},{rootMargin:'160px 0px',threshold:0});
+document.querySelectorAll('template.video-preview62').forEach(template=>previews62.observe(template.parentElement));
 
 function wireFilmRail31(section,rail){
  const cards=Array.from(rail.children),counter=section.querySelector('.film-count31');
