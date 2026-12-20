@@ -1501,8 +1501,8 @@ function quiz(){
   $('#stage').textContent=`Шаг ${step+1} из ${questions.length}`;
   let body='';
   if(step===5){
-    body=`<form method="dialog" id="request">
-    <label>Ваш телефон<input type="tel" name="phone" autocomplete="tel" placeholder="+7 (900) 123 45 67" required maxlength="22"></label>
+    body=`<form method="dialog" id="request" autocomplete="off">
+    <label>Ваш телефон<input type="tel" name="phone" autocomplete="off" placeholder="+7 (900) 123 45 67" required maxlength="22"></label>
     <details><summary>Ваши ответы</summary><span id="summary29"></span></details>${consent43}
     <small>Демо. Телефон не сохраняется и не отправляется.</small></form>`;
   }else{
@@ -1541,7 +1541,13 @@ function quiz(){
   }
 }
 function start(name){clearTimeout(autoTimer);selected=name;answers=[];step=0;phoneDraft='';quiz()}
-quiz();
+start('');
+// Demo state is temporary even when the browser revives the previous page instance.
+window.addEventListener('pageshow', event=>{
+  if(!event.persisted)return;
+  box.getAnimations().forEach(animation=>animation.cancel());
+  start('');
+});
 const consent43='<div class="consent43"><label><input type="checkbox" name="consent" required> <span>Даю согласие на обработку персональных данных</span></label><div class="legal-links43"><button type="button" data-info="consent">Текст согласия</button><button type="button" data-info="privacy">Политика обработки данных</button></div></div>';
 const furniture43=['Кухня','Шкаф','Гардеробная','Прихожая','Рабочая зона','Мебель для ванной','Другая мебель'];
 const checked43='<div class="test-result43" role="status" tabindex="-1"><h3>Данные проверены</h3><p>Это предпросмотр: данные очищены, заявка не отправлена.</p></div>';
