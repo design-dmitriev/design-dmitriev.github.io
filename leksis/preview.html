@@ -840,8 +840,8 @@ header .calc22,.hero .intro a.cta{color:#fff!important;text-shadow:0 1px 5px #00
 #privacy43{width:min(calc(100% - 24px),560px)}
 #privacy43 .sheet{padding:clamp(16px,4vw,36px);display:grid;gap:12px}
 #privacy43 h2{font-size:clamp(23px,5vw,34px)}
-:is(#meet19,#request) input:not([type=hidden],[type=checkbox]),#select19 summary,#select19 button{background:var(--section)!important;color:#fff!important;border:1px solid var(--control-border);border-radius:12px}
-:is(#meet19,#request) input:not([type=hidden],[type=checkbox]):focus,#select19 :is(summary,button):focus-visible{outline:2px solid var(--accent);outline-offset:2px}
+:is(#meet19,#request) input:not([type=hidden],[type=checkbox],[type=radio]),#select19 summary,#select19 button{background:var(--section)!important;color:#fff!important;border:1px solid var(--control-border);border-radius:12px}
+:is(#meet19,#request) input:not([type=hidden],[type=checkbox],[type=radio]):focus,#select19 :is(summary,button):focus-visible{outline:2px solid var(--accent);outline-offset:2px}
 :is(#meet19,#request) input:-webkit-autofill{-webkit-box-shadow:0 0 0 1000px var(--section) inset!important;-webkit-text-fill-color:#fff!important;caret-color:#fff}
 #select19[open]{max-height:min(42svh,360px);overflow:auto}
 .test-result43{background:var(--section);padding:16px;border-radius:14px}
@@ -903,10 +903,10 @@ body #materials .swatch-grid img{display:block;width:100%;height:100%;max-height
 .form-fields45{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}
 .form-fields45>label:last-child{grid-column:1/-1}
 :is(#meet19,#request) label:not(.consent43 label){display:grid;gap:6px;min-width:0;font-size:16px;font-weight:600;line-height:1.25}
-#meet19 input:not([type=checkbox]),#meet19 select,#quiz #request input[type=tel]{display:block;width:100%;margin:0;min-height:48px;padding:10px 12px;border:1px solid var(--control-border);border-radius:10px;line-height:1.35;font-family:inherit;font-weight:400;font-size:16px;background:var(--field)!important;color:white;color-scheme:dark;box-sizing:border-box}
+#meet19 input:not([type=checkbox],[type=radio]),#quiz #request input[type=tel]{display:block;width:100%;margin:0;min-height:48px;padding:10px 12px;border:1px solid var(--control-border);border-radius:10px;line-height:1.35;font-family:inherit;font-weight:400;font-size:16px;background:var(--field)!important;color:white;color-scheme:dark;box-sizing:border-box}
 #meet19 select{padding-inline-end:24px;cursor:pointer}
 #meet19 select:focus-visible{outline:2px solid var(--accent);outline-offset:2px}
-:is(#meet19,#request) input:not([type=checkbox])::placeholder{color:var(--muted);opacity:1}
+:is(#meet19,#request) input:not([type=checkbox],[type=radio])::placeholder{color:var(--muted);opacity:1}
 :is(#meet19,#request) .consent43{margin:0;gap:2px;background:var(--field);padding:4px 12px;border-radius:12px}
 :is(#meet19,#request) .consent43 label{min-height:44px;align-items:center;font-size:14px;cursor:pointer}
 :is(#meet19,#request) .legal-links43{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:6px 12px}
@@ -946,6 +946,62 @@ html{scrollbar-gutter:stable}
 body #modal #meet19 button.cta:hover,body #questions #finish:hover{outline:2px solid var(--accent);outline-offset:3px}
 body #modal #meet19 button.cta:focus-visible,body #questions #finish:focus-visible{outline-offset:3px}
 </style><style>dialog>.close{display:grid;place-items:center;padding:0;width:44px;height:44px}dialog>.close>svg{display:block;width:20px;height:20px;margin:0;pointer-events:none}</style>
+<style>
+/* Stable, fully laid-out first frame for modal and form. */
+dialog[open],dialog[open] .sheet,dialog[open] .viewer img{animation:none}
+#grid .item,#quote article{animation:none}
+/* Tie the reveal to the actual scroll position rather than starting it late. */
+@supports (animation-timeline: view()) and (animation-range: entry 0% entry 75%) {
+ @media(prefers-reduced-motion:no-preference) {
+  @keyframes lex46-tone{from{opacity:.83}to{opacity:1}}
+  @keyframes lex46-lens{from{scale:1.04}to{scale:1}}
+  :is(main > section:not(.hero),footer) :is(h1,h2,h3,h4,p,summary,progress,#stage,.contact43 > span),
+  :is(main > section:not(.hero),footer) :is(.cta,.under,#filter > button,.switch30 > button,#questions .tiles35 > button,.contact43 > a,nav > a),
+  #grid .item,#films31 .row31 > article,#quote article,#vids .clip,#steps li,#about > img,
+  #materials .swatch-grid a,.ticker,footer .bottom{
+   animation-name:lex46-tone;
+   animation-duration:auto;
+   animation-timing-function:linear;
+   animation-fill-mode:both;
+   animation-timeline:view(block);
+   animation-range:entry 0% entry 75%;
+  }
+  /* A card fades as a unit; never stack a second fade on its copy or actions. */
+  :is(#grid .item,#films31 .row31 > article,#quote article,#vids .clip,#steps li,footer .bottom) :is(h1,h2,h3,h4,p,summary,.cta,.under){animation:none}
+  #grid .item .card-photo43,#materials .swatch-grid a{view-timeline-name:--lex46-photo;view-timeline-axis:block}
+  #grid .item .card-photo43 img,#materials .swatch-grid a img{
+    animation-name:lex46-lens;
+    animation-duration:auto;
+    animation-timing-function:linear;
+    animation-fill-mode:both;
+    animation-timeline:--lex46-photo;
+    animation-range:entry 0% entry 85%;
+  }
+  :is(main,footer) :is(button,a,summary):focus-visible,
+  :is(#grid .item,#quote article,#vids .clip,#steps li,footer .bottom):has(:focus-visible){animation:none}
+ }
+}
+</style>
+<style>
+/* In-site furniture picker. Native radios retain keyboard selection and required validation. */
+#meet19 .form-fields45 > .choice47{grid-column:1/-1;min-width:0;margin:0;padding:0;border:0}
+#meet19 .choice47 legend{padding:0;margin:0 0 6px;font-size:16px;font-weight:600;line-height:1.25}
+#meet19 .choice-menu47{padding:0;margin:0;border:0}
+#meet19 .choice-menu47 summary{min-height:48px;display:flex;align-items:center;justify-content:space-between;gap:12px;padding:10px 12px;border:1px solid var(--control-border);border-radius:10px;background:var(--field);color:var(--ink);font-weight:400;line-height:1.35;cursor:pointer;list-style:none}
+#meet19 .choice-menu47 summary::marker{content:""}
+#meet19 .choice-menu47 summary::after{content:none}
+#meet19 .choice-menu47 summary svg{width:20px;height:20px;flex:none}
+#meet19 .choice-menu47[open] summary svg{transform:rotate(180deg)}
+#meet19 .choice-menu47 summary[aria-invalid=true]{border-color:var(--accent)}
+#meet19 .choice-options47{display:grid;max-height:min(246px,42dvh);overflow-y:auto;overscroll-behavior-y:contain;gap:2px;margin-top:6px;padding:4px;background:var(--field);border:1px solid var(--line);border-radius:10px}
+#meet19 .choice47 .choice-item47{display:flex;align-items:center;gap:10px;min-height:44px;padding:6px 8px;color:var(--ink);font-size:16px;font-weight:400;line-height:1.25;border-radius:6px;cursor:pointer}
+#meet19 .choice-item47:hover,#meet19 .choice-item47:has(:checked){background:var(--control-hover)}
+#meet19 .choice47 input[type=radio]{appearance:auto;display:block;flex:0 0 18px;width:18px;height:18px;min-height:0;margin:0;padding:0;accent-color:var(--accent);color-scheme:dark;cursor:pointer}
+#meet19 .choice47 input[type=radio]:focus-visible{outline-offset:2px}
+#meet19 #furnitureError47{display:block;color:var(--accent);margin-top:5px;font-size:14px;line-height:1.4}
+/* No child animation during the first paint of the callback popup. */
+#modal:has(#meet19) #meet19 *{animation:none}
+</style>
 </head>
 <body id="top">
 <svg style="display:none" xmlns="http://www.w3.org/2000/svg"><defs>
@@ -1471,19 +1527,56 @@ const consent43='<div class="consent43"><label><input type="checkbox" name="cons
 const furniture43=['Кухня','Шкаф','Гардеробная','Прихожая','Рабочая зона','Мебель для ванной','Другая мебель'];
 const checked43='<div class="test-result43" role="status" tabindex="-1"><h3>Данные проверены</h3><p>Это предпросмотр: данные очищены, заявка не отправлена.</p></div>';
 function lead(subject,context=''){
- show('<form method="dialog" class="sheet" id="meet19"><h2 id="modalTitle"></h2><p class="form-context45"></p><div class="form-fields45"><label>Имя<input name="name" autocomplete="given-name" placeholder="Как к вам обращаться" required pattern=".*[^ ].*" maxlength="70"></label><label>Телефон<input name="phone" type="tel" autocomplete="tel" required maxlength="22" placeholder="+7 (900) 123 45 67"></label><label>Что планируете изготовить?<select id="furniture45" name="furniture" required><option value="" disabled selected>Выберите мебель</option></select></label></div>'+consent43+'<button class="cta">Проверить заявку</button><p>Демо. Заявка не отправляется.</p></form>');
- const f=$('#meet19'),picker=f.elements.furniture,tel=f.elements.phone;
+ show('<form method="dialog" class="sheet" id="meet19"><h2 id="modalTitle"></h2><p class="form-context45"></p><div class="form-fields45"><label>Имя<input name="name" autocomplete="given-name" placeholder="Как к вам обращаться" required pattern=".*[^ ].*" maxlength="70"></label><label>Телефон<input name="phone" type="tel" autocomplete="tel" required maxlength="22" placeholder="+7 (900) 123 45 67"></label><fieldset class="choice47"><legend>Что планируете изготовить?</legend><details class="choice-menu47"><summary aria-describedby="furnitureError47"><span>Выберите мебель</span><svg aria-hidden="true" focusable="false" viewBox="0 0 20 20"><path d="m5 8 5 5 5-5" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg></summary><div class="choice-options47"></div></details><small id="furnitureError47" role="alert" hidden>Выберите, что хотите изготовить.</small></fieldset></div>'+consent43+'<button class="cta">Проверить заявку</button><p>Демо. Заявка не отправляется.</p></form>');
+ const f=$('#meet19'),tel=f.elements.phone;
  $('#modalTitle').textContent=subject.includes('замер')?'Замер с руководителем компании':subject;
  const description=f.querySelector('.form-context45');
  description.hidden=!context;
  description.textContent=context;
- for(const name of furniture43)picker.add(new Option(name,name));
- if(furniture43.includes(subject))picker.value=subject;
+ const menu=f.querySelector('.choice-menu47'),trigger=menu.querySelector('summary');
+ const shown=trigger.querySelector('span'),choices=menu.querySelector('.choice-options47');
+ const feedback=f.querySelector('#furnitureError47');
+ const setChoice=(input,close=false)=>{
+   shown.textContent=input.value;
+   feedback.hidden=true;
+   trigger.removeAttribute('aria-invalid');
+   if(close){menu.open=false;trigger.focus({preventScroll:true});}
+ };
+ furniture43.forEach((name,index)=>{
+   const label=document.createElement('label');
+   label.className='choice-item47';
+   const radio=document.createElement('input');
+   radio.type='radio';radio.name='furniture';radio.value=name;radio.required=index===0;
+   radio.checked=subject===name;
+   const title=document.createElement('span');title.textContent=name;
+   label.append(radio,title);choices.append(label);
+   if(radio.checked)setChoice(radio);
+   radio.addEventListener('change',()=>setChoice(radio));
+   radio.addEventListener('click',event=>{if(event.detail>0)setChoice(radio,true)});
+ });
+ choices.addEventListener('keydown',event=>{
+   if(event.key==='Enter'&&event.target.matches('input[type=radio]')){
+     event.preventDefault();event.target.checked=true;setChoice(event.target,true);
+   }
+ });
+ menu.addEventListener('keydown',event=>{
+   if(event.key==='Escape'&&menu.open){
+     event.preventDefault();event.stopPropagation();menu.open=false;trigger.focus({preventScroll:true});
+   }
+ });
+ f.addEventListener('invalid',event=>{
+   if(event.target.name!=='furniture')return;
+   event.preventDefault();
+   const alreadyShown=!feedback.hidden;
+   feedback.hidden=false;trigger.setAttribute('aria-invalid','true');
+   if(!alreadyShown&&f.elements.name.validity.valid&&tel.validity.valid)trigger.focus();
+ },true);
  tel.addEventListener('input',()=>tel.setCustomValidity(''));
  f.onsubmit=e=>{
  e.preventDefault();
  if(!/^(?:7|8)?[0-9]{10}$/.test(tel.value.replace(/\D/g,''))){tel.setCustomValidity('Введите 10 цифр номера после +7');tel.reportValidity();return;}
  const testData=new FormData(f);
+ if(!testData.get('furniture'))return;
  const kind=testData.get('furniture');
  f.reset();show('<div class="sheet test-result43"><h2 id="modalTitle">Данные проверены</h2><p class="selected43"></p><p>Это предпросмотр: данные очищены, заявка не отправлена.</p></div>');
  $('.selected43').textContent='Вид мебели: '+kind;
@@ -1590,81 +1683,6 @@ clips35.forEach((card,i)=>card.querySelector('.watch')?.addEventListener('click'
 document.querySelectorAll('.ticker a').forEach(a=>{
  a.innerHTML=options[4].map((t,i)=>`<span><img src="${photo(giftPhotos43[i])}" alt="">${t}</span>`).join('');
 });
-</script><script>
-/* One reveal rhythm for all in-flow content; interactive overlays stay immediate. */
-(() => {
-  if (!('IntersectionObserver' in window) || !Element.prototype.animate) return;
-  const reduce = matchMedia('(prefers-reduced-motion: reduce)');
-  if (reduce.matches) return;
-  const groups = '.bar, .herofoot, .ticker, #grid .item, #films31 .row31 article, #quote article, #vids .clip, #steps ol > li, .terms42, .swatch-grid a, .bottom, #request .consent43';
-  const leaves = 'h1,h2,h3,h4,h5,h6,p,.contact43 > span,#summary29,small,label,summary,button,a,input:not([type=hidden]),select,textarea,progress,img,picture,figure,video,iframe,blockquote,li,hr';
-  const units = groups + ',' + leaves;
-  const media = 'img,picture,figure,#grid .item,#films31 .row31 article,.swatch-grid a';
-  const roots = 'header,main,footer';
-  const seen = new WeakSet(), active = new Map();
-  const animate = (target, order, initial = false) => {
-    if (reduce.matches || !target.isConnected || target.matches(':focus-within')) return;
-    const mask = target.matches(media);
-    const small = innerWidth <= 760;
-    const frames = mask
-      ? [{opacity: .34, clipPath: 'inset(0 0 15% 0 round 2px)'},{opacity: 1, clipPath: 'inset(0 0 0 0 round 2px)'}]
-      : [{opacity: initial && target.matches('.bar,video') ? .78 : .24},{opacity: 1}];
-    const animation = target.animate(frames, {
-      duration: mask ? (small ? 370 : 470) : (small ? 270 : 360),
-      delay: Math.min(order, small ? 2 : 3) * 25,
-      easing:'cubic-bezier(.22,.74,.24,1)',fill:'backwards'
-    });
-    animation.id = 'lexis-reveal';
-    active.set(target, animation);
-    const cleanup = () => {if (active.get(target) === animation) active.delete(target)};
-    animation.onfinish = cleanup;
-    animation.oncancel = cleanup;
-  };
-  const observer = new IntersectionObserver(entries => {
-    entries.filter(e => e.isIntersecting && e.intersectionRect.height > 0 && e.intersectionRect.width > 0)
-      .sort((a,b) => a.boundingClientRect.top - b.boundingClientRect.top || a.boundingClientRect.left - b.boundingClientRect.left)
-      .forEach(({target}, index) => {
-        observer.unobserve(target);
-        animate(target, index);
-      });
-  }, {threshold: .04, rootMargin: '0px 0px -14px'});
-  function collect(root, initial = false) {
-    const picks = [];
-    if (root instanceof Element && root.matches(units)) picks.push(root);
-    picks.push(...root.querySelectorAll(units));
-    let index = 0;
-    for (const element of picks) {
-      if (seen.has(element) || !element.closest(roots) ||
-          element.closest('dialog,[aria-hidden=true]:not(video),#panel') ||
-          element.parentElement?.closest(units)) continue;
-      seen.add(element);
-      const r = element.getBoundingClientRect();
-      if (r.height > 0 && r.top < innerHeight - 14 && r.bottom > 0) {
-        if (initial) animate(element, index++, true);
-      } else if (r.bottom >= 0) observer.observe(element);
-    }
-  }
-  document.querySelectorAll(roots).forEach(root => collect(root, true));
-  const changes = new MutationObserver(records => records.forEach(record => {
-    record.removedNodes.forEach(node => {
-      if (!(node instanceof Element) || !node.matches(units) && !node.childElementCount) return;
-      if (seen.has(node)) observer.unobserve(node);
-      for (const el of node.querySelectorAll(units)) if (seen.has(el)) observer.unobserve(el);
-    });
-    record.addedNodes.forEach(node => {if (node instanceof Element) collect(node)});
-  }));
-  document.querySelectorAll('main,footer').forEach(root => changes.observe(root,{childList:true,subtree:true}));
-  document.addEventListener('focusin', ({target}) => {
-    for (let el=target; el instanceof Element; el=el.parentElement) active.get(el)?.cancel();
-  });
-  reduce.addEventListener?.('change', event => {
-    if (!event.matches) return;
-    observer.disconnect();
-    changes.disconnect();
-    active.forEach(animation => animation.cancel());
-    active.clear();
-  });
-})();
 </script></body></html>
 <!-- Copyright 2018 The Manrope Project Authors (https://github.com/googlefonts/manrope)
 
