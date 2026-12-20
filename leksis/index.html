@@ -1124,8 +1124,14 @@ body :is(#meet19,#request) .consent51{margin:0;padding:0;background:transparent;
 body{
   --stripe-width:clamp(148px,19vw,288px);
   background-color:#141414;
-  background-image:repeating-linear-gradient(73deg,#141414 0 var(--stripe-width),#1c1c1c var(--stripe-width) calc(2 * var(--stripe-width)));
+  background-image:repeating-linear-gradient(73deg,
+    #141414 0,#171717 calc(var(--stripe-width) * .72),#161616 var(--stripe-width),
+    #1b1b1b var(--stripe-width),#1f1f1f calc(var(--stripe-width) * 1.52),#1b1b1b calc(var(--stripe-width) * 2));
   background-origin:border-box;
+  background-position:0 0;
+  background-repeat:repeat-y;
+  /* The tile spans one full 73° period: 2 × stripe width ÷ cos(73°). */
+  background-size:100% calc(var(--stripe-width) * 6.84060724);
 }
 main,main > :is(#quiz,#reviews,.dark),body > #contacts{background:transparent}
 </style>
