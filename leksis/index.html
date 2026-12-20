@@ -587,7 +587,6 @@ header .bar,#steps,li+li,details,#steps details,.bottom{border:none}
 #materials details,#steps details{background:var(--card);margin:8px 0;padding:0 16px;border-radius:14px}
 #steps details{padding:14px 16px}
 #materials details[open]{padding-bottom:16px}
-#summary29{overflow-wrap:anywhere}
 </style><style>
 :root{--surface30:16px;--button30:12px}
 body :is(.cta,.border,.calc22,#filter button,#switch22 button,.item .under,#materials .under,#works .center .under,#reviews .review-foot .under,#questions .options label,#questions .styles img,#select19 summary,#select19 button,#meet19 input,#request input[type=tel]){border-radius:var(--button30)}
@@ -918,7 +917,12 @@ body #modal #meet19 button.cta:hover,body #questions #finish:hover{background:va
 #questions #request{display:grid;margin:16px 0 12px;gap:12px;width:100%}
 #request .quiz-choice55{display:grid;gap:6px;min-width:0;background:var(--field);padding:12px;border-radius:10px}
 #request .quiz-choice55 strong{font-size:16px;line-height:1.35}
-#request .quiz-choice55 p{margin:0;font-size:15px;line-height:1.5}
+#request .quiz-choice55 dl{margin:0;min-width:0;font-size:15px;line-height:1.4}
+#request .quiz-choice55 dl>div{display:grid;grid-template-columns:clamp(82px,23vw,160px) minmax(0,1fr);align-items:baseline;gap:8px 12px;padding:8px 0}
+#request .quiz-choice55 dl>div+div{border-top:1px solid #ffffff20}
+#request .quiz-choice55 dt{margin:0;color:var(--muted)}
+#request .quiz-choice55 dd{margin:0;min-width:0;font-weight:650;overflow-wrap:anywhere}
+@media(max-width:360px){#request .quiz-choice55 dl{font-size:14px}#request .quiz-choice55 dl>div{column-gap:8px}}
 #questions #request small{margin:0;color:var(--muted)}
 #questions #request+.actions{display:grid;grid-template-columns: minmax(88px,auto) minmax(0,1fr);gap:10px;width:100%}
 #questions #request+.actions #back{border:0;background:var(--control);color:#fff}
@@ -2025,14 +2029,13 @@ function transitionTo(n){
 function quiz(){
   delete box.dataset.busy;
   const kind=[0,'Layout',1,2,3,5][step];
-  const summary=[selected,...answers.map((a,i)=>i===3?'Желаемый бюджет — '+a:a)].filter(Boolean).join(' · ');
   $('#progress').value=step+1;
   $('#stage').textContent=`Шаг ${step+1} из ${questions.length}`;
   let body='';
   if(kind===5){
     body=`<form method="dialog" id="request" autocomplete="off">
     <label>Ваш телефон<input type="tel" name="phone" autocomplete="off" placeholder="Например, +7 (900) 123-45-67" required maxlength="22"></label>
-    <div class="quiz-choice55" role="group" aria-labelledby="quizChoiceTitle55"><strong id="quizChoiceTitle55">Ваш выбор</strong><p id="summary29"></p></div>${consent43("quiz")}
+    <div class="quiz-choice55" role="group" aria-labelledby="quizChoiceTitle55"><strong id="quizChoiceTitle55">Ваш выбор</strong><dl id="summary29"></dl></div>${consent43("quiz")}
     <small>Демо. Телефон не сохраняется и не отправляется.</small></form>`;
   }else{
     body=`${kind===2?'<small>Выберите желаемую сумму — это ориентир для дизайнера. Точную стоимость определим после согласования комплектации.</small>':kind==='Layout'?'<small>Картинки показывают примеры планировок. Если ещё не решили, можно пропустить выбор.</small>':''}
@@ -2041,7 +2044,17 @@ function quiz(){
   box.innerHTML=`<div><h3 tabindex="-1" id="questionTitle">${questions[step]}</h3>${body}
   <div class="actions"><button id="back" class="border" ${step?'':'disabled'}>Назад</button>
   ${kind===5?'<button class="cta" form="request" id="finish">Проверить заявку</button>':''}</div></div>`;
-  if(kind===5)$('#summary29').textContent=summary;
+  if(kind===5){
+    const labels=['Стиль','Планировка','Размер','Бюджет','Приоритет'];
+    const entries=[['Проект',selected],...labels.map((label,i)=>[label,answers[i]])];
+    const summary=$('#summary29');
+    for(const [label,value] of entries){
+      if(!value)continue;
+      const row=document.createElement('div'), term=document.createElement('dt'), detail=document.createElement('dd');
+      term.textContent=label;detail.textContent=value;
+      row.append(term,detail);summary.append(row);
+    }
+  }
   $('#back').onclick=()=>transitionTo(step-1);
   if(kind===5){
     const tel=$('#request input[type=tel]');
