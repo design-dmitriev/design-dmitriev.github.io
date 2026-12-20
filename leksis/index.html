@@ -1065,6 +1065,26 @@ body :is(#modal #meet19,#quiz #request) input:not([type=hidden],[type=checkbox],
 #contacts .contact43>a svg{width:20px;height:20px;flex:none;color:var(--accent);stroke-width:1.8}
 #contacts .contact43>a:hover,#contacts .contact43>a:active{color:var(--ink);border-color:var(--accent);background:var(--control-hover)}
 </style>
+<style>
+/* An independent consent action, with document links that never toggle it. */
+body :is(#meet19,#request) .consent51{margin:0;padding:0;background:transparent;gap:0}
+.consent51 .consent-row51{display:grid;grid-template-columns:32px minmax(0,1fr);align-items:center}
+:is(#meet19,#request) .consent51 label.consent-hit51{
+ min-height:44px;width:32px;align-items:center;justify-content:flex-start;cursor:pointer
+}
+:is(#meet19,#request) .consent51 input[type=checkbox]{color-scheme:dark}
+:is(#meet19,#request) .consent51 .consent-text51{font-size:14px;line-height:1.55;color:var(--ink);padding-block:3px}
+:is(#meet19,#request) .consent51 .consent-text51 label{display:inline!important;line-height:inherit;cursor:pointer}
+:is(#meet19,#request) .consent51 button{
+ color:var(--ink);font:inherit;text-decoration:underline;text-underline-offset:3px;
+ cursor:pointer;border:0;background:transparent;line-height:inherit;padding:0;width:auto;max-width:100%;
+}
+:is(#meet19,#request) .consent51 .consent-text51 button{display:inline;min-height:24px;text-align:left;white-space:normal}
+:is(#meet19,#request) .consent51 button:hover{color:var(--accent)}
+:is(#meet19,#request) .consent51 .consent-policy51{padding-left:32px;color:var(--muted);font-size:14px;line-height:1.4}
+:is(#meet19,#request) .consent51 .consent-policy51 button{display:inline-flex;align-items:center;min-height:44px;color:inherit;text-align:left}
+:is(#meet19,#request) .consent51 .consent-policy51 button:hover{color:var(--accent)}
+</style>
 </head>
 <body id="top">
 <svg style="display:none" xmlns="http://www.w3.org/2000/svg"><defs>
@@ -1675,7 +1695,7 @@ function quiz(){
   if(step===5){
     body=`<form method="dialog" id="request" autocomplete="off">
     <label>Ваш телефон<input type="tel" name="phone" autocomplete="off" placeholder="Например, +7 (900) 123-45-67" required maxlength="22"></label>
-    <details><summary>Ваши ответы</summary><span id="summary29"></span></details>${consent43}
+    <details><summary>Ваши ответы</summary><span id="summary29"></span></details>${consent43("quiz")}
     <small>Демо. Телефон не сохраняется и не отправляется.</small></form>`;
   }else{
     body=`${step===2?'<small>Выберите желаемую сумму — это ориентир для дизайнера. Точную стоимость определим после согласования комплектации.</small>':''}
@@ -1716,13 +1736,22 @@ window.addEventListener('pageshow', event=>{
   box.getAnimations().forEach(animation=>animation.cancel());
   start('');
 });
-const consent43='<div class="consent43"><label><input type="checkbox" name="consent" required> <span>Даю согласие на обработку персональных данных</span></label><div class="legal-links43"><button type="button" data-info="consent">Текст согласия</button><button type="button" data-info="privacy">Политика обработки данных</button></div></div>';
+function consent43(context){
+ const id='consent-'+context+'51';
+ return `<div class="consent43 consent51">
+   <div class="consent-row51">
+     <label class="consent-hit51"><input id="${id}" type="checkbox" name="consent" aria-labelledby="${id}-verb ${id}-link" required></label>
+     <div class="consent-text51"><label for="${id}" id="${id}-verb">Даю согласие на</label> <button id="${id}-link" type="button" data-info="consent">обработку персональных данных</button></div>
+   </div>
+   <div class="consent-policy51"><button type="button" data-info="privacy">Политика конфиденциальности</button></div>
+ </div>`;
+}
 const furniture43=['Кухня','Шкаф','Гардеробная','Прихожая','Рабочая зона','Мебель для ванной','Другая мебель'];
 const checked43='<div class="test-result43" role="status" tabindex="-1"><h3>Данные проверены</h3><p>Это предпросмотр: данные очищены, заявка не отправлена.</p></div>';
 function lead(subject,context=''){
  const allowsComment=['Обратный звонок','Запись на замер','Встреча с дизайнером','Консультация дизайнера'].includes(subject);
  const comment=allowsComment?'<label class="lead-comment49"><span>Комментарий <small>(необязательно)</small></span><textarea name="comment" rows="2" maxlength="300" autocomplete="off" placeholder="Например, удобно позвонить после 18:00"></textarea></label>':'';
- show('<form method="dialog" class="sheet" id="meet19"><h2 id="modalTitle"></h2><p class="form-context45"></p><div class="form-fields45"><label>Имя<input name="name" autocomplete="given-name" placeholder="Как к вам обращаться" required pattern=".*[^ ].*" maxlength="70"></label><label>Телефон<input name="phone" type="tel" autocomplete="tel" required maxlength="22" placeholder="Например, +7 (900) 123-45-67"></label><fieldset class="choice47"><legend>Что планируете изготовить?</legend><button class="choice-trigger47" type="button" aria-haspopup="dialog" aria-controls="furniturePopup47" aria-expanded="false" aria-describedby="furnitureError47"><span>Выберите мебель</span><svg aria-hidden="true" focusable="false" viewBox="0 0 20 20"><path d="m5 8 5 5 5-5" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg></button><input type="hidden" name="furniture"><small id="furnitureError47" role="alert" hidden>Выберите, что хотите изготовить.</small><dialog id="furniturePopup47" class="choice-popup47" aria-labelledby="furnitureTitle47"><h2 id="furnitureTitle47">Выберите мебель</h2><div class="choice-options47" role="group" aria-labelledby="furnitureTitle47"></div><div class="choice-footer47"><button class="choice-cancel47" type="button">Отмена</button></div></dialog></fieldset>'+comment+'</div>'+consent43+'<button class="cta">Проверить заявку</button><p>Демо. Заявка не отправляется.</p></form>');
+ show('<form method="dialog" class="sheet" id="meet19"><h2 id="modalTitle"></h2><p class="form-context45"></p><div class="form-fields45"><label>Имя<input name="name" autocomplete="given-name" placeholder="Как к вам обращаться" required pattern=".*[^ ].*" maxlength="70"></label><label>Телефон<input name="phone" type="tel" autocomplete="tel" required maxlength="22" placeholder="Например, +7 (900) 123-45-67"></label><fieldset class="choice47"><legend>Что планируете изготовить?</legend><button class="choice-trigger47" type="button" aria-haspopup="dialog" aria-controls="furniturePopup47" aria-expanded="false" aria-describedby="furnitureError47"><span>Выберите мебель</span><svg aria-hidden="true" focusable="false" viewBox="0 0 20 20"><path d="m5 8 5 5 5-5" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg></button><input type="hidden" name="furniture"><small id="furnitureError47" role="alert" hidden>Выберите, что хотите изготовить.</small><dialog id="furniturePopup47" class="choice-popup47" aria-labelledby="furnitureTitle47"><h2 id="furnitureTitle47">Выберите мебель</h2><div class="choice-options47" role="group" aria-labelledby="furnitureTitle47"></div><div class="choice-footer47"><button class="choice-cancel47" type="button">Отмена</button></div></dialog></fieldset>'+comment+'</div>'+consent43('lead')+'<button class="cta">Проверить заявку</button><p>Демо. Заявка не отправляется.</p></form>');
  const f=$('#meet19'),tel=f.elements.phone;
  $('#modalTitle').textContent=subject.includes('замер')?'Замер с руководителем компании':subject;
  const description=f.querySelector('.form-context45');
