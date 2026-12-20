@@ -1,29 +1,29 @@
 <!doctype html>
 <html lang="ru" data-choice="1"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><meta name="robots" content="noindex,nofollow"><title>ЛЕКСИС · Варианты кнопки расчёта</title>
 <style>
-*{box-sizing:border-box}html,body{height:100%;margin:0}body{display:grid;grid-template-rows:minmax(0,1fr) auto;background:#27231f;color:#fff9f3;font:15px/1.35 system-ui,sans-serif}iframe{display:block;width:100%;height:100%;border:0}.panel{padding:10px 12px max(12px,env(safe-area-inset-bottom));background:#221e1a;border-top:1px solid #ffffff25}.bar{display:flex;align-items:center;gap:12px;max-width:980px;margin:auto}.title{font-weight:680;white-space:nowrap}.options{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:6px;flex:1}button{font:inherit;border:1px solid #74695d;border-radius:10px;min-height:44px;background:#342e28;color:inherit;padding:5px 8px;cursor:pointer}button[aria-pressed=true]{color:#241a14;background:#ff803d;border-color:#ff803d;font-weight:720}button:focus-visible,a:focus-visible{outline:2px solid #ffbd99;outline-offset:2px}.back{color:#fff3e8;font-size:13px;text-underline-offset:3px;white-space:nowrap}.sr{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%)}@media(max-width:720px){.bar{flex-wrap:wrap;justify-content:space-between;gap:6px}.options{order:3;flex:0 0 100%}button{font-size:clamp(11px,3vw,14px);padding-inline:3px}.title{font-size:13px}}
+*{box-sizing:border-box}html,body{height:100%;margin:0}body{display:grid;grid-template-rows:minmax(0,1fr) auto;background:#27231f;color:#fff9f3;font:15px/1.35 system-ui,sans-serif}iframe{display:block;width:100%;height:100%;border:0}.panel{padding:10px 12px max(12px,env(safe-area-inset-bottom));background:#221e1a;border-top:1px solid #ffffff25}.bar{display:flex;align-items:center;gap:12px;max-width:980px;margin:auto}.title{font-weight:680;white-space:nowrap}.options{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:6px;flex:1}button{font:inherit;border:1px solid #74695d;border-radius:10px;min-height:44px;background:#342e28;color:inherit;padding:5px 8px;cursor:pointer}button[aria-pressed=true]{color:#241a14;background:#ff790e;border-color:#ff790e;font-weight:720}button:focus-visible,a:focus-visible{outline:2px solid #ffbd99;outline-offset:2px}.back{color:#fff3e8;font-size:13px;text-underline-offset:3px;white-space:nowrap}.sr{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%)}@media(max-width:720px){.bar{flex-wrap:wrap;justify-content:space-between;gap:6px}.options{order:3;flex:0 0 100%}button{font-size:clamp(11px,3vw,14px);padding-inline:3px}.title{font-size:13px}}
 </style></head>
-<body><iframe id="site" title="Первый экран и калькулятор сайта ЛЕКСИС" src="./preview.html?v=45"></iframe>
+<body><iframe id="site" title="Первый экран и калькулятор сайта ЛЕКСИС" src="./"></iframe>
 <section class="panel" aria-label="Сравнить варианты кнопки"><div class="bar"><span class="title">Кнопка «Рассчитать стоимость»</span><div class="options" role="group" aria-label="Варианты">
 <button data-choice="1" aria-pressed="true" type="button">1 · Рамка</button>
 <button data-choice="2" aria-pressed="false" type="button">2 · Светлая</button>
 <button data-choice="3" aria-pressed="false" type="button">3 · Оранжевая</button>
 <button data-choice="4" aria-pressed="false" type="button">4 · Тёмная</button>
-</div><a class="back" href="./preview.html?v=45">К демо</a></div><div class="sr" id="status" role="status"></div></section>
+</div><a class="back" href="./">К сайту</a></div><div class="sr" id="status" role="status"></div></section>
 <script type="text/plain" id="variant-css">
-html[data-cta-test] :is(header .bar .calc22,.hero .intro a.cta){
-  background:var(--test-bg)!important;border:2px solid #ff803d!important;color:var(--test-color)!important;
+html[data-cta-test] body#top :is(header .bar .calc22,.hero .intro a.cta){
+  background:var(--test-bg)!important;border:2px solid #ff790e!important;color:var(--test-color)!important;
   text-shadow:var(--test-shadow)!important;box-shadow:var(--test-box,none)!important;
   -webkit-backdrop-filter:var(--test-blur,none);backdrop-filter:var(--test-blur,none);
   transition:background-color .18s ease,color .18s ease
 }
-html[data-cta-test] :is(header .bar .calc22,.hero .intro a.cta) :is(span,small,em,b,strong){color:inherit!important}
-html[data-cta-test] :is(header .bar .calc22,.hero .intro a.cta):focus-visible{outline:2px solid #fff9f3;outline-offset:3px}
+html[data-cta-test] body#top :is(header .bar .calc22,.hero .intro a.cta) :is(span,small,em,b,strong){color:inherit!important}
+html[data-cta-test] body#top :is(header .bar .calc22,.hero .intro a.cta):focus-visible{outline:2px solid #fff9f3;outline-offset:3px}
 html[data-cta-test="1"]{--test-bg:transparent;--test-color:#fff;--test-shadow:0 1px 5px #000}
 html[data-cta-test="2"]{--test-bg:#fff3e8;--test-color:#251b15;--test-shadow:none;--test-box:0 4px 18px #21160d33}
-html[data-cta-test="3"]{--test-bg:#ff803d;--test-color:#241710;--test-shadow:none;--test-box:0 5px 20px #21160d44}
+html[data-cta-test="3"]{--test-bg:#ff790e;--test-color:#241710;--test-shadow:none;--test-box:0 5px 20px #21160d44}
 html[data-cta-test="4"]{--test-bg:#201812e8;--test-color:#fff3e8;--test-shadow:none;--test-box:0 4px 18px #21160d55;--test-blur:blur(8px)}
-@media(prefers-reduced-motion:reduce){html[data-cta-test] :is(header .bar .calc22,.hero .intro a.cta){transition:none}}
+@media(prefers-reduced-motion:reduce){html[data-cta-test] body#top :is(header .bar .calc22,.hero .intro a.cta){transition:none}}
 </script>
 <script>
 const frame=document.querySelector('#site'), options=[...document.querySelectorAll('button[data-choice]')], status=document.querySelector('#status');
