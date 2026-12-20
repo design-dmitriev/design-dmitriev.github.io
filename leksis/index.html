@@ -109,13 +109,11 @@ progress::-moz-progress-bar{background:var(--accent)}
 #questions .cta{min-width:220px}
 #back{padding:14px 26px}
 button:disabled{opacity:.5;cursor:default}
-#request{max-width:620px;margin:0 auto 30px}
 #request p{font-size:16px}
 #request input[type=tel]{display:block;width:100%;padding:14px;border:0;border-radius:6px;background:white;color:var(--section);margin:8px 0 20px}
 .agreement{display:flex;gap:10px;align-items:start;font-size:14px}
 #request small,#request .under{display:block;margin-top:12px;font-size:14px}
 #request small{color:var(--muted)}
-#questions:has(form){max-width:620px;margin:auto}
 @media(max-width:760px){
 .styles{grid-template-columns:1fr 1fr;gap:20px 14px}
 .styles label{font-size:14px;line-height:1.22}
@@ -917,12 +915,12 @@ body #materials .swatch-grid img{display:block;width:100%;height:100%;max-height
 :is(#meet19,#request) .legal-links43 button{display:flex;align-items:flex-start;width:100%;padding-block:8px;line-height:1.25;min-height:44px;font-size:14px;}
 body #modal #meet19 button.cta,body #questions #finish{margin:0;background:var(--accent)!important;color:var(--accent-ink);border:0!important;box-shadow:none;min-height:48px;line-height:1.25;padding:10px 16px}
 body #modal #meet19 button.cta:hover,body #questions #finish:hover{background:var(--accent)!important}
-#questions #request{display:grid;margin:16px 0 12px;gap:12px;width:min(100%,520px)}
+#questions #request{display:grid;margin:16px 0 12px;gap:12px;width:100%}
 #request .quiz-choice55{display:grid;gap:6px;min-width:0;background:var(--field);padding:12px;border-radius:10px}
 #request .quiz-choice55 strong{font-size:16px;line-height:1.35}
 #request .quiz-choice55 p{margin:0;font-size:15px;line-height:1.5}
 #questions #request small{margin:0;color:var(--muted)}
-#questions #request+.actions{display:grid;grid-template-columns: minmax(88px,auto) minmax(0,1fr);gap:10px;width:min(100%,520px)}
+#questions #request+.actions{display:grid;grid-template-columns: minmax(88px,auto) minmax(0,1fr);gap:10px;width:100%}
 #questions #request+.actions #back{border:0;background:var(--control);color:#fff}
 @media(max-width:760px){
  #works .center{grid-template-columns:repeat(2,minmax(0,1fr));gap:8px}
@@ -1244,6 +1242,25 @@ header .logo{gap:10px;min-width:0}
 header .logo>img.site-brand-mark{display:block;width:52px;height:52px;flex:none;object-fit:contain}
 @media(max-width:1024px){header .logo>img.site-brand-mark{width:44px;height:44px}}
 @media(max-width:760px){header .logo{gap:6px}header .logo>img.site-brand-mark{width:40px;height:40px}}
+</style>
+<style id="header-fit55">
+header .bar>.logo,header .bar>.phone{flex:0 0 auto;white-space:nowrap}
+header .bar>.logo>span,header .bar>.logo small,header .bar>.phone>span{white-space:nowrap}
+header .bar .phone{font-variant-numeric:tabular-nums}
+@media(max-width:760px){
+ header .bar{grid-template-columns:minmax(max-content,1fr) max-content 44px;column-gap:clamp(4px,1.3vw,10px)}
+ header .bar>.logo{grid-area:1/1;justify-self:start;gap:6px;font-size:clamp(16px,5vw,20px)}
+ header .bar>.logo>img.site-brand-mark{width:clamp(30px,9vw,40px);height:clamp(30px,9vw,40px)}
+ header .bar>.phone{grid-area:1/2;justify-self:end;margin-left:0;font-size:clamp(13px,3.8vw,16px)}
+}
+@media(max-height:500px) and (max-width:760px) and (orientation:landscape){
+ header .bar>.phone{margin-left:auto}
+}
+@media(max-height:500px) and (max-width:560px) and (orientation:landscape){
+ :root{--bar:104px}
+ header .bar{height:var(--bar);display:grid;padding-bottom:8px;row-gap:0}
+ header .bar .calc22{width:100%}
+}
 </style>
 </head>
 <body id="top">
