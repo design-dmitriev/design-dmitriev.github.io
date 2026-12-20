@@ -983,21 +983,40 @@ dialog[open],dialog[open] .sheet,dialog[open] .viewer img{animation:none}
 }
 </style>
 <style>
-/* In-site furniture picker. Native radios retain keyboard selection and required validation. */
+/* The furniture picker is a top-layer popup, not part of the form's layout. */
 #meet19 .form-fields45 > .choice47{grid-column:1/-1;min-width:0;margin:0;padding:0;border:0}
 #meet19 .choice47 legend{padding:0;margin:0 0 6px;font-size:16px;font-weight:600;line-height:1.25}
-#meet19 .choice-menu47{padding:0;margin:0;border:0}
-#meet19 .choice-menu47 summary{min-height:48px;display:flex;align-items:center;justify-content:space-between;gap:12px;padding:10px 12px;border:1px solid var(--control-border);border-radius:10px;background:var(--field);color:var(--ink);font-weight:400;line-height:1.35;cursor:pointer;list-style:none}
-#meet19 .choice-menu47 summary::marker{content:""}
-#meet19 .choice-menu47 summary::after{content:none}
-#meet19 .choice-menu47 summary svg{width:20px;height:20px;flex:none}
-#meet19 .choice-menu47[open] summary svg{transform:rotate(180deg)}
-#meet19 .choice-menu47 summary[aria-invalid=true]{border-color:var(--accent)}
-#meet19 .choice-options47{display:grid;max-height:min(246px,42dvh);overflow-y:auto;overscroll-behavior-y:contain;gap:2px;margin-top:6px;padding:4px;background:var(--field);border:1px solid var(--line);border-radius:10px}
-#meet19 .choice47 .choice-item47{display:flex;align-items:center;gap:10px;min-height:44px;padding:6px 8px;color:var(--ink);font-size:16px;font-weight:400;line-height:1.25;border-radius:6px;cursor:pointer}
-#meet19 .choice-item47:hover,#meet19 .choice-item47:has(:checked){background:var(--control-hover)}
-#meet19 .choice47 input[type=radio]{appearance:auto;display:block;flex:0 0 18px;width:18px;height:18px;min-height:0;margin:0;padding:0;accent-color:var(--accent);color-scheme:dark;cursor:pointer}
-#meet19 .choice47 input[type=radio]:focus-visible{outline-offset:2px}
+#meet19 .choice-trigger47{
+ display:flex;align-items:center;justify-content:space-between;gap:12px;width:100%;min-height:48px;
+ padding:10px 12px;border:1px solid var(--control-border);border-radius:10px;background:var(--field);
+ color:var(--ink);font-weight:400;font-size:16px;line-height:1.35;cursor:pointer;text-align:left;
+}
+#meet19 .choice-trigger47 svg{width:20px;height:20px;flex:none}
+#meet19 .choice-trigger47[aria-expanded=true] svg{transform:rotate(180deg)}
+#meet19 .choice-trigger47[aria-invalid=true]{border-color:var(--accent)}
+#meet19 dialog.choice-popup47{
+ position:fixed;inset:auto;margin:0;max-width:none;padding:0;box-sizing:border-box;overflow:hidden;
+ background:var(--section);color:var(--ink);border:1px solid var(--line);border-radius:14px;
+ box-shadow:0 12px 32px #0007;
+}
+#meet19 .choice-popup47[open]{display:flex;flex-direction:column}
+#meet19 .choice-popup47::backdrop{background:#0004}
+#meet19 #furnitureTitle47{margin:0;padding:13px 14px 8px;display:block;font-size:17px;font-weight:650;line-height:1.2}
+#meet19 .choice-options47{display:grid;align-content:start;min-height:0;overflow-y:auto;overscroll-behavior:contain;gap:2px;padding:4px 6px;scrollbar-width:thin}
+#meet19 .choice-option47{
+ display:flex;align-items:center;justify-content:space-between;gap:10px;min-height:44px;
+ padding:7px 10px;color:var(--ink);font-size:16px;font-weight:400;line-height:1.25;
+ border-radius:8px;cursor:pointer;text-align:left;
+}
+#meet19 .choice-option47[aria-pressed=true],#meet19 .choice-option47:active{background:var(--control-hover)}
+@media (hover:hover){#meet19 .choice-option47:hover{background:var(--control-hover)}}
+#meet19 :is(.choice-trigger47,.choice-popup47 button){-webkit-tap-highlight-color:transparent;user-select:none}
+#meet19 .choice-option47:focus-visible{outline:2px solid var(--accent);outline-offset:-2px}
+#meet19 .choice-check47{display:none;color:var(--accent);font-weight:700}
+#meet19 .choice-option47[aria-pressed=true] .choice-check47{display:block}
+#meet19 .choice-footer47{flex:none;padding:5px 6px 6px}
+#meet19 .choice-cancel47{display:block;width:100%;min-height:44px;padding:8px 12px;border-radius:8px;background:var(--field);color:var(--ink);font-size:16px;line-height:1.25;font-weight:600;cursor:pointer}
+#meet19 .choice-cancel47:hover{background:var(--control-hover)}
 #meet19 #furnitureError47{display:block;color:var(--accent);margin-top:5px;font-size:14px;line-height:1.4}
 /* No child animation during the first paint of the callback popup. */
 #modal:has(#meet19) #meet19 *{animation:none}
@@ -1527,56 +1546,103 @@ const consent43='<div class="consent43"><label><input type="checkbox" name="cons
 const furniture43=['Кухня','Шкаф','Гардеробная','Прихожая','Рабочая зона','Мебель для ванной','Другая мебель'];
 const checked43='<div class="test-result43" role="status" tabindex="-1"><h3>Данные проверены</h3><p>Это предпросмотр: данные очищены, заявка не отправлена.</p></div>';
 function lead(subject,context=''){
- show('<form method="dialog" class="sheet" id="meet19"><h2 id="modalTitle"></h2><p class="form-context45"></p><div class="form-fields45"><label>Имя<input name="name" autocomplete="given-name" placeholder="Как к вам обращаться" required pattern=".*[^ ].*" maxlength="70"></label><label>Телефон<input name="phone" type="tel" autocomplete="tel" required maxlength="22" placeholder="+7 (900) 123 45 67"></label><fieldset class="choice47"><legend>Что планируете изготовить?</legend><details class="choice-menu47"><summary aria-describedby="furnitureError47"><span>Выберите мебель</span><svg aria-hidden="true" focusable="false" viewBox="0 0 20 20"><path d="m5 8 5 5 5-5" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg></summary><div class="choice-options47"></div></details><small id="furnitureError47" role="alert" hidden>Выберите, что хотите изготовить.</small></fieldset></div>'+consent43+'<button class="cta">Проверить заявку</button><p>Демо. Заявка не отправляется.</p></form>');
+ show('<form method="dialog" class="sheet" id="meet19"><h2 id="modalTitle"></h2><p class="form-context45"></p><div class="form-fields45"><label>Имя<input name="name" autocomplete="given-name" placeholder="Как к вам обращаться" required pattern=".*[^ ].*" maxlength="70"></label><label>Телефон<input name="phone" type="tel" autocomplete="tel" required maxlength="22" placeholder="+7 (900) 123 45 67"></label><fieldset class="choice47"><legend>Что планируете изготовить?</legend><button class="choice-trigger47" type="button" aria-haspopup="dialog" aria-controls="furniturePopup47" aria-expanded="false" aria-describedby="furnitureError47"><span>Выберите мебель</span><svg aria-hidden="true" focusable="false" viewBox="0 0 20 20"><path d="m5 8 5 5 5-5" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg></button><input type="hidden" name="furniture"><small id="furnitureError47" role="alert" hidden>Выберите, что хотите изготовить.</small><dialog id="furniturePopup47" class="choice-popup47" aria-labelledby="furnitureTitle47"><h2 id="furnitureTitle47">Выберите мебель</h2><div class="choice-options47" role="group" aria-labelledby="furnitureTitle47"></div><div class="choice-footer47"><button class="choice-cancel47" type="button">Отмена</button></div></dialog></fieldset></div>'+consent43+'<button class="cta">Проверить заявку</button><p>Демо. Заявка не отправляется.</p></form>');
  const f=$('#meet19'),tel=f.elements.phone;
  $('#modalTitle').textContent=subject.includes('замер')?'Замер с руководителем компании':subject;
  const description=f.querySelector('.form-context45');
  description.hidden=!context;
  description.textContent=context;
- const menu=f.querySelector('.choice-menu47'),trigger=menu.querySelector('summary');
- const shown=trigger.querySelector('span'),choices=menu.querySelector('.choice-options47');
- const feedback=f.querySelector('#furnitureError47');
- const setChoice=(input,close=false)=>{
-   shown.textContent=input.value;
+ const trigger=f.querySelector('.choice-trigger47'),shown=trigger.querySelector('span');
+ const popup=f.querySelector('.choice-popup47'),choices=popup.querySelector('.choice-options47');
+ const feedback=f.querySelector('#furnitureError47'),value=f.elements.furniture;
+ let viewportEvents;
+ function setChoice(name) {
+   value.value=name;
+   shown.textContent=name||'Выберите мебель';
+   for(const option of choices.children)option.setAttribute('aria-pressed',String(option.value===name));
    feedback.hidden=true;
    trigger.removeAttribute('aria-invalid');
-   if(close){menu.open=false;trigger.focus({preventScroll:true});}
- };
- furniture43.forEach((name,index)=>{
-   const label=document.createElement('label');
-   label.className='choice-item47';
-   const radio=document.createElement('input');
-   radio.type='radio';radio.name='furniture';radio.value=name;radio.required=index===0;
-   radio.checked=subject===name;
+ }
+ function placePicker() {
+   if(!popup.open)return;
+   const box=trigger.getBoundingClientRect(),vp=window.visualViewport;
+   const x=vp?.offsetLeft||0,y=vp?.offsetTop||0,w=vp?.width||innerWidth,ht=vp?.height||innerHeight;
+   const pad=12,gap=8,usable=Math.max(0,ht-2*pad);
+   const compact=w<650;
+   const width=Math.max(0,Math.min(w-2*pad,compact?460:box.width));
+   const left=compact?x+(w-width)/2:Math.min(Math.max(x+pad,box.left),x+w-pad-width);
+   popup.style.width=width+'px';
+   popup.style.left=left+'px';
+   if(compact) {
+     popup.style.maxHeight=Math.min(usable,Math.round(ht*.82))+'px';
+     popup.style.top=(y+ht-pad-popup.offsetHeight)+'px';
+   } else {
+     const above=box.top-y-pad-gap,below=y+ht-pad-box.bottom-gap;
+     const useBelow=below>=Math.min(usable,416)||below>=above;
+     const space=Math.max(above,below);
+     const anchored=space>=215;
+     popup.style.maxHeight=Math.min(460,anchored?space:usable)+'px';
+     const height=popup.offsetHeight;
+     popup.style.top=(anchored
+       ? (useBelow?box.bottom+gap:box.top-gap-height)
+       : y+(ht-height)/2)+'px';
+   }
+ }
+ function focusOption(option) {
+   if(!option)return;
+   option.focus({preventScroll:true});
+   const list=choices.getBoundingClientRect(),item=option.getBoundingClientRect();
+   if(item.top<list.top)choices.scrollTop-=list.top-item.top;
+   if(item.bottom>list.bottom)choices.scrollTop+=item.bottom-list.bottom;
+ }
+ furniture43.forEach(name=>{
+   const option=document.createElement('button');
+   option.type='button';option.className='choice-option47';option.value=name;
    const title=document.createElement('span');title.textContent=name;
-   label.append(radio,title);choices.append(label);
-   if(radio.checked)setChoice(radio);
-   radio.addEventListener('change',()=>setChoice(radio));
-   radio.addEventListener('click',event=>{if(event.detail>0)setChoice(radio,true)});
+   const check=document.createElement('span');check.className='choice-check47';check.textContent='✓';check.setAttribute('aria-hidden','true');
+   option.append(title,check);choices.append(option);
+   option.onclick=()=>{setChoice(name);popup.close();};
  });
+ setChoice(furniture43.includes(subject)?subject:'');
+ trigger.onclick=()=>{
+   popup.showModal();
+   trigger.setAttribute('aria-expanded','true');
+   viewportEvents=new AbortController();
+   const opts={passive:true,signal:viewportEvents.signal};
+   window.addEventListener('resize',placePicker,opts);
+   window.visualViewport?.addEventListener('resize',placePicker,opts);
+   window.visualViewport?.addEventListener('scroll',placePicker,opts);
+   placePicker();
+   focusOption(choices.querySelector('[aria-pressed=true]')||choices.firstElementChild);
+ };
+ popup.addEventListener('close',()=>{
+   viewportEvents?.abort();
+   trigger.setAttribute('aria-expanded','false');
+   if(modal.open&&trigger.isConnected)trigger.focus({preventScroll:true});
+ });
+ popup.addEventListener('cancel',event=>{event.preventDefault();popup.close();});
+ let outsideStart=false;
+ function onBackdrop(event) {
+   const r=popup.getBoundingClientRect();
+   return event.target===popup&&(event.clientX<r.left||event.clientX>r.right||event.clientY<r.top||event.clientY>r.bottom);
+ }
+ popup.addEventListener('pointerdown',event=>{outsideStart=onBackdrop(event);});
+ popup.addEventListener('click',event=>{if(outsideStart&&onBackdrop(event))popup.close();outsideStart=false;});
+ popup.querySelector('.choice-cancel47').onclick=()=>popup.close();
  choices.addEventListener('keydown',event=>{
-   if(event.key==='Enter'&&event.target.matches('input[type=radio]')){
-     event.preventDefault();event.target.checked=true;setChoice(event.target,true);
-   }
- });
- menu.addEventListener('keydown',event=>{
-   if(event.key==='Escape'&&menu.open){
-     event.preventDefault();event.stopPropagation();menu.open=false;trigger.focus({preventScroll:true});
-   }
- });
- f.addEventListener('invalid',event=>{
-   if(event.target.name!=='furniture')return;
+   if(!['ArrowDown','ArrowUp','Home','End'].includes(event.key))return;
+   const all=[...choices.children],i=all.indexOf(event.target);
+   if(i<0)return;
    event.preventDefault();
-   const alreadyShown=!feedback.hidden;
-   feedback.hidden=false;trigger.setAttribute('aria-invalid','true');
-   if(!alreadyShown&&f.elements.name.validity.valid&&tel.validity.valid)trigger.focus();
- },true);
+   const next=event.key==='Home'?0:event.key==='End'?all.length-1:(i+all.length+(event.key==='ArrowDown'?1:-1))%all.length;
+   focusOption(all[next]);
+ });
  tel.addEventListener('input',()=>tel.setCustomValidity(''));
  f.onsubmit=e=>{
  e.preventDefault();
  if(!/^(?:7|8)?[0-9]{10}$/.test(tel.value.replace(/\D/g,''))){tel.setCustomValidity('Введите 10 цифр номера после +7');tel.reportValidity();return;}
  const testData=new FormData(f);
- if(!testData.get('furniture'))return;
+ if(!testData.get('furniture')){feedback.hidden=false;trigger.setAttribute('aria-invalid','true');trigger.focus({preventScroll:true});return;}
  const kind=testData.get('furniture');
  f.reset();show('<div class="sheet test-result43"><h2 id="modalTitle">Данные проверены</h2><p class="selected43"></p><p>Это предпросмотр: данные очищены, заявка не отправлена.</p></div>');
  $('.selected43').textContent='Вид мебели: '+kind;
