@@ -115,8 +115,6 @@ button:disabled{opacity:.5;cursor:default}
 .agreement{display:flex;gap:10px;align-items:start;font-size:14px}
 #request small,#request .under{display:block;margin-top:12px;font-size:14px}
 #request small{color:var(--muted)}
-#request details{font-size:15px}
-#request summary{font-size:16px}
 #questions:has(form){max-width:620px;margin:auto}
 @media(max-width:760px){
 .styles{grid-template-columns:1fr 1fr;gap:20px 14px}
@@ -920,11 +918,9 @@ body #materials .swatch-grid img{display:block;width:100%;height:100%;max-height
 body #modal #meet19 button.cta,body #questions #finish{margin:0;background:var(--accent)!important;color:var(--accent-ink);border:0!important;box-shadow:none;min-height:48px;line-height:1.25;padding:10px 16px}
 body #modal #meet19 button.cta:hover,body #questions #finish:hover{background:var(--accent)!important}
 #questions #request{display:grid;margin:16px 0 12px;gap:12px;width:min(100%,520px)}
-#request details{background:var(--field);margin:0;padding:0 12px;border-radius:10px}
-#request details summary{min-height:44px;display:flex;align-items:center;justify-content:space-between;gap:8px;cursor:pointer}
-#request details summary::after{content:"＋"}
-#request details[open] summary::after{content:"−"}
-#request details span{display:block;padding-bottom:12px}
+#request .quiz-choice55{display:grid;gap:6px;min-width:0;background:var(--field);padding:12px;border-radius:10px}
+#request .quiz-choice55 strong{font-size:16px;line-height:1.35}
+#request .quiz-choice55 p{margin:0;font-size:15px;line-height:1.5}
 #questions #request small{margin:0;color:var(--muted)}
 #questions #request+.actions{display:grid;grid-template-columns: minmax(88px,auto) minmax(0,1fr);gap:10px;width:min(100%,520px)}
 #questions #request+.actions #back{border:0;background:var(--control);color:#fff}
@@ -1981,7 +1977,7 @@ function quiz(){
   if(kind===5){
     body=`<form method="dialog" id="request" autocomplete="off">
     <label>Ваш телефон<input type="tel" name="phone" autocomplete="off" placeholder="Например, +7 (900) 123-45-67" required maxlength="22"></label>
-    <details><summary>Ваши ответы</summary><span id="summary29"></span></details>${consent43("quiz")}
+    <div class="quiz-choice55" role="group" aria-labelledby="quizChoiceTitle55"><strong id="quizChoiceTitle55">Ваш выбор</strong><p id="summary29"></p></div>${consent43("quiz")}
     <small>Демо. Телефон не сохраняется и не отправляется.</small></form>`;
   }else{
     body=`${kind===2?'<small>Выберите желаемую сумму — это ориентир для дизайнера. Точную стоимость определим после согласования комплектации.</small>':kind==='Layout'?'<small>Картинки показывают примеры планировок. Если ещё не решили, можно пропустить выбор.</small>':''}
