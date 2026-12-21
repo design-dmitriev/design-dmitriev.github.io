@@ -1410,10 +1410,12 @@ html.materials-toggle69{overflow-anchor:none;scroll-behavior:auto}
 #quiz .quiz-progress-meta70 #stage{animation:none}
 #quiz .quiz-progress-final70{color:var(--accent);font-size:13px;font-weight:700;line-height:1.2}
 #quiz .quiz-progress-final70[hidden]{display:none}
-#quiz .quiz-progress-track70{height:8px;border-radius:20px;background:#4d4d4d}
-#quiz .quiz-progress-track70>span{display:block;width:100%;height:100%;border-radius:inherit;background:var(--accent);transform:scaleX(var(--quiz-progress70,.1666667));transform-origin:left center;transition:transform .32s cubic-bezier(.22,.7,.25,1),box-shadow .3s ease}
-#quiz .near70 .quiz-progress-track70>span{box-shadow:0 0 9px color-mix(in srgb,var(--accent) 56%,transparent)}
-@media(prefers-reduced-motion:reduce){#quiz .quiz-progress-track70>span{transition:none}}
+#quiz .quiz-progress-track70{display:grid;grid-template-columns:repeat(var(--quiz-steps71,6),minmax(0,1fr));gap:5px;height:9px}
+#quiz .quiz-progress-track70>span{display:block;position:relative;min-width:0;border-radius:20px;background:#4d4d4d}
+#quiz .quiz-progress-track70>span::after{content:'';position:absolute;inset:0;border-radius:inherit;background:var(--accent);opacity:.73;transform:scaleX(0);transform-origin:left center;transition:transform .32s cubic-bezier(.22,.7,.25,1),opacity .24s ease,box-shadow .24s ease}
+#quiz .quiz-progress-track70>span[data-fill]::after{transform:scaleX(1)}
+#quiz .quiz-progress-track70>span[data-current]::after{opacity:1;box-shadow:0 0 8px color-mix(in srgb,var(--accent) 56%,transparent)}
+@media(prefers-reduced-motion:reduce){#quiz .quiz-progress-track70>span::after{transition:none}}
 </style>
 </head>
 <body id="top">
@@ -1450,7 +1452,7 @@ html.materials-toggle69{overflow-anchor:none;scroll-behavior:auto}
 
 </div><div class="quiz-progress70" id="quizProgress70">
  <div class="quiz-progress-meta70"><small id="stage">Шаг 1 из 6</small><span class="quiz-progress-final70" id="quizFinal70" hidden>Последний шаг</span></div>
- <div id="progress" class="quiz-progress-track70" role="progressbar" aria-label="Шаги расчёта" aria-valuemin="0" aria-valuemax="6" aria-valuenow="1" aria-valuetext="Шаг 1 из 6"><span aria-hidden="true"></span></div>
+ <div id="progress" class="quiz-progress-track70" role="progressbar" aria-label="Шаги расчёта" aria-valuemin="0" aria-valuemax="6" aria-valuenow="1" aria-valuetext="Шаг 1 из 6"><span aria-hidden="true" data-fill data-current></span><span aria-hidden="true"></span><span aria-hidden="true"></span><span aria-hidden="true"></span><span aria-hidden="true"></span><span aria-hidden="true"></span></div>
 </div><div aria-live="polite" id="questions"></div></div></div></section>
 <section class="wrap block pair" id="visit"><div><h2>Боитесь ошибиться с выбором дизайна?</h2></div><div><p>Поможем продумать каждую деталь. На замер лично приедет руководитель компании и разработает индивидуальный 3D-проект с учётом всех ваших пожеланий. В подарок — консультация по разводке электрики.</p><div class="actions"><button class="cta" data-lead="Встреча с дизайнером">Записаться на встречу с дизайнером</button></div></div></section><section class="block wrap" id="works">
 <h2>Наши работы</h2>
@@ -2289,13 +2291,23 @@ function quiz(){
   const kind=[0,'Layout',1,2,3,5][step];
   const current=step+1,total=questions.length,isFinal=current===total;
   const progress=$('#progress'),label=`Шаг ${current} из ${total}`;
-  progress.style.setProperty('--quiz-progress70',String(current/total));
+  if(progress.childElementCount!==total){
+    progress.replaceChildren(...Array.from({length:total},()=>{
+      const segment=document.createElement('span');
+      segment.setAttribute('aria-hidden','true');
+      return segment;
+    }));
+    progress.style.setProperty('--quiz-steps71',total);
+  }
+  Array.from(progress.children).forEach((segment,index)=>{
+    segment.toggleAttribute('data-fill',index<current);
+    segment.toggleAttribute('data-current',index===current-1);
+  });
   progress.setAttribute('aria-valuemax',total);
   progress.setAttribute('aria-valuenow',current);
   progress.setAttribute('aria-valuetext',isFinal?label+'. Последний шаг':label);
   $('#stage').textContent=label;
   $('#quizFinal70').hidden=!isFinal;
-  $('#quizProgress70').classList.toggle('near70',current>=total-1);
   let body='';
   if(kind===5){
     body=`<form method="dialog" id="request" autocomplete="off">
