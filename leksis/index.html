@@ -1417,6 +1417,22 @@ html.materials-toggle69{overflow-anchor:none;scroll-behavior:auto}
 #quiz .quiz-progress-track70>span[data-current]::after{opacity:1;box-shadow:0 0 8px color-mix(in srgb,var(--accent) 56%,transparent)}
 @media(prefers-reduced-motion:reduce){#quiz .quiz-progress-track70>span::after{transition:none}}
 </style>
+<style id="lex-media72">
+#grid .workgrid43:has(>.cabinet-card72){grid-template-columns:minmax(0,1fr)}
+#grid .cabinet-card72{width:100%;max-width:760px;margin-inline:auto;min-width:0}
+#grid .cabinet-card72 .card-photo43{aspect-ratio:4/3}
+@media(max-width:600px){#grid .cabinet-card72 .card-photo43{aspect-ratio:4/5}}
+#grid .item .cabinet-thumbs72{max-width:100%;grid-template-columns:none;grid-auto-flow:column;grid-auto-columns:clamp(46px,10vw,62px);overflow-x:auto;overscroll-behavior-x:contain;padding:2px 2px 6px;scrollbar-width:thin}
+#grid .cabinet-label72{margin:0 12px;color:var(--muted);font-size:14px;line-height:1.35}
+#works .work-sources72{width:fit-content;margin:14px 0 0;padding:0 12px;background:var(--card);border-radius:12px}
+#works .work-sources72 summary{cursor:pointer;min-height:44px;padding:10px 0;color:var(--ink);font:inherit;font-weight:650;list-style:revert}
+#works .work-sources72 ul{margin:0;padding:0 0 12px 20px}
+#works .work-sources72 a,#reviews .review-clients72{color:var(--ink);text-underline-offset:3px}
+#works .work-sources72 a{display:inline-flex;align-items:center;gap:8px;min-height:40px}
+#films31 .film-vk-direct72,#reviews #vids .clip>.film-vk-direct72{display:flex;flex-direction:column;align-items:center;justify-content:center;aspect-ratio:9/16;width:100%;gap:12px;padding:12px;text-align:center;background:var(--section);color:var(--ink);text-decoration:none}
+#films31 .film-vk-direct72 span,#reviews #vids .clip>.film-vk-direct72 span{display:grid;place-items:center;width:44px;height:44px;border-radius:50%;background:var(--accent);color:var(--accent-ink)}
+#films31 .film-vk-direct72:focus-visible,#reviews #vids .clip>.film-vk-direct72:focus-visible{outline-offset:-3px}
+</style>
 </head>
 <body id="top">
 <svg style="display:none" xmlns="http://www.w3.org/2000/svg"><defs>
@@ -1457,7 +1473,7 @@ html.materials-toggle69{overflow-anchor:none;scroll-behavior:auto}
 <section class="wrap block pair" id="visit"><div><h2>Боитесь ошибиться с выбором дизайна?</h2></div><div><p>Поможем продумать каждую деталь. На замер лично приедет руководитель компании и разработает индивидуальный 3D-проект с учётом всех ваших пожеланий. В подарок — консультация по разводке электрики.</p><div class="actions"><button class="cta" data-lead="Встреча с дизайнером">Записаться на встречу с дизайнером</button></div></div></section><section class="block wrap" id="works">
 <h2>Наши работы</h2>
 <p class="swipe-hint56">Свайпните по фото, чтобы сменить ракурс.</p>
-<div id="filter" role="group" aria-label="Категории работ"></div><div id="grid"></div><div class="works-more43" id="worksMore43" hidden><button type="button" class="border" aria-controls="grid">Смотреть далее</button><span class="works-more-count43" role="status"></span></div><div id="films31" role="region" aria-labelledby="filmsTitle31">
+<div id="filter" role="group" aria-label="Категории работ"></div><div id="grid"></div><div class="works-more43" id="worksMore43" hidden><button type="button" class="border" aria-controls="grid">Смотреть далее</button><span class="works-more-count43" role="status"></span></div><div id="workSources72"></div><div id="films31" role="region" aria-labelledby="filmsTitle31">
  <div class="film-head31"><h3 id="filmsTitle31">Видеообзоры</h3><div class="film-nav31" role="group" aria-label="Листать видеообзоры">
   <button type="button" class="round prev" data-film-step="-1" aria-controls="filmRail31" aria-label="Предыдущий видеообзор" aria-disabled="true"><svg aria-hidden="true"><use href="#arrow"></use></svg></button>
   <span class="film-count31"></span>
@@ -1491,8 +1507,9 @@ html.materials-toggle69{overflow-anchor:none;scroll-behavior:auto}
 <div class="review-foot">
 <div aria-label="Страницы отзывов" class="controls" id="reviewNav"></div>
 <a class="under" href="https://vk.ru/topic-160000574_38483633" rel="noopener" target="_blank">Все отзывы в ВК</a>
+<a class="review-clients72" href="https://vk.ru/wall-160000574_9247" rel="noopener" target="_blank">Фото клиентов в ВК ↗</a>
 </div>
-<div id="vids" tabindex="0" role="group" aria-label="Горизонтальная лента видеоотзывов"><article class="clip"><div class="frame40 video-embed53"><template class="video-preview62"><iframe title="Видеоотзыв 1 о «ЛЕКСИС»" loading="lazy" src="https://vkvideo.ru/video_ext.php?oid=-160000574&amp;id=456240329&amp;autoplay=0&amp;playsinline=1" allow="autoplay; fullscreen; picture-in-picture; encrypted-media" allowfullscreen sandbox="allow-scripts allow-same-origin allow-presentation" referrerpolicy="strict-origin-when-cross-origin"></iframe></template></div><a class="source37 video-source53" href="https://vk.ru/clip-160000574_456240329?c=1" rel="noopener" target="_blank" aria-label="Смотреть видеоотзыв 1 в ВК"><img class="vk32" src="data:image/svg+xml,%3Csvg%20width%3D%2248%22%20height%3D%2248%22%20viewBox%3D%220%200%2048%2048%22%20fill%3D%22none%22%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%3E%3Cpath%20d%3D%22M0%2023.04C0%2012.1788%200%206.74826%203.37413%203.37413C6.74826%200%2012.1788%200%2023.04%200H24.96C35.8212%200%2041.2517%200%2044.6259%203.37413C48%206.74826%2048%2012.1788%2048%2023.04V24.96C48%2035.8212%2048%2041.2517%2044.6259%2044.6259C41.2517%2048%2035.8212%2048%2024.96%2048H23.04C12.1788%2048%206.74826%2048%203.37413%2044.6259C0%2041.2517%200%2035.8212%200%2024.96V23.04Z%22%20fill%3D%22%230077FF%22%2F%3E%3Cpath%20d%3D%22M25.54%2034.5801C14.6%2034.5801%208.3601%2027.0801%208.1001%2014.6001H13.5801C13.7601%2023.7601%2017.8%2027.6401%2021%2028.4401V14.6001H26.1602V22.5001C29.3202%2022.1601%2032.6398%2018.5601%2033.7598%2014.6001H38.9199C38.0599%2019.4801%2034.4599%2023.0801%2031.8999%2024.5601C34.4599%2025.7601%2038.5601%2028.9001%2040.1201%2034.5801H34.4399C33.2199%2030.7801%2030.1802%2027.8401%2026.1602%2027.4401V34.5801H25.54Z%22%20fill%3D%22white%22%2F%3E%3C%2Fsvg%3E" alt="" width="40" height="40" decoding="async">Смотреть в ВК</a></article><article class="clip"><div class="frame40 video-embed53"><template class="video-preview62"><iframe title="Видеоотзыв 2 о «ЛЕКСИС»" loading="lazy" src="https://vkvideo.ru/video_ext.php?oid=-160000574&amp;id=456240299&amp;autoplay=0&amp;playsinline=1" allow="autoplay; fullscreen; picture-in-picture; encrypted-media" allowfullscreen sandbox="allow-scripts allow-same-origin allow-presentation" referrerpolicy="strict-origin-when-cross-origin"></iframe></template></div><a class="source37 video-source53" href="https://vk.ru/clip-160000574_456240299?c=1" rel="noopener" target="_blank" aria-label="Смотреть видеоотзыв 2 в ВК"><img class="vk32" src="data:image/svg+xml,%3Csvg%20width%3D%2248%22%20height%3D%2248%22%20viewBox%3D%220%200%2048%2048%22%20fill%3D%22none%22%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%3E%3Cpath%20d%3D%22M0%2023.04C0%2012.1788%200%206.74826%203.37413%203.37413C6.74826%200%2012.1788%200%2023.04%200H24.96C35.8212%200%2041.2517%200%2044.6259%203.37413C48%206.74826%2048%2012.1788%2048%2023.04V24.96C48%2035.8212%2048%2041.2517%2044.6259%2044.6259C41.2517%2048%2035.8212%2048%2024.96%2048H23.04C12.1788%2048%206.74826%2048%203.37413%2044.6259C0%2041.2517%200%2035.8212%200%2024.96V23.04Z%22%20fill%3D%22%230077FF%22%2F%3E%3Cpath%20d%3D%22M25.54%2034.5801C14.6%2034.5801%208.3601%2027.0801%208.1001%2014.6001H13.5801C13.7601%2023.7601%2017.8%2027.6401%2021%2028.4401V14.6001H26.1602V22.5001C29.3202%2022.1601%2032.6398%2018.5601%2033.7598%2014.6001H38.9199C38.0599%2019.4801%2034.4599%2023.0801%2031.8999%2024.5601C34.4599%2025.7601%2038.5601%2028.9001%2040.1201%2034.5801H34.4399C33.2199%2030.7801%2030.1802%2027.8401%2026.1602%2027.4401V34.5801H25.54Z%22%20fill%3D%22white%22%2F%3E%3C%2Fsvg%3E" alt="" width="40" height="40" decoding="async">Смотреть в ВК</a></article><article class="clip"><div class="frame40 video-embed53"><template class="video-preview62"><iframe title="Видеоотзыв 3 о «ЛЕКСИС»" loading="lazy" src="https://vkvideo.ru/video_ext.php?oid=-160000574&amp;id=456240403&amp;autoplay=0&amp;playsinline=1" allow="autoplay; fullscreen; picture-in-picture; encrypted-media" allowfullscreen sandbox="allow-scripts allow-same-origin allow-presentation" referrerpolicy="strict-origin-when-cross-origin"></iframe></template></div><a class="source37 video-source53" href="https://vk.ru/clip-160000574_456240403?c=1" rel="noopener" target="_blank" aria-label="Смотреть видеоотзыв 3 в ВК"><img class="vk32" src="data:image/svg+xml,%3Csvg%20width%3D%2248%22%20height%3D%2248%22%20viewBox%3D%220%200%2048%2048%22%20fill%3D%22none%22%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%3E%3Cpath%20d%3D%22M0%2023.04C0%2012.1788%200%206.74826%203.37413%203.37413C6.74826%200%2012.1788%200%2023.04%200H24.96C35.8212%200%2041.2517%200%2044.6259%203.37413C48%206.74826%2048%2012.1788%2048%2023.04V24.96C48%2035.8212%2048%2041.2517%2044.6259%2044.6259C41.2517%2048%2035.8212%2048%2024.96%2048H23.04C12.1788%2048%206.74826%2048%203.37413%2044.6259C0%2041.2517%200%2035.8212%200%2024.96V23.04Z%22%20fill%3D%22%230077FF%22%2F%3E%3Cpath%20d%3D%22M25.54%2034.5801C14.6%2034.5801%208.3601%2027.0801%208.1001%2014.6001H13.5801C13.7601%2023.7601%2017.8%2027.6401%2021%2028.4401V14.6001H26.1602V22.5001C29.3202%2022.1601%2032.6398%2018.5601%2033.7598%2014.6001H38.9199C38.0599%2019.4801%2034.4599%2023.0801%2031.8999%2024.5601C34.4599%2025.7601%2038.5601%2028.9001%2040.1201%2034.5801H34.4399C33.2199%2030.7801%2030.1802%2027.8401%2026.1602%2027.4401V34.5801H25.54Z%22%20fill%3D%22white%22%2F%3E%3C%2Fsvg%3E" alt="" width="40" height="40" decoding="async">Смотреть в ВК</a></article><article class="clip"><div class="frame40 video-embed53"><template class="video-preview62"><iframe title="Видеоотзыв 4 о «ЛЕКСИС»" loading="lazy" src="https://vkvideo.ru/video_ext.php?oid=-160000574&amp;id=456240816&amp;autoplay=0&amp;playsinline=1" allow="autoplay; fullscreen; picture-in-picture; encrypted-media" allowfullscreen sandbox="allow-scripts allow-same-origin allow-presentation" referrerpolicy="strict-origin-when-cross-origin"></iframe></template></div><a class="source37 video-source53" href="https://vk.ru/clip-160000574_456240816?c=1" rel="noopener" target="_blank" aria-label="Смотреть видеоотзыв 4 в ВК"><img class="vk32" src="data:image/svg+xml,%3Csvg%20width%3D%2248%22%20height%3D%2248%22%20viewBox%3D%220%200%2048%2048%22%20fill%3D%22none%22%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%3E%3Cpath%20d%3D%22M0%2023.04C0%2012.1788%200%206.74826%203.37413%203.37413C6.74826%200%2012.1788%200%2023.04%200H24.96C35.8212%200%2041.2517%200%2044.6259%203.37413C48%206.74826%2048%2012.1788%2048%2023.04V24.96C48%2035.8212%2048%2041.2517%2044.6259%2044.6259C41.2517%2048%2035.8212%2048%2024.96%2048H23.04C12.1788%2048%206.74826%2048%203.37413%2044.6259C0%2041.2517%200%2035.8212%200%2024.96V23.04Z%22%20fill%3D%22%230077FF%22%2F%3E%3Cpath%20d%3D%22M25.54%2034.5801C14.6%2034.5801%208.3601%2027.0801%208.1001%2014.6001H13.5801C13.7601%2023.7601%2017.8%2027.6401%2021%2028.4401V14.6001H26.1602V22.5001C29.3202%2022.1601%2032.6398%2018.5601%2033.7598%2014.6001H38.9199C38.0599%2019.4801%2034.4599%2023.0801%2031.8999%2024.5601C34.4599%2025.7601%2038.5601%2028.9001%2040.1201%2034.5801H34.4399C33.2199%2030.7801%2030.1802%2027.8401%2026.1602%2027.4401V34.5801H25.54Z%22%20fill%3D%22white%22%2F%3E%3C%2Fsvg%3E" alt="" width="40" height="40" decoding="async">Смотреть в ВК</a></article></div></div>
+<div id="vids" tabindex="0" role="group" aria-label="Горизонтальная лента видеоотзывов"><article class="clip"><div class="frame40 video-embed53"><template class="video-preview62"><iframe title="Видеоотзыв 1 о «ЛЕКСИС»" loading="lazy" src="https://vkvideo.ru/video_ext.php?oid=-160000574&amp;id=456240329&amp;autoplay=0&amp;playsinline=1" allow="autoplay; fullscreen; picture-in-picture; encrypted-media" allowfullscreen sandbox="allow-scripts allow-same-origin allow-presentation" referrerpolicy="strict-origin-when-cross-origin"></iframe></template></div><a class="source37 video-source53" href="https://vk.ru/clip-160000574_456240329?c=1" rel="noopener" target="_blank" aria-label="Смотреть видеоотзыв 1 в ВК"><img class="vk32" src="data:image/svg+xml,%3Csvg%20width%3D%2248%22%20height%3D%2248%22%20viewBox%3D%220%200%2048%2048%22%20fill%3D%22none%22%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%3E%3Cpath%20d%3D%22M0%2023.04C0%2012.1788%200%206.74826%203.37413%203.37413C6.74826%200%2012.1788%200%2023.04%200H24.96C35.8212%200%2041.2517%200%2044.6259%203.37413C48%206.74826%2048%2012.1788%2048%2023.04V24.96C48%2035.8212%2048%2041.2517%2044.6259%2044.6259C41.2517%2048%2035.8212%2048%2024.96%2048H23.04C12.1788%2048%206.74826%2048%203.37413%2044.6259C0%2041.2517%200%2035.8212%200%2024.96V23.04Z%22%20fill%3D%22%230077FF%22%2F%3E%3Cpath%20d%3D%22M25.54%2034.5801C14.6%2034.5801%208.3601%2027.0801%208.1001%2014.6001H13.5801C13.7601%2023.7601%2017.8%2027.6401%2021%2028.4401V14.6001H26.1602V22.5001C29.3202%2022.1601%2032.6398%2018.5601%2033.7598%2014.6001H38.9199C38.0599%2019.4801%2034.4599%2023.0801%2031.8999%2024.5601C34.4599%2025.7601%2038.5601%2028.9001%2040.1201%2034.5801H34.4399C33.2199%2030.7801%2030.1802%2027.8401%2026.1602%2027.4401V34.5801H25.54Z%22%20fill%3D%22white%22%2F%3E%3C%2Fsvg%3E" alt="" width="40" height="40" decoding="async">Смотреть в ВК</a></article><article class="clip"><div class="frame40 video-embed53"><template class="video-preview62"><iframe title="Видеоотзыв 2 о «ЛЕКСИС»" loading="lazy" src="https://vkvideo.ru/video_ext.php?oid=-160000574&amp;id=456240299&amp;autoplay=0&amp;playsinline=1" allow="autoplay; fullscreen; picture-in-picture; encrypted-media" allowfullscreen sandbox="allow-scripts allow-same-origin allow-presentation" referrerpolicy="strict-origin-when-cross-origin"></iframe></template></div><a class="source37 video-source53" href="https://vk.ru/clip-160000574_456240299?c=1" rel="noopener" target="_blank" aria-label="Смотреть видеоотзыв 2 в ВК"><img class="vk32" src="data:image/svg+xml,%3Csvg%20width%3D%2248%22%20height%3D%2248%22%20viewBox%3D%220%200%2048%2048%22%20fill%3D%22none%22%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%3E%3Cpath%20d%3D%22M0%2023.04C0%2012.1788%200%206.74826%203.37413%203.37413C6.74826%200%2012.1788%200%2023.04%200H24.96C35.8212%200%2041.2517%200%2044.6259%203.37413C48%206.74826%2048%2012.1788%2048%2023.04V24.96C48%2035.8212%2048%2041.2517%2044.6259%2044.6259C41.2517%2048%2035.8212%2048%2024.96%2048H23.04C12.1788%2048%206.74826%2048%203.37413%2044.6259C0%2041.2517%200%2035.8212%200%2024.96V23.04Z%22%20fill%3D%22%230077FF%22%2F%3E%3Cpath%20d%3D%22M25.54%2034.5801C14.6%2034.5801%208.3601%2027.0801%208.1001%2014.6001H13.5801C13.7601%2023.7601%2017.8%2027.6401%2021%2028.4401V14.6001H26.1602V22.5001C29.3202%2022.1601%2032.6398%2018.5601%2033.7598%2014.6001H38.9199C38.0599%2019.4801%2034.4599%2023.0801%2031.8999%2024.5601C34.4599%2025.7601%2038.5601%2028.9001%2040.1201%2034.5801H34.4399C33.2199%2030.7801%2030.1802%2027.8401%2026.1602%2027.4401V34.5801H25.54Z%22%20fill%3D%22white%22%2F%3E%3C%2Fsvg%3E" alt="" width="40" height="40" decoding="async">Смотреть в ВК</a></article><article class="clip"><div class="frame40 video-embed53"><template class="video-preview62"><iframe title="Видеоотзыв 3 о «ЛЕКСИС»" loading="lazy" src="https://vkvideo.ru/video_ext.php?oid=-160000574&amp;id=456240403&amp;autoplay=0&amp;playsinline=1" allow="autoplay; fullscreen; picture-in-picture; encrypted-media" allowfullscreen sandbox="allow-scripts allow-same-origin allow-presentation" referrerpolicy="strict-origin-when-cross-origin"></iframe></template></div><a class="source37 video-source53" href="https://vk.ru/clip-160000574_456240403?c=1" rel="noopener" target="_blank" aria-label="Смотреть видеоотзыв 3 в ВК"><img class="vk32" src="data:image/svg+xml,%3Csvg%20width%3D%2248%22%20height%3D%2248%22%20viewBox%3D%220%200%2048%2048%22%20fill%3D%22none%22%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%3E%3Cpath%20d%3D%22M0%2023.04C0%2012.1788%200%206.74826%203.37413%203.37413C6.74826%200%2012.1788%200%2023.04%200H24.96C35.8212%200%2041.2517%200%2044.6259%203.37413C48%206.74826%2048%2012.1788%2048%2023.04V24.96C48%2035.8212%2048%2041.2517%2044.6259%2044.6259C41.2517%2048%2035.8212%2048%2024.96%2048H23.04C12.1788%2048%206.74826%2048%203.37413%2044.6259C0%2041.2517%200%2035.8212%200%2024.96V23.04Z%22%20fill%3D%22%230077FF%22%2F%3E%3Cpath%20d%3D%22M25.54%2034.5801C14.6%2034.5801%208.3601%2027.0801%208.1001%2014.6001H13.5801C13.7601%2023.7601%2017.8%2027.6401%2021%2028.4401V14.6001H26.1602V22.5001C29.3202%2022.1601%2032.6398%2018.5601%2033.7598%2014.6001H38.9199C38.0599%2019.4801%2034.4599%2023.0801%2031.8999%2024.5601C34.4599%2025.7601%2038.5601%2028.9001%2040.1201%2034.5801H34.4399C33.2199%2030.7801%2030.1802%2027.8401%2026.1602%2027.4401V34.5801H25.54Z%22%20fill%3D%22white%22%2F%3E%3C%2Fsvg%3E" alt="" width="40" height="40" decoding="async">Смотреть в ВК</a></article><article class="clip"><div class="frame40 video-embed53"><template class="video-preview62"><iframe title="Видеоотзыв 4 о «ЛЕКСИС»" loading="lazy" src="https://vkvideo.ru/video_ext.php?oid=-160000574&amp;id=456240816&amp;autoplay=0&amp;playsinline=1" allow="autoplay; fullscreen; picture-in-picture; encrypted-media" allowfullscreen sandbox="allow-scripts allow-same-origin allow-presentation" referrerpolicy="strict-origin-when-cross-origin"></iframe></template></div><a class="source37 video-source53" href="https://vk.ru/clip-160000574_456240816?c=1" rel="noopener" target="_blank" aria-label="Смотреть видеоотзыв 4 в ВК"><img class="vk32" src="data:image/svg+xml,%3Csvg%20width%3D%2248%22%20height%3D%2248%22%20viewBox%3D%220%200%2048%2048%22%20fill%3D%22none%22%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%3E%3Cpath%20d%3D%22M0%2023.04C0%2012.1788%200%206.74826%203.37413%203.37413C6.74826%200%2012.1788%200%2023.04%200H24.96C35.8212%200%2041.2517%200%2044.6259%203.37413C48%206.74826%2048%2012.1788%2048%2023.04V24.96C48%2035.8212%2048%2041.2517%2044.6259%2044.6259C41.2517%2048%2035.8212%2048%2024.96%2048H23.04C12.1788%2048%206.74826%2048%203.37413%2044.6259C0%2041.2517%200%2035.8212%200%2024.96V23.04Z%22%20fill%3D%22%230077FF%22%2F%3E%3Cpath%20d%3D%22M25.54%2034.5801C14.6%2034.5801%208.3601%2027.0801%208.1001%2014.6001H13.5801C13.7601%2023.7601%2017.8%2027.6401%2021%2028.4401V14.6001H26.1602V22.5001C29.3202%2022.1601%2032.6398%2018.5601%2033.7598%2014.6001H38.9199C38.0599%2019.4801%2034.4599%2023.0801%2031.8999%2024.5601C34.4599%2025.7601%2038.5601%2028.9001%2040.1201%2034.5801H34.4399C33.2199%2030.7801%2030.1802%2027.8401%2026.1602%2027.4401V34.5801H25.54Z%22%20fill%3D%22white%22%2F%3E%3C%2Fsvg%3E" alt="" width="40" height="40" decoding="async">Смотреть в ВК</a></article><article class="clip"><a class="film-vk-direct72" href="https://vk.ru/clip-160000574_456240851?c=1" target="_blank" rel="noopener"><span aria-hidden="true">▶</span><strong>Видеоотзыв о кухне<br>Смотреть в ВК ↗</strong></a></article></div></div>
 </section>
 
 <section class="wrap pair block" id="steps"><div><h2>7 шагов <em>до вашей идеальной кухни</em></h2><button class="cta" data-lead="Запись на замер" style="white-space:normal;text-align:left">Записаться на замер </button></div>
@@ -1896,6 +1913,33 @@ if(document.readyState==='complete')scheduleHero66();else addEventListener('load
 document.addEventListener('visibilitychange',sync34);
 if(reduce34.addEventListener)reduce34.addEventListener('change',sync34);else if(reduce34.addListener)reduce34.addListener(sync34);
 projects.push(...[["Графитовая кухня с древесной нишей",["./works-photos/portfolio-kitchen-graphite.webp"],"Графитовые фасады, отделка рабочей зоны под дерево и встроенная техника.",0],["Белая угловая кухня с древесным фартуком",["./works-photos/portfolio-kitchen-white.webp"],"Гладкие белые фасады, древесная отделка рабочей зоны и контрастная техника.",0],["Синяя кухня с обеденной зоной",["./works-photos/portfolio-kitchen-blue.webp"],"Глубокие синие фасады и отдельная обеденная зона с круглым столом.",0]]);
+projects[19][1].push(...["./works-photos/dec21-21.webp","./works-photos/dec21-22.webp","./works-photos/dec21-24.webp"]);
+projects[21][1].push(...["./works-photos/dec21-31.webp","./works-photos/dec21-32.webp","./works-photos/dec21-33.webp","./works-photos/dec21-36.webp"]);
+projects.push(["Графитовая кухня с древесными фасадами",["./works-photos/dec21-01.webp","./works-photos/dec21-05.webp","./works-photos/dec21-03.webp","./works-photos/dec21-02.webp","./works-photos/dec21-04.webp"],"Тёплая подсветка, верхние фасады под дерево и тёмные нижние шкафы.",0]);
+projects.push(["Светлая кухня с островом и стеклянной витриной",["./works-photos/dec21-27.webp","./works-photos/dec21-26.webp","./works-photos/dec21-28.webp","./works-photos/dec21-30.webp","./works-photos/dec21-25.webp"],"Светлые высокие фасады, остров и контрастная стеклянная витрина.",0]);
+projects.push(["Кухня с древесными фасадами и витриной",["./works-photos/dec21-41.webp","./works-photos/dec21-43.webp","./works-photos/dec21-44.webp","./works-photos/dec21-46.webp"],"Тёплые древесные фасады, светлые нижние шкафы и застеклённая секция.",0]);
+projects.push(["Светлая кухня с подсвеченной витриной",["./works-photos/dec21-45.webp","./works-photos/dec21-47.webp","./works-photos/dec21-48.webp","./works-photos/dec21-50.webp"],"Высокие светлые фасады, стеклянная витрина и обеденная зона.",0]);
+projects.push(["Синяя кухня с круглым светильником",["./works-photos/dec21-35.webp"],"Синие фасады и обеденная зона с подвесным кольцевым светильником.",0]);
+projects.push(["Шкафы: 13 проектов",["./works-photos/dec21-13.webp","./works-photos/dec21-06.webp","./works-photos/dec21-09.webp","./works-photos/dec21-12.webp","./works-photos/dec21-14.webp","./works-photos/dec21-15.webp","./works-photos/dec21-16.webp","./works-photos/dec21-18.webp","./works-photos/dec21-19.webp","./works-photos/dec21-40.webp","./works-photos/c1-1.webp","./works-photos/c4-1.webp","./works-photos/dec21-51.webp"],"Купе, распашные шкафы, варианты для прихожей и ТВ-зона. На каждом фото отдельный проект.",1]);
+projects.push(["Гардеробная с открытыми секциями и островом",["./works-photos/dec21-23.webp"],"Открытые секции для одежды, подсветка и остров с ящиками.",2]);
+projects.push(["Рабочая зона у окна с длинной столешницей",["./works-photos/dec21-07.webp","./works-photos/dec21-08.webp"],"Рабочая поверхность вдоль стены и зона хранения у окна.",3]);
+projects.push(["Прихожая с навесной консолью и зеркалом",["./works-photos/dec21-11.webp"],"Навесная консоль, зеркало и вертикальные рейки.",4]);
+const cabinets72=27;
+const cabinetPhotos72=['Тёмный шкаф-купе','Зеркальный шкаф в прихожей','Шкаф с открытыми полками и раздвижной дверью','Шкаф-купе с древесными вставками','Шкаф-купе со светлыми полосами','Шкаф и открытая вешалка в прихожей','Светлые распашные фасады','Светло-серый шкаф-купе с зеркалом','Встроенный шкаф с древесной нишей','ТВ-зона со встроенными шкафами','Угловой шкаф с зеркалами','Белый распашной шкаф','Встроенная система хранения с подсветкой'];
+const imageLabel72=(id,i)=>id===cabinets72?cabinetPhotos72[i]:projects[id][0]+', ракурс '+(i+1);
+const worksVk72=[
+ [['Кухня в ВК',9752],['Кухня в ВК',9528],['Кухня в ВК',9526],['Кухня в ВК',9252]],
+ [['Шкаф в прихожей',9738],['Видеообзор шкафа и рабочей зоны',456240726]],
+ [['Гардеробная в ВК',9638]],
+ [['Рабочая зона в ВК',9565],['Видеообзор рабочей зоны и шкафа',456240726]],
+ [['Шкаф в прихожей',9738]]
+];
+function workSources72(){
+ return '<details class="work-sources72"><summary>Ещё проекты в ВК</summary><ul>'+worksVk72[group].map(([label,id],i)=>{
+  const clip=id>100000,h='https://vk.ru/'+(clip?'clip':'wall')+'-160000574_'+id+(clip?'?c=1':'');
+  return `<li><a href="${h}" rel="noopener" target="_blank">${label}${group===0?' '+(i+1):''} <span aria-hidden="true">↗</span></a></li>`;
+ }).join('')+'</ul></details>';
+}
 let group=0;
 const kitchenBatchSize=()=>matchMedia('(max-width:760px)').matches?2:3;
 let kitchenShown=kitchenBatchSize();
@@ -1906,23 +1950,32 @@ const vk31=[
  ['Обзор кухни от ЛЕКСИС',456241464],
  ['Проект «ЛЕКСИС»',456240891],
  ['Проект «ЛЕКСИС»',456241369],
- ['Проект «ЛЕКСИС»',456241481]
+ ['Проект «ЛЕКСИС»',456241481],
+ ['Обзор кухни от ЛЕКСИС',456241428,true],
+ ['Обзор проекта «ЛЕКСИС»',456241126,true],
+ ['Видео проекта «ЛЕКСИС»',456241441,true]
 ];
 function card43(id){
  const [name,photos]=projects[id];
- const arrows=photos.length>1?`<div class="card-angles43"><button data-angle-card="${id}" data-dir="-1" aria-label="Предыдущий ракурс: ${name}">${icon()}</button><button data-angle-card="${id}" data-dir="1" aria-label="Следующий ракурс: ${name}">${icon()}</button></div>`:'';
- const thumbs=photos.length>1?`<span class="card-thumbs63" role="group" aria-label="Ракурсы: ${name}" style="--thumbs63:${photos.length}">${photos.map((src,i)=>`<button type="button" data-thumb-card63="${i}" aria-label="Ракурс ${i+1} из ${photos.length}" aria-current="${i===0}"><span class="thumb66" aria-hidden="true" style="--thumb-sheet:url('./perf/work-${id}.webp');--thumb-size:${photos.length*100}%;--thumb-pos:${i/(photos.length-1)*100}%"></span></button>`).join('')}</span>`:'';
- return `<article class="item"><div class="card-photo43"><button data-project="${id}" data-angle="0" aria-label="Смотреть проект: ${name}"><img loading="lazy" src="${photo(photos[0])}" alt="${name}"></button>${arrows}</div>${thumbs}<strong>${name}</strong><button class="under" data-calc="${id}">${(projects[id][3]??0)===0?'Хочу такую кухню':'Рассчитать стоимость'}</button></article>`;
+ const cabinets=id===cabinets72;
+ const arrows=photos.length>1?`<div class="card-angles43"><button data-angle-card="${id}" data-dir="-1" aria-label="${cabinets?'Предыдущий проект':'Предыдущий ракурс'}: ${name}">${icon()}</button>${cabinets?`<span class="cabinet-count72" aria-live="polite">1 / ${photos.length}</span>`:''}<button data-angle-card="${id}" data-dir="1" aria-label="${cabinets?'Следующий проект':'Следующий ракурс'}: ${name}">${icon()}</button></div>`:'';
+ const thumbs=photos.length>1?`<span class="card-thumbs63${cabinets?' cabinet-thumbs72':''}" role="group" aria-label="${cabinets?'Проекты шкафов':'Ракурсы: '+name}" style="--thumbs63:${photos.length}">${photos.map((src,i)=>`<button type="button" data-thumb-card63="${i}" aria-label="${cabinets?imageLabel72(id,i):'Ракурс '+(i+1)} из ${photos.length}" aria-current="${i===0}"><span class="thumb66" aria-hidden="true" style="--thumb-sheet:url('./perf/work-${id}.webp');--thumb-size:${photos.length*100}%;--thumb-pos:${i/(photos.length-1)*100}%"></span></button>`).join('')}</span>`:'';
+ return `<article class="item${cabinets?' cabinet-card72':''}"><div class="card-photo43"><button data-project="${id}" data-angle="0" aria-label="Смотреть ${cabinets?imageLabel72(id,0):name}"><img loading="lazy" decoding="async" src="${photo(photos[0])}" alt="${imageLabel72(id,0)}"></button>${arrows}</div>${thumbs}<strong>${name}</strong>${cabinets?`<p class="cabinet-label72">${imageLabel72(id,0)}</p>`:''}<button class="under" data-calc="${id}">${(projects[id][3]??0)===0?'Хочу такую кухню':'Рассчитать стоимость'}</button></article>`;
 }
 function drawVideosWorks(){
  const films=$('#films31');
- films.querySelector('.row31').innerHTML=vk31.map(([title,id])=>{
+ films.querySelector('.row31').innerHTML=vk31.map(([title,id,direct])=>{
    const url=`https://vk.ru/clip-160000574_${id}?c=1`;
+   if(direct)return `<article><a class="film-vk-direct72" target="_blank" rel="noopener" href="${url}" aria-label="${title}: смотреть в ВК"><span aria-hidden="true">▶</span><strong>Смотреть в ВК ↗</strong></a><div class="photo31"><strong>${title}</strong></div></article>`;
    return `<article><div class="movie31 video-embed53"><template class="video-preview62"><iframe title="${title} — видеообзор" loading="lazy" src="https://vk.com/video_ext.php?oid=-160000574&amp;id=${id}&amp;autoplay=0&amp;playsinline=1" allow="autoplay; fullscreen; picture-in-picture; encrypted-media" allowfullscreen referrerpolicy="strict-origin-when-cross-origin"></iframe></template></div><div class="photo31"><strong>${title}</strong><a class="video-source53" target="_blank" rel="noopener" href="${url}" aria-label="Смотреть в ВК: ${title}">Смотреть в ВК ↗</a></div></article>`;
  }).join('');
 }
 function idsForWorkGroup43(){
- return projects.map((p,i)=>i).filter(i=>(projects[i][3]??0)===group);
+ if(group===1)return [cabinets72];
+ const matching=projects.map((p,i)=>i).filter(i=>(projects[i][3]??0)===group);
+ if(group!==0)return matching;
+ const featured=[0,1,2,22,21,19];
+ return [...featured,...matching.filter(id=>!featured.includes(id))];
 }
 const worksMore43=$('#worksMore43'),worksMoreBtn43=worksMore43.querySelector('button');
 function syncWorksMore43(total){
@@ -1937,6 +1990,7 @@ function draw(){
   ? `<section class="workgroup43" aria-label="${groups[group]}"><div class="workgrid43">${visible.map(card43).join('')}</div></section>`
   : '<p class="works-empty44">Фотографии проектов скоро появятся.</p>';
  [...$('#filter').children].forEach((el,i)=>el.setAttribute('aria-pressed',i===group));
+ $('#workSources72').innerHTML=workSources72();
  syncWorksMore43(ids.length);
 }
 worksMoreBtn43.addEventListener('click',()=>{
@@ -2102,7 +2156,7 @@ function openProject(id,angle=0){
   show(`<div class="viewer"></div><div class="sheet"><h2 id="modalTitle">${name}</h2><p>${detail}</p><div class="controls" id="photoNav"></div>
   <div class="actions"><button class="cta" data-calc="${id}">Рассчитать стоимость</button><button class="under" data-request="${id}">Оставить заявку</button></div></div>`,true);
   const viewer=content.querySelector('.viewer');
-  const render=i=>crossfade49(viewer,photo(photos[i]),name+', фото '+(i+1));
+  const render=i=>crossfade49(viewer,photo(photos[i]),imageLabel72(id,i));
   if(photos.length>1){
     const move=slider($('#photoNav'),photos.length,render,null,angle);
     galleryMove=move;
@@ -2505,9 +2559,25 @@ document.addEventListener('click',e=>{
     const next=data.thumbCard63!==undefined?Number(data.thumbCard63):(pending+Number(data.dir)+photos.length)%photos.length;
     if(next!==pending&&next>=0&&next<photos.length){
       opener.dataset.requestAngle=next;
-      crossfade49(opener,photo(photos[next]),title+', ракурс '+(next+1),()=>{
+      crossfade49(opener,photo(photos[next]),imageLabel72(id,next),()=>{
         opener.dataset.angle=next;
-        card.querySelectorAll('[data-thumb-card63]').forEach(thumb=>thumb.setAttribute('aria-current',String(Number(thumb.dataset.thumbCard63)===next)));
+        const thumbs=card.querySelector('.card-thumbs63');
+        let active;
+        card.querySelectorAll('[data-thumb-card63]').forEach(thumb=>{
+          const isActive=Number(thumb.dataset.thumbCard63)===next;
+          thumb.setAttribute('aria-current',String(isActive));
+          if(isActive)active=thumb;
+        });
+        if(id===cabinets72){
+          card.querySelector('.cabinet-label72').textContent=imageLabel72(id,next);
+          card.querySelector('.cabinet-count72').textContent=(next+1)+' / '+photos.length;
+          opener.setAttribute('aria-label','Смотреть '+imageLabel72(id,next));
+          if(active&&thumbs){
+            const a=active.getBoundingClientRect(),t=thumbs.getBoundingClientRect();
+            if(a.left<t.left)thumbs.scrollLeft+=a.left-t.left;
+            else if(a.right>t.right)thumbs.scrollLeft+=a.right-t.right;
+          }
+        }
       },()=>{opener.dataset.requestAngle=opener.dataset.angle});
     }
   }
