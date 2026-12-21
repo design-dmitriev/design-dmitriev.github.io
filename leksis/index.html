@@ -1122,17 +1122,18 @@ body :is(#meet19,#request) .consent51{margin:0;padding:0;background:transparent;
 <style id="lexis-presentation-background">
 /* The Wikimedia VK mark in Reviews stays isolated from the site's SVG strokes. */
 #reviews img.vk32{background:transparent;border:0;box-shadow:none;padding:0;object-fit:contain}
-body{
+body{background:#151515;isolation:isolate}
+body::before{
   --stripe-width:clamp(42px,8vw,112px);
-  background-color:#141414;
-  background-image:repeating-linear-gradient(73deg,
-    #141414 0,#171717 calc(var(--stripe-width) * .72),#161616 var(--stripe-width),
-    #1b1b1b var(--stripe-width),#1f1f1f calc(var(--stripe-width) * 1.52),#1b1b1b calc(var(--stripe-width) * 2));
-  background-origin:border-box;
-  background-position:0 0;
-  background-repeat:repeat-y;
-  /* The tile spans one full 73° period: 2 × stripe width ÷ cos(73°). */
-  background-size:100% calc(var(--stripe-width) * 6.84060724);
+  content:"";
+  position:fixed;
+  top:0;left:0;width:100vw;height:100vh;height:100lvh;
+  z-index:-1;
+  pointer-events:none;
+  /* Keep the pattern anchored to the viewport, not the document height. */
+  background:repeating-linear-gradient(73deg,
+    #151515 0,#171717 calc(var(--stripe-width) * .72),#161616 var(--stripe-width),
+    #191919 var(--stripe-width),#1b1b1b calc(var(--stripe-width) * 1.52),#191919 calc(var(--stripe-width) * 2));
 }
 main,main > :is(#quiz,#reviews,.dark),body > #contacts{background:transparent}
 </style>
