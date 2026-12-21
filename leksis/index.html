@@ -1333,6 +1333,23 @@ body #visit.pair{align-items:start;gap:clamp(28px,5vw,80px);grid-template-column
  #visit h2{max-inline-size:22ch;font-size:clamp(26px,6.8vw,38px);text-wrap:pretty}
 }
 </style>
+<style id="reviews-full64">
+#reviews #quote{align-items:start}
+#reviews .review-author>div{min-width:0}
+#reviews .review-avatar64{width:44px;height:44px;border-radius:50%;object-fit:cover;flex:none;align-self:start}
+#reviews .review-rating64{color:var(--accent);line-height:1.2;font-size:16px;letter-spacing:2px;margin-top:3px}
+#reviews #quote blockquote{margin:0;white-space:pre-line;overflow-wrap:anywhere}
+#reviews .review-photos64{display:flex;flex-wrap:wrap;gap:8px;margin-top:16px}
+#reviews .review-photos64 button{display:block;width:52px;height:52px;border:1px solid var(--control);border-radius:8px;overflow:hidden;padding:0;background:var(--field)}
+#reviews .review-photos64 img{width:100%;height:100%;display:block;object-fit:cover}
+#reviews .review-photos64 button:hover{border-color:var(--accent)}
+#modal .review-photo-sheet64 h2{font-size:clamp(24px,4vw,36px);margin-bottom:6px;padding-right:24px}
+#modal .review-photo-sheet64 p{margin:0 0 12px}
+#modal .review-photo-sheet64 figure{margin:0;background:#141414;border-radius:12px;overflow:hidden;touch-action:pan-y pinch-zoom}
+#modal .review-photo-sheet64 figure img{display:block;width:100%;height:min(53svh,560px);object-fit:contain}
+#modal #reviewPhotoNav64{margin-top:12px}
+@media(max-width:760px){#reviews .review-avatar64{width:36px;height:36px}}
+</style>
 </head>
 <body id="top">
 <svg style="display:none" xmlns="http://www.w3.org/2000/svg"><defs>
@@ -1948,39 +1965,131 @@ modal.addEventListener('keydown',e=>{
 });
 // Выдержки из vk.ru/reviews-160000574. Оценки и даты сверены 12.12.2026.
 const quotes=[
-  ['Ирина Кошкина','24 октября 2026',5,'На каждом этапе выполнения моего заказа были на связи. Спасибо за помощь в выборе, доставки и установки техники!'],
-  ['Наталья Харченко','5 октября 2026',5,'Кухня стала местом притяжения всей семьи: тут теперь не просто удобно готовить, но и приятно просто общаться и отдыхать!'],
-  ['Оксана Ревнивцева','25 августа 2026',5,'Кухня была доставлена в срок, оговоренный в договоре. Сборка осуществлена под ключ со всей встроенной техникой.'],
-  ['Иван Фурсов','15 июля 2026',5,'Николай разработал крутой проект, мы с супругой ни минуты не сомневались что будем заказывать кухню в студии мебели лексис.'],
-  ['Тимур Хубуа','8 мая 2026',5,'Все сделали 1 в 1 по заказу. По срокам немного даже быстрее чем обговаривали.'],
-  ['Виктория Бушкова','15 апреля 2026',5,'Заказывали кухню и шкаф в прихожую – всё сделали отлично. Работа выполнена качественно, сроки соблюдены, а результат превзошёл ожидания.'],
-  ['Люба Никулина','9 мая 2025',5,'Произвели в оговоренный срок, никаких задержек и доп услуг не было, всё по договору.'],
-  ['Юля Новопашина','6 мая 2025',5,'Кухня получилась именно такой, как я и хотела — красивая, эргономичная и комфортная для всей семьи.'],
-  ['Виктория Родина','9 апреля 2025',5,'Все было выполнено в срок, сборка прошла идеально и очень быстро.'],
-  ['Алёна Золотухина','22 декабря 2024',5,'На замерах Николай предложил несколько вариантов. Выбрали самый оптимальный! Замечательный специалист! Учёл все нюансы наших стен.'],
+  [
+    "Сан Саныч",
+    "19 ноября, 15:32",
+    5,
+    "Желаю чтобы ваша студия мебели \"Лексис\", в новом году открыла своё дочернее предприятие у нас в Донецке, Донецкой народной республике. Мы заслуживаем качественной жизни с комфортной мебелью от студии Лексис. С уважением.",
+    "san",
+    0
+  ],
+  [
+    "Анна Митрохина",
+    "6 ноября, 6:56",
+    5,
+    "Здравствуйте Николай!нам сегодня установили кухню мечты, выражаю Вам и всем кто принимал участие в этом, огромную благодарность, невозможно передать весь спектр эмоций в сообщении но сказать, что я счастлива это ничего не сказать, отдельно хотелось бы отметить дизайнера Елену, весь этот путь от замеров до установки она была рядом со мной на связи, чуткая, внимательная и вежливая, сборщик Александр профессионал своего дела, пока я занималась своими делами установил кухню без лишнего шума и пыли мне только оставалось прийти и обрадоваться результату)))) спасибо огромное, Вы исполняете мечты!!!!",
+    "anna",
+    0
+  ],
+  [
+    "Ирина Кошкина",
+    "24 октября, 8:13",
+    5,
+    "ОГРОМНАЯ благодарность всем, кто причастен к изготовлению и установке моей кухни! Отличная команда профессиональных людей!!! На каждом этапе выполнения моего заказа были на связи. Спасибо за помощь в выборе, доставки и установки техники! Все детали продуманы до мелочей! Очень приятно было с Вами сотрудничать! Это кухня, на которой хочется не просто готовить, а творить.",
+    "irina",
+    4
+  ],
+  [
+    "Наталья Харченко",
+    "5 октября, 15:55",
+    5,
+    "Здравствуйте все!) Мы заказывали в фирме \"Лексис\" кухню и остались очень довольны результатом. Все участники проектирования: руководитель Николай, девушки-дизайнеры, контрольный замерщик, распил, грузчики, и, конечно же, сборщики мебели оставили по итогу только самые лучшие впечатления! Кухня получилась очень эстетичной, современной и функциональной: нет ничего лишнего, и при этом в таком небольшом пространстве, благодаря разумному проектированию, нам удалось вместить всю технику, расширить рабочие зоны и, конечно же, получить при этом много места для хранения. Материалы все качественные, все кромки на месте (в отличие от нескольких фирм, с которыми мы работали ранее), за глянцевыми фасадами очень легко ухаживать. Кухня стала местом притяжения всей семьи: тут теперь не просто удобно готовить, но и приятно просто общаться и отдыхать! Спасибо большое фирме \"Лексис\"! Желаем вам ещё долгие годы дальнейшего развития и процветания и много-много довольных клиентов! 😉",
+    "natalia",
+    5
+  ],
+  [
+    "Оксана Ревнивцева",
+    "25 августа, 20:22",
+    5,
+    "Выбирали производителя мебели из нескольких компаний г. Ростова-на-Дону. Остановились на компании Лексис и не ошиблись. Менеджер всегда очень спокойно отвечала на 1001 мой вопрос о материалах, цветах, фурнитуре и всего, что касалось будущей кухни. Было понятно, что человек хорошо разбирается в том, чем занимается. Очень помогла утвердиться в выборе фасадов и столешницы. Огромное спасибо. Кухня была доставлена в срок, оговоренный в договоре. Сборка осуществлена под ключ со всей встроенной техникой. Руководитель и менеджер проекта всегда были на связи, отвечали на вопросы, которые возникали в процессе работы. Результатом мы очень довольны.",
+    "oksana",
+    0
+  ],
+  [
+    "Иван Фурсов",
+    "15 июля, 1:47",
+    5,
+    "Отличная компания, дизайнер очень грамотно все рассказала. Николай разработал крутой проект, мы с супругой ни минуты не сомневались что будем заказывать кухню в студии мебели лексис. Очень ждём нашу красотку домой. Однозначно рекомендую.",
+    null,
+    0
+  ],
+  [
+    "Тимур Хубуа",
+    "8 мая, 15:23",
+    5,
+    "Огромная благодарность Николаю и его команде. Учитывая что у нас помимо шкафа была еще и панель на стену, то не все брались за работу, а если соглашались, то цифры космические и куча условий непонятных. Все сделали 1 в 1 по заказу. По срокам немного даже быстрее чем обговаривали.\nРекомендую💪🏼💪🏼",
+    "timur",
+    2
+  ],
+  [
+    "Виктория Бушкова",
+    "15 апреля, 11:04",
+    5,
+    "Выражаем благодарность Николаю и всей команде Лексис! Заказывали кухню и шкаф в прихожую – всё сделали отлично. Работа выполнена качественно, сроки соблюдены, а результат превзошёл ожидания. Планируем сотрудничать и дальше, по планам мебель в ванную и раздевалка быстрого доступа на входе.",
+    "victoria",
+    5
+  ],
+  [
+    "Виктор Дианов",
+    "14 апреля, 11:55",
+    5,
+    "Отличная компания!я занимаюсь установкой кухонных гарнитуров в городе Луганске,и плотно сотрудничаю с Николаем и его командой,всегда есть обратная связь,и всегда устраняются какие либо недочеты \"здесь и сейчас\".Так же неоднократно ко мне обращаются люди,помочь найти хорошего производителя мебели,я их знакомлю с Николаем,и люди остаються довольны,так как цена и качество соответствуют,что очень редко в наше время!рекомендую студию Лексис,как порядочного и ответственного изготовителя мебели.",
+    "viktor",
+    0
+  ],
+  [
+    "Татьяна Копейкина",
+    "10 апреля, 18:48",
+    5,
+    "Хочу выразить благодарность Николая за такую чудесную, просто шикарную кухню🥰 это моя любовь с первого взгляда 🥰 изготовлено все именно так, как я и задумала, а Николай и его команда воплотила м мечту в реальность🙄 много места для хранения, зеркальный шкаф под посуду и бокалы вообще все, что я хотела🙄 спасибо Вам еще раз огромное спасибо P.S. кухней уже пользуемся год и она такая какая и была. Все сделано качественно (проверено детьми😅)",
+    "tatiana",
+    3
+  ]
 ];
 const quoteColors=["#704151","#634463","#795047","#39536a","#355e52","#74504f","#58517a","#6d455d","#80525c","#6a4b3b"];
+const reviewEscape64=value=>String(value).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const reviewImage64=(key,kind)=>'./reviews-media/'+key+'-'+kind+'.webp';
 let reviewCount=0,reviewFirst=0;
 function layoutReviews(){
-  const count=innerWidth<=760?1:innerWidth<1100?2:3;
+  const count=innerWidth<=760?1:2;
   if(count===reviewCount)return;
   reviewCount=count;
-  const pages=count===3?[0,3,6,8]:Array.from({length:Math.ceil(quotes.length/count)},(_,i)=>i*count);
+  const pages=Array.from({length:Math.ceil(quotes.length/count)},(_,i)=>i*count);
   const page=pages.filter(x=>x<=reviewFirst).length-1;
-  const move=slider($('#reviewNav'),pages.length,i=>{
+  slider($('#reviewNav'),pages.length,i=>{
     reviewFirst=pages[i];
-    $('#quoteCount').textContent=`Отзыв ${reviewFirst+1} из ${quotes.length}`;
     const chunk=quotes.slice(reviewFirst,pages[i+1]??quotes.length);
+    const from=reviewFirst+1,to=reviewFirst+chunk.length;
+    $('#quoteCount').textContent=from===to?`Отзыв ${from} из ${quotes.length}`:`Отзывы ${from}–${to} из ${quotes.length}`;
     $('#quote').style.gridTemplateColumns='repeat('+chunk.length+',minmax(0,1fr))';
-    $('#quote').innerHTML=chunk.map(([name,date,,text],idx)=>
-      `<article><div class="review-author"><span aria-hidden="true" style="background:${quoteColors[reviewFirst+idx]}">${name.split(' ').map(w=>w[0]).join('')}</span><div><strong>${name}</strong><small>${date}</small></div></div>
-      <blockquote>${text}</blockquote></article>`
-    ).join('');
-  },$('#quote'));
-  if(page)move(page);
+    $('#quote').innerHTML=chunk.map(([name,date,rating,text,key,n],idx)=>{
+      const author=reviewEscape64(name), review=reviewFirst+idx;
+      const avatar=key?`<img class="review-avatar64" src="${reviewImage64(key,'avatar')}" alt="" width="44" height="44" loading="lazy" decoding="async">`:`<span aria-hidden="true" style="background:${quoteColors[review]}">${name.split(' ').map(w=>w[0]).join('')}</span>`;
+      const pictures=n?`<div class="review-photos64" role="group" aria-label="Фото к отзыву">${Array.from({length:n},(_,i)=>`<button type="button" data-review-photo64="${review}" data-review-angle64="${i}" aria-label="Фото ${i+1} из ${n}, отзыв: ${author}"><img width="58" height="58" loading="lazy" decoding="async" src="${reviewImage64(key,i+1)}" alt=""></button>`).join('')}</div>`:'';
+      return `<article><div class="review-author">${avatar}<div><strong>${author}</strong><div class="review-rating64" role="img" aria-label="Оценка: ${rating} из 5"><span aria-hidden="true">${'★'.repeat(rating)}${'☆'.repeat(5-rating)}</span></div><small>${reviewEscape64(date)}</small></div></div><blockquote>${reviewEscape64(text)}</blockquote>${pictures}</article>`;
+    }).join('');
+  },$('#quote'),page);
 }
 layoutReviews();
 addEventListener('resize',layoutReviews);
+$('#quote').addEventListener('click',event=>{
+  const button=event.target.closest('button[data-review-photo64]');
+  if(!button)return;
+  const review=quotes[Number(button.dataset.reviewPhoto64)];
+  if(!review)return;
+  const [name,,,,key,n]=review;
+  show(`<div class="sheet review-photo-sheet64"><h2 id="modalTitle">Фото к отзыву</h2><p>${reviewEscape64(name)}</p><figure><img alt=""></figure><div class="controls" id="reviewPhotoNav64"></div></div>`);
+  const viewer=content.querySelector('figure'),photo=viewer.querySelector('img');
+  slider($('#reviewPhotoNav64'),n,i=>{
+    photo.src=reviewImage64(key,i+1);
+    photo.alt=`Фото ${i+1} из ${n} к отзыву — ${name}`;
+  },viewer,Number(button.dataset.reviewAngle64));
+  content.querySelector('.review-photo-sheet64').addEventListener('keydown',e=>{
+    if(!['ArrowLeft','ArrowRight'].includes(e.key))return;
+    e.preventDefault();
+    $('#reviewPhotoNav64 '+(e.key==='ArrowLeft'?'.prev':'.next')).click();
+  });
+});
 const rev30=$('#reviews');
 const small30=matchMedia('(max-width:760px)');
 function place30(){
@@ -2003,14 +2112,6 @@ function textReviewKey54(e){
 }
 textReviewNav54.addEventListener('keydown',textReviewKey54);
 textReviewRail54.addEventListener('keydown',textReviewKey54);
-let wait34=0;
-rev30.addEventListener('pointerdown',()=>wait34=Date.now()+15000);
-setInterval(()=>{
- if(small30.matches||document.hidden||reduce34.matches||Date.now()<wait34||textReviewRail54.contains(document.activeElement)||document.querySelector('dialog[open]')||matchMedia('(hover:hover)').matches&&textReviewRail54.matches(':hover'))return;
- const box=textReviewRail54.getBoundingClientRect();
- if(!box.height||box.bottom<80||box.top>innerHeight-80)return;
- textReviewNav54.querySelector('.next').click();
-},14000);
 const budgetNotes45=["Обсудим, какие варианты возможны в этом бюджете.","Практичные фасады и удобное хранение.","Больше вариантов отделки и систем хранения.","Выразительная отделка и акцент на долговечности.","Дизайн под интерьер и продуманная эргономика.","Индивидуальная концепция и широкий выбор материалов.","Дизайнер поможет подобрать бюджет под ваши пожелания."];
 const questions=['Выберите стиль','Какую кухню планируете?','Укажите примерные размеры вашей будущей кухни.','В какой примерный бюджет вы рассчитываете уложиться?','Что для вас важнее при выборе кухни?','Оставьте свои контакты'];
 const options=[
