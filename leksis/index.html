@@ -1351,7 +1351,8 @@ body #visit.pair{align-items:start;gap:clamp(28px,5vw,80px);grid-template-column
 @media(max-width:760px){#reviews .review-avatar64{width:36px;height:36px}}
 </style>
 <style id="reviews-alignment65">
-#reviews #quote{align-items:stretch;overflow-anchor:none}
+html.review-paging65,html:has(#quote-strip43:focus-within){overflow-anchor:none}
+#reviews #quote{align-items:stretch}
 #reviews #quote article{display:flex;flex-direction:column;min-width:0}
 #reviews .review-photos64{margin-top:auto;padding-top:16px}
 #reviews #quote-strip43{align-items:start}
@@ -2066,6 +2067,15 @@ const quoteColors=["#704151","#634463","#795047","#39536a","#355e52","#74504f","
 const reviewEscape64=value=>String(value).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 const reviewImage64=(key,kind)=>'./reviews-media/'+key+'-'+kind+'.webp';
 let reviewCount=0,reviewFirst=0;
+let reviewPaint65=0;
+function pinReviewScroll65(){
+  const root=document.documentElement;
+  root.classList.add('review-paging65');
+  cancelAnimationFrame(reviewPaint65);
+  reviewPaint65=requestAnimationFrame(()=>{
+    reviewPaint65=requestAnimationFrame(()=>root.classList.remove('review-paging65'));
+  });
+}
 function layoutReviews(){
   const count=innerWidth<=760?1:2;
   if(count===reviewCount)return;
@@ -2073,6 +2083,7 @@ function layoutReviews(){
   const pages=Array.from({length:Math.ceil(quotes.length/count)},(_,i)=>i*count);
   const page=pages.filter(x=>x<=reviewFirst).length-1;
   slider($('#reviewNav'),pages.length,i=>{
+    pinReviewScroll65();
     reviewFirst=pages[i];
     const chunk=quotes.slice(reviewFirst,pages[i+1]??quotes.length);
     const from=reviewFirst+1,to=reviewFirst+chunk.length;
