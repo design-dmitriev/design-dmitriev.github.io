@@ -1440,14 +1440,17 @@ html.materials-toggle69{overflow-anchor:none;scroll-behavior:auto}
 .work-vk76 iframe{position:absolute;inset:0;width:100%;height:100%;border:0}
 </style>
 <style id="cookies-style77">
-#cookies77{position:fixed;z-index:850;left:max(10px,env(safe-area-inset-left));bottom:calc(10px + env(safe-area-inset-bottom));width:max-content;max-width:calc(100% - max(10px,env(safe-area-inset-left)) - max(10px,env(safe-area-inset-right)));padding:7px 10px;border:1px solid #ffffff36;border-radius:10px;background:#202020;color:#fff;box-shadow:0 4px 18px #0006;line-height:1.35;font-size:13px}
+#cookies77{position:fixed;z-index:850;left:50%;top:50%;transform:translate(-50%,-50%);box-sizing:border-box;width:min(360px,calc(100% - 32px));max-height:calc(100% - 32px);overflow:auto;padding:20px;border:1px solid #ffffff3d;border-radius:16px;background:#202020;color:#fff;box-shadow:0 12px 40px #0007;font-size:14px;line-height:1.35}
 #cookies77[hidden]{display:none}
-#cookies77 .cookies-inner79,#cookies77 .cookies-actions77{display:flex;align-items:center;flex-wrap:wrap;gap:4px 8px}
-#cookies77 p{margin:0;color:#eee}
-#cookies77 .cookies-actions77 button,.cookies-video77 button{min-height:44px;padding:5px 10px;border:1px solid #ffffff55;border-radius:8px;background:#2c2c2c;color:#fff;font:inherit;cursor:pointer}
+#cookies77 .cookies-head80{display:flex;align-items:center;gap:12px;margin:0 0 16px}
+#cookies77 h2{margin:0;color:#fff;font-size:clamp(16px,4vw,19px);font-weight:750;line-height:1.25;letter-spacing:-.02em}
+#cookies77 .cookie-icon80{display:grid;place-items:center;flex:0 0 36px;height:36px;border-radius:10px;background:#ff790e19;color:var(--accent,#ff790e)}
+#cookies77 .cookie-icon80 svg{display:block;width:21px;height:21px}
+#cookies77 .cookies-actions77{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px}
+#cookies77 .cookies-actions77 button,.cookies-video77 button{min-height:44px;padding:5px 8px;border:1px solid #ffffff55;border-radius:8px;background:#2c2c2c;color:#fff;font:inherit;cursor:pointer}
 #cookies77 .cookies-actions77 button[data-cookie-choice="allow"]{background:var(--accent,#ff790e);border-color:transparent;color:#151515;font-weight:750}
+#cookies77 .cookies-actions77 button:focus-visible,#cookies77 .cookies-info78:focus-visible{outline:2px solid #fff;outline-offset:2px}
 .cookies-video77{position:absolute;inset:0;display:grid;place-items:center;text-align:center;padding:12px}
-#up{bottom:calc(20px + env(safe-area-inset-bottom) + var(--cookies-offset77,0px))}
 </style>
 <style id="footer-legal78">
 #contacts .footer-legal78{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:20px 36px;align-items:start;padding:22px 0 28px;border-top:1px solid #ffffff40;color:#ddd;font-size:14px;line-height:1.55}
@@ -1458,7 +1461,7 @@ html.materials-toggle69{overflow-anchor:none;scroll-behavior:auto}
 .footer-pending79 small{color:#aaa;margin-inline-start:.35em;white-space:nowrap}
 .footer-legal78 nav button,#cookies77 .cookies-info78{background:none;border:0;border-radius:4px;padding:3px 0;color:#e5e5e5;text-align:left;text-decoration:underline;text-underline-offset:3px;white-space:normal;font:inherit;cursor:pointer}
 .footer-legal78 nav button:hover,#cookies77 .cookies-info78:hover{color:var(--accent)}
-#cookies77 .cookies-info78{margin:0;padding:0 1px;min-height:28px}
+#cookies77 .cookies-info78{display:block;margin:6px auto 0;padding:0 8px;min-height:32px}
 @media(max-width:640px){#contacts .footer-legal78{grid-template-columns:minmax(0,1fr);gap:12px}.footer-legal78 nav button{min-height:36px}} 
 </style>
 </head>
@@ -1603,15 +1606,17 @@ html.materials-toggle69{overflow-anchor:none;scroll-behavior:auto}
 <button type="button" id="cookiesSettings77" aria-controls="cookies77">Настройки cookies</button>
 </nav>
 </div></footer>
-<aside id="cookies77" hidden aria-label="Настройки cookies">
-<div class="cookies-inner79">
-<p><button type="button" class="cookies-info78" data-cookies-document78 aria-label="Подробнее о cookies">Cookies</button> для видео ВК</p>
-<div class="cookies-actions77"><button type="button" data-cookie-choice="allow">Разрешить</button><button type="button" data-cookie-choice="deny">Отклонить</button></div>
+<aside id="cookies77" hidden aria-labelledby="cookieNotice80">
+<div class="cookies-head80">
+<span class="cookie-icon80" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M21 12a9 9 0 1 1-9-9 4 4 0 0 0 4 4 5 5 0 0 0 5 5Z"/><path d="M8.5 9.5h.02m5 5h.02m-5 2h.02"/></svg></span>
+<h2 id="cookieNotice80">Мы используем cookies</h2>
 </div>
+<div class="cookies-actions77"><button type="button" data-cookie-choice="allow">Принять</button><button type="button" data-cookie-choice="deny">Отклонить</button></div>
+<button type="button" class="cookies-info78" data-cookies-document78>Подробнее</button>
 </aside>
 <dialog class="legal43" id="cookiesDocument78" aria-labelledby="cookieTitle78"><div class="sheet">
 <h2 id="cookieTitle78">Согласие на обработку cookies</h2>
-<p>Кнопка «Разрешить» включает встроенные видео ВКонтакте. Встроенный плеер может использовать собственные файлы cookies. Если выбрать «Отклонить», плеер на сайте не загружается. Ссылки на ВКонтакте по-прежнему доступны.</p>
+<p>Кнопка «Принять» включает встроенные видео ВКонтакте. Встроенный плеер может использовать собственные файлы cookies. Если выбрать «Отклонить», плеер на сайте не загружается. Ссылки на ВКонтакте по-прежнему доступны.</p>
 <p>Сайт сохраняет только выбранную настройку для плеера на срок до 180 дней. Поля заявки и ответы калькулятора в этот файл не записываются.</p>
 <p>Изменить решение можно через «Настройки cookies» в подвале сайта.</p>
 <form method="dialog"><button class="cta" type="submit">Закрыть</button></form>
@@ -2105,9 +2110,6 @@ function showCookies77(focus=false){
  cookieBanner77.hidden=false;
  if(focus)cookieBanner77.querySelector('[data-cookie-choice]').focus({preventScroll:true});
 }
-new ResizeObserver(()=>{
- document.documentElement.style.setProperty('--cookies-offset77',cookieBanner77.hidden?'0px':cookieBanner77.offsetHeight+12+'px');
-}).observe(cookieBanner77);
 cookieSettings77.addEventListener('click',()=>showCookies77(true));
 document.querySelectorAll('[data-cookies-document78]').forEach(button=>button.addEventListener('click',()=>$('#cookiesDocument78').showModal()));
 function setVideoPlaceholder77(slot,show){
