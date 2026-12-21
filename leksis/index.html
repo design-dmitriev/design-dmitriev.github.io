@@ -1218,10 +1218,6 @@ body #about .studio-brand-mark{display:block;width:clamp(92px,12vw,166px);height
  .promo-ribbon54 .promo-track54{display:none}
  .promo-static54{display:block;text-align:center;padding:12px 16px;font-weight:700;font-size:clamp(16px,1.8vw,22px);line-height:1.25}
 }
-#quiz .quiz-offer54{display:flex;align-items:center;gap:12px;width:fit-content;max-width:100%;margin:12px 0 16px;padding:10px 15px;border-radius:12px;background:var(--accent);color:var(--accent-ink);box-sizing:border-box}
-#quiz .quiz-offer54 strong{font-size:clamp(34px,5vw,48px);font-weight:750;line-height:1;letter-spacing:-.045em;white-space:nowrap}
-#quiz .quiz-offer54 span{font-size:clamp(15px,2vw,18px);font-weight:650;line-height:1.2}
-@media(max-width:760px){#quiz .quiz-offer54{width:100%;padding:10px 14px;gap:10px}#quiz .quiz-offer54 strong{font-size:clamp(28px,8vw,40px)}}
 #reviews .review-film-nav54{display:none}
 #reviews.films30 .review-film-nav54{display:flex;align-items:center;justify-content:flex-end;gap:8px;margin:0 0 10px}
 #reviews .review-film-nav54 button{display:grid;place-items:center;flex:none;width:44px;height:44px;padding:0;border:0;border-radius:50%;background:var(--control);color:var(--ink)}
@@ -1389,12 +1385,16 @@ html.review-paging65,html:has(#quote-strip43:focus-within){overflow-anchor:none}
  dialog .sheet{animation:none}
 }
 </style>
-<style id="quiz-offer-typography67">
-#quiz .quiz-offer54{width:fit-content;max-width:100%;padding:12px 16px;column-gap:14px;row-gap:4px;line-height:1.28}
-#quiz .quiz-offer54 strong{font-size:clamp(20px,2.4vw,27px);line-height:1.18;letter-spacing:-.025em}
-#quiz .quiz-offer54 span{min-width:0;font-size:clamp(14px,1.4vw,17px);font-weight:550;line-height:1.35}
-@media(max-width:540px){
- #quiz .quiz-offer54{align-items:flex-start;flex-direction:column}
+<style id="quiz-ribbon68">
+#quizFlow68{scroll-margin-top:100px;min-width:0}
+#quizFlow68 .promo-ribbon54{margin:0 0 16px;border-radius:12px;min-width:0}
+#quizFlow68 .promo-link54{position:relative}
+.promo-sr68{position:absolute;width:1px;height:1px;padding:0;margin:-1px;overflow:hidden;clip-path:inset(50%);white-space:nowrap}
+@media (max-width:760px),(prefers-reduced-motion:reduce){
+ #quizFlow68 .promo-track54,#quizFlow68 .promo-sr68{display:none}
+ #quizFlow68 .promo-static54{display:block;text-align:center;padding:11px 12px;font-size:clamp(15px,4.2vw,18px);font-weight:650;line-height:1.28}
+ #quizFlow68 .promo-static54 strong{white-space:nowrap;font-weight:800}
+ #quizFlow68 .promo-static54 i{font-style:normal;font-size:1.15em;margin-right:.16em}
 }
 </style>
 </head>
@@ -1423,18 +1423,16 @@ html.review-paging65,html:has(#quote-strip43:focus-within){overflow-anchor:none}
 <div class="wrap herofoot"></div></section>
 <section aria-labelledby="quizTitle" id="quiz"><div class="wrap quiz-inner">
 <h2 id="quizTitle"><span>Расчёт стоимости</span> кухни</h2>
-<p class="quiz-offer54"><strong>Скидка до 10%</strong> <span>при заказе мебели для всей квартиры</span></p>
 <div class="quiz-line"><p>Сделайте расчёт за 1 минуту. Выберите стиль и планировку кухни, укажите размеры и бюджет.</p><small id="stage"></small></div>
 <progress aria-label="Шаги расчёта" id="progress" max="6" value="1"></progress>
-<div aria-live="polite" id="questions"></div></div></section>
-<section class="wrap block pair" id="visit"><div><h2>Боитесь ошибиться с выбором дизайна?</h2></div><div><p>Поможем продумать каждую деталь. На замер лично приедет руководитель компании и разработает индивидуальный 3D-проект с учётом всех ваших пожеланий. В подарок — консультация по разводке электрики.</p><div class="actions"><button class="cta" data-lead="Встреча с дизайнером">Записаться на встречу с дизайнером</button></div></div></section><div class="promo-ribbon54" id="promoRibbon54">
- <a href="#quiz" class="promo-link54" aria-label="Скидка на комплексный заказ до 10%. Перейти к расчёту стоимости">
+<div id="quizFlow68"><div class="promo-ribbon54" id="promoRibbon54">
+ <div class="promo-link54">
   <span class="promo-track54" aria-hidden="true"><span class="promo-cycle54"><span><span>Скидка на комплексный заказ до 10%</span><i class="promo-star57" aria-hidden="true">✦</i></span><span><span>Скидка на комплексный заказ до 10%</span><i class="promo-star57" aria-hidden="true">✦</i></span><span><span>Скидка на комплексный заказ до 10%</span><i class="promo-star57" aria-hidden="true">✦</i></span><span><span>Скидка на комплексный заказ до 10%</span><i class="promo-star57" aria-hidden="true">✦</i></span></span><span class="promo-cycle54"><span><span>Скидка на комплексный заказ до 10%</span><i class="promo-star57" aria-hidden="true">✦</i></span><span><span>Скидка на комплексный заказ до 10%</span><i class="promo-star57" aria-hidden="true">✦</i></span><span><span>Скидка на комплексный заказ до 10%</span><i class="promo-star57" aria-hidden="true">✦</i></span><span><span>Скидка на комплексный заказ до 10%</span><i class="promo-star57" aria-hidden="true">✦</i></span></span></span>
-  <span class="promo-static54" aria-hidden="true">Скидка на комплексный заказ до 10%</span>
- </a>
+  <span class="promo-static54"><i aria-hidden="true">✦</i> Скидка на комплексный заказ <strong>до 10%</strong></span><span class="promo-sr68">Скидка на комплексный заказ до 10%</span>
+ </div>
 
-</div>
-<section class="block wrap" id="works">
+</div><div aria-live="polite" id="questions"></div></div></div></section>
+<section class="wrap block pair" id="visit"><div><h2>Боитесь ошибиться с выбором дизайна?</h2></div><div><p>Поможем продумать каждую деталь. На замер лично приедет руководитель компании и разработает индивидуальный 3D-проект с учётом всех ваших пожеланий. В подарок — консультация по разводке электрики.</p><div class="actions"><button class="cta" data-lead="Встреча с дизайнером">Записаться на встречу с дизайнером</button></div></div></section><section class="block wrap" id="works">
 <h2>Наши работы</h2>
 <p class="swipe-hint56">Свайпните по фото, чтобы сменить ракурс.</p>
 <div id="filter" role="group" aria-label="Категории работ"></div><div id="grid"></div><div class="works-more43" id="worksMore43" hidden><button type="button" class="border" aria-controls="grid">Смотреть далее</button><span class="works-more-count43" role="status"></span></div><div id="films31" role="region" aria-labelledby="filmsTitle31">
@@ -2263,7 +2261,8 @@ function transitionTo(n){
     box.animate([{height:old+'px'},{height:box.offsetHeight+'px'}],{duration:320,easing:'ease-out'});
   }
   box.querySelector('h3').focus({preventScroll:true});
-  if(innerWidth<=900){box.scrollIntoView({block:'start',behavior:'instant'})}else if($('#quiz').getBoundingClientRect().top<65||box.getBoundingClientRect().bottom>innerHeight)$('#quiz').scrollIntoView();
+  const flow=$('#quizFlow68');
+  if(innerWidth<=900||flow.getBoundingClientRect().top<90||flow.getBoundingClientRect().bottom>innerHeight)flow.scrollIntoView({block:'start',behavior:'instant'});
 }
 function quiz(){
   delete box.dataset.busy;
