@@ -1440,12 +1440,12 @@ html.materials-toggle69{overflow-anchor:none;scroll-behavior:auto}
 .work-vk76 iframe{position:absolute;inset:0;width:100%;height:100%;border:0}
 </style>
 <style id="cookies-style77">
-#cookies77{position:fixed;z-index:850;left:max(12px,env(safe-area-inset-left));bottom:calc(12px + env(safe-area-inset-bottom));width:min(380px,calc(100% - 24px));padding:14px 16px;border:1px solid #ffffff36;border-radius:12px;background:#202020;color:#fff;box-shadow:0 6px 24px #0006;line-height:1.4;font-size:14px}
+#cookies77{position:fixed;z-index:850;left:max(10px,env(safe-area-inset-left));bottom:calc(10px + env(safe-area-inset-bottom));width:max-content;max-width:calc(100% - max(10px,env(safe-area-inset-left)) - max(10px,env(safe-area-inset-right)));padding:7px 10px;border:1px solid #ffffff36;border-radius:10px;background:#202020;color:#fff;box-shadow:0 4px 18px #0006;line-height:1.35;font-size:13px}
 #cookies77[hidden]{display:none}
-#cookies77 p{margin:0 0 10px;color:#eee}
-#cookies77 .cookies-actions77{display:flex;flex-wrap:wrap;gap:8px}
-#cookies77 button,.cookies-video77 button{min-height:44px;padding:8px 13px;border:1px solid #ffffff55;border-radius:8px;background:#2c2c2c;color:#fff;font:inherit;cursor:pointer}
-#cookies77 button[data-cookie-choice="allow"]{background:var(--accent,#ff790e);border-color:transparent;color:#151515;font-weight:750}
+#cookies77 .cookies-inner79,#cookies77 .cookies-actions77{display:flex;align-items:center;flex-wrap:wrap;gap:4px 8px}
+#cookies77 p{margin:0;color:#eee}
+#cookies77 .cookies-actions77 button,.cookies-video77 button{min-height:44px;padding:5px 10px;border:1px solid #ffffff55;border-radius:8px;background:#2c2c2c;color:#fff;font:inherit;cursor:pointer}
+#cookies77 .cookies-actions77 button[data-cookie-choice="allow"]{background:var(--accent,#ff790e);border-color:transparent;color:#151515;font-weight:750}
 .cookies-video77{position:absolute;inset:0;display:grid;place-items:center;text-align:center;padding:12px}
 #up{bottom:calc(20px + env(safe-area-inset-bottom) + var(--cookies-offset77,0px))}
 </style>
@@ -1458,7 +1458,7 @@ html.materials-toggle69{overflow-anchor:none;scroll-behavior:auto}
 .footer-pending79 small{color:#aaa;margin-inline-start:.35em;white-space:nowrap}
 .footer-legal78 nav button,#cookies77 .cookies-info78{background:none;border:0;border-radius:4px;padding:3px 0;color:#e5e5e5;text-align:left;text-decoration:underline;text-underline-offset:3px;white-space:normal;font:inherit;cursor:pointer}
 .footer-legal78 nav button:hover,#cookies77 .cookies-info78:hover{color:var(--accent)}
-#cookies77 .cookies-info78{margin-top:5px;min-height:32px}
+#cookies77 .cookies-info78{margin:0;padding:0 1px;min-height:28px}
 @media(max-width:640px){#contacts .footer-legal78{grid-template-columns:minmax(0,1fr);gap:12px}.footer-legal78 nav button{min-height:36px}} 
 </style>
 </head>
@@ -1604,9 +1604,10 @@ html.materials-toggle69{overflow-anchor:none;scroll-behavior:auto}
 </nav>
 </div></footer>
 <aside id="cookies77" hidden aria-label="Настройки cookies">
-<p>Встроенные видео ВКонтакте могут использовать cookies. Разрешить их загрузку?</p>
+<div class="cookies-inner79">
+<p><button type="button" class="cookies-info78" data-cookies-document78 aria-label="Подробнее о cookies">Cookies</button> для видео ВК</p>
 <div class="cookies-actions77"><button type="button" data-cookie-choice="allow">Разрешить</button><button type="button" data-cookie-choice="deny">Отклонить</button></div>
-<button type="button" class="cookies-info78" data-cookies-document78>Подробнее о cookies</button>
+</div>
 </aside>
 <dialog class="legal43" id="cookiesDocument78" aria-labelledby="cookieTitle78"><div class="sheet">
 <h2 id="cookieTitle78">Согласие на обработку cookies</h2>
@@ -2097,10 +2098,12 @@ $('#workSources72').addEventListener('toggle',event=>{
 // Optional VK embeds load only after a visitor allows them.
 const cookieBanner77=$('#cookies77'),cookieSettings77=$('#cookiesSettings77');
 const cookieKey77='leksis_vk_media';
+const offerDelay79=45000;
+let offerReadyAt79=performance.now()+offerDelay79;
 let cookieChoice77=document.cookie.split(';').map(part=>part.trim()).find(part=>part.startsWith(cookieKey77+'='))?.split('=')[1];
 function showCookies77(focus=false){
  cookieBanner77.hidden=false;
- if(focus)cookieBanner77.querySelector('button').focus({preventScroll:true});
+ if(focus)cookieBanner77.querySelector('[data-cookie-choice]').focus({preventScroll:true});
 }
 new ResizeObserver(()=>{
  document.documentElement.style.setProperty('--cookies-offset77',cookieBanner77.hidden?'0px':cookieBanner77.offsetHeight+12+'px');
@@ -2149,6 +2152,7 @@ cookieBanner77.addEventListener('click',event=>{
  const choice=event.target.closest('button[data-cookie-choice]')?.dataset.cookieChoice;
  if(choice!=='allow'&&choice!=='deny')return;
  cookieChoice77=choice;
+ offerReadyAt79=performance.now()+offerDelay79;
  try{document.cookie=cookieKey77+'='+choice+'; Max-Age=15552000; SameSite=Lax'+(location.protocol==='https:'?'; Secure':'')}catch{}
  cookieBanner77.hidden=true;
  syncCookies77();
@@ -2738,12 +2742,18 @@ document.addEventListener('click',e=>{
 });
 let prompted=false;
 function offer(){
-  if(matchMedia("(any-pointer:coarse)").matches||prompted||modal.open||!$('#panel').inert||document.hidden||step>0||scrollY<150)return;
+  if(prompted||!cookieBanner77.hidden||!cookieChoice77||performance.now()<offerReadyAt79||document.querySelector('dialog[open]')||!$('#panel').inert||document.hidden||step>0||scrollY<window.innerHeight*1.25)return;
   prompted=true;
   show('<div class="sheet help-offer55"><h2 id="modalTitle">Нужна помощь с выбором?</h2><p>На замер лично приедет руководитель компании. Прямо на месте составим 3D-проект. </p><button class="cta" data-lead="Запись на замер">Записаться на замер</button></div>');
 }
-setTimeout(()=>document.addEventListener('mouseleave',e=>{if(e.clientY<=0)offer()}),10000);
-setTimeout(offer,120000);
+if(matchMedia('(hover: hover) and (pointer: fine)').matches){
+ let offerTimer79;
+ window.addEventListener('scroll',()=>{
+   clearTimeout(offerTimer79);
+   if(!prompted&&cookieBanner77.hidden&&performance.now()>=offerReadyAt79)
+     offerTimer79=setTimeout(offer,1000);
+ },{passive:true});
+}
 if(matchMedia('(min-width: 901px) and (hover: hover) and (prefers-reduced-motion: no-preference)').matches){
  const motion=new IntersectionObserver(entries=>entries.forEach(entry=>{
    if(entry.isIntersecting){entry.target.animate([{opacity:.35,transform:'translateY(20px)'},{opacity:1,transform:'translateY(0)'}],{duration:480,easing:'ease-out'});motion.unobserve(entry.target)}
