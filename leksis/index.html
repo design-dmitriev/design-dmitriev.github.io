@@ -1350,6 +1350,22 @@ body #visit.pair{align-items:start;gap:clamp(28px,5vw,80px);grid-template-column
 #modal #reviewPhotoNav64{margin-top:12px}
 @media(max-width:760px){#reviews .review-avatar64{width:36px;height:36px}}
 </style>
+<style id="reviews-alignment65">
+#reviews #quote{align-items:stretch;overflow-anchor:none}
+#reviews #quote article{display:flex;flex-direction:column;min-width:0}
+#reviews .review-photos64{margin-top:auto;padding-top:16px}
+#reviews #quote-strip43{align-items:start}
+@media(min-width:761px){
+ #reviews #quote-strip43 > .round{margin-top:12px}
+}
+@media(max-width:760px){
+ #reviews #quote-strip43{grid-template-rows:44px auto;row-gap:12px}
+ #reviews #quote-strip43 > #quote{grid-area:2/1/3/-1}
+ #reviews #quote-strip43 > .prev{grid-area:1/1}
+ #reviews #quote-strip43 > .next{grid-area:1/3}
+ #reviews #quote-strip43 .quote-count{grid-area:1/2;align-self:center}
+}
+</style>
 </head>
 <body id="top">
 <svg style="display:none" xmlns="http://www.w3.org/2000/svg"><defs>
