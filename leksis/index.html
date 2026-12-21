@@ -1422,8 +1422,13 @@ html.materials-toggle69{overflow-anchor:none;scroll-behavior:auto}
 #grid .cabinet-card72{width:100%;max-width:760px;margin-inline:auto;min-width:0}
 #grid .cabinet-card72 .card-photo43{aspect-ratio:4/3}
 @media(max-width:600px){#grid .cabinet-card72 .card-photo43{aspect-ratio:4/5}}
-#grid .item .cabinet-thumbs72{max-width:100%;grid-template-columns:none;grid-auto-flow:column;grid-auto-columns:clamp(46px,10vw,62px);overflow-x:auto;overscroll-behavior-x:contain;padding:2px 2px 6px;scrollbar-width:thin}
-#grid .cabinet-label72{margin:0 12px;color:var(--muted);font-size:14px;line-height:1.35}
+#grid .cabinet-caption73{display:flex;justify-content:space-between;align-items:baseline;gap:12px;padding:2px 12px 4px;color:var(--muted);font-size:14px;line-height:1.35}
+#grid .cabinet-count72{flex:none;font-variant-numeric:tabular-nums;white-space:nowrap}
+#questions .project-context73{display:flex;align-items:center;gap:10px;margin:0 0 12px;padding:8px 10px;background:var(--section);border-radius:10px}
+#questions .project-context73 img{width:44px;height:40px;object-fit:cover;border-radius:6px;flex:none}
+#questions .project-context73 span{min-width:0;font-size:14px;line-height:1.35;color:var(--ink)}
+#questions .project-context73 small{display:block;color:var(--muted);font-size:12px;line-height:1.25}
+#questions .checked-project73{margin:0 0 8px;font-weight:650}
 #works .work-sources72{width:fit-content;margin:14px 0 0;padding:0 12px;background:var(--card);border-radius:12px}
 #works .work-sources72 summary{cursor:pointer;min-height:44px;padding:10px 0;color:var(--ink);font:inherit;font-weight:650;list-style:revert}
 #works .work-sources72 ul{margin:0;padding:0 0 12px 20px}
@@ -1927,6 +1932,33 @@ projects.push(["Прихожая с навесной консолью и зер�
 const cabinets72=27;
 const cabinetPhotos72=['Тёмный шкаф-купе','Зеркальный шкаф в прихожей','Шкаф с открытыми полками и раздвижной дверью','Шкаф-купе с древесными вставками','Шкаф-купе со светлыми полосами','Шкаф и открытая вешалка в прихожей','Светлые распашные фасады','Светло-серый шкаф-купе с зеркалом','Встроенный шкаф с древесной нишей','ТВ-зона со встроенными шкафами','Угловой шкаф с зеркалами','Белый распашной шкаф','Встроенная система хранения с подсветкой'];
 const imageLabel72=(id,i)=>id===cabinets72?cabinetPhotos72[i]:projects[id][0]+', ракурс '+(i+1);
+function projectContext73(id,angle=0){
+ const project=projects[id];
+ if(!project)return null;
+ const [name,photos,,type]=project;
+ const index=Number.isInteger(angle)&&angle>=0&&angle<photos.length?angle:0;
+ const asset=id===cabinets72?photos[index]:photos[0];
+ return {
+  id:asset.split('/').pop().replace(/\.webp$/,''),
+  name:id===cabinets72?imageLabel72(id,index):name,
+  photo:new URL(photos[index],location.href).href,
+  furniture:['Кухня','Шкаф','Гардеробная','Рабочая зона','Прихожая'][type]||'Кухня'
+ };
+}
+function projectFields73(form,project){
+ if(!project)return;
+ for(const [name,value] of [['project_id',project.id],['project_name',project.name],['project_photo',project.photo]]){
+   const field=document.createElement('input');
+   field.type='hidden';field.name=name;field.value=value;form.append(field);
+ }
+}
+function confirmProject73(data,target){
+ const project=data.get('project_name');
+ if(!project||!target)return;
+ const row=document.createElement('p');row.className='checked-project73';
+ row.textContent='Выбранный проект: '+project;
+ target.querySelector('h2,h3')?.after(row);
+}
 const worksVk72=[
  [['Кухня в ВК',9752],['Кухня в ВК',9528],['Кухня в ВК',9526],['Кухня в ВК',9252]],
  [['Шкаф в прихожей',9738],['Видеообзор шкафа и рабочей зоны',456240726]],
@@ -1958,9 +1990,9 @@ const vk31=[
 function card43(id){
  const [name,photos]=projects[id];
  const cabinets=id===cabinets72;
- const arrows=photos.length>1?`<div class="card-angles43"><button data-angle-card="${id}" data-dir="-1" aria-label="${cabinets?'Предыдущий проект':'Предыдущий ракурс'}: ${name}">${icon()}</button>${cabinets?`<span class="cabinet-count72" aria-live="polite">1 / ${photos.length}</span>`:''}<button data-angle-card="${id}" data-dir="1" aria-label="${cabinets?'Следующий проект':'Следующий ракурс'}: ${name}">${icon()}</button></div>`:'';
- const thumbs=photos.length>1?`<span class="card-thumbs63${cabinets?' cabinet-thumbs72':''}" role="group" aria-label="${cabinets?'Проекты шкафов':'Ракурсы: '+name}" style="--thumbs63:${photos.length}">${photos.map((src,i)=>`<button type="button" data-thumb-card63="${i}" aria-label="${cabinets?imageLabel72(id,i):'Ракурс '+(i+1)} из ${photos.length}" aria-current="${i===0}"><span class="thumb66" aria-hidden="true" style="--thumb-sheet:url('./perf/work-${id}.webp');--thumb-size:${photos.length*100}%;--thumb-pos:${i/(photos.length-1)*100}%"></span></button>`).join('')}</span>`:'';
- return `<article class="item${cabinets?' cabinet-card72':''}"><div class="card-photo43"><button data-project="${id}" data-angle="0" aria-label="Смотреть ${cabinets?imageLabel72(id,0):name}"><img loading="lazy" decoding="async" src="${photo(photos[0])}" alt="${imageLabel72(id,0)}"></button>${arrows}</div>${thumbs}<strong>${name}</strong>${cabinets?`<p class="cabinet-label72">${imageLabel72(id,0)}</p>`:''}<button class="under" data-calc="${id}">${(projects[id][3]??0)===0?'Хочу такую кухню':'Рассчитать стоимость'}</button></article>`;
+ const arrows=photos.length>1?`<div class="card-angles43"><button data-angle-card="${id}" data-dir="-1" aria-label="${cabinets?'Предыдущий проект':'Предыдущий ракурс'}: ${name}">${icon()}</button><button data-angle-card="${id}" data-dir="1" aria-label="${cabinets?'Следующий проект':'Следующий ракурс'}: ${name}">${icon()}</button></div>`:'';
+ const thumbs=!cabinets&&photos.length>1?`<span class="card-thumbs63" role="group" aria-label="Ракурсы: ${name}" style="--thumbs63:${photos.length}">${photos.map((src,i)=>`<button type="button" data-thumb-card63="${i}" aria-label="${cabinets?imageLabel72(id,i):'Ракурс '+(i+1)} из ${photos.length}" aria-current="${i===0}"><span class="thumb66" aria-hidden="true" style="--thumb-sheet:url('./perf/work-${id}.webp');--thumb-size:${photos.length*100}%;--thumb-pos:${i/(photos.length-1)*100}%"></span></button>`).join('')}</span>`:'';
+ return `<article class="item${cabinets?' cabinet-card72':''}"><div class="card-photo43"><button data-project="${id}" data-angle="0" aria-label="Смотреть ${cabinets?imageLabel72(id,0):name}"><img loading="lazy" decoding="async" src="${photo(photos[0])}" alt="${imageLabel72(id,0)}"></button>${arrows}</div>${thumbs}<strong>${name}</strong>${cabinets?`<p class="cabinet-caption73"><span class="cabinet-label72" aria-live="polite">${imageLabel72(id,0)}</span><span class="cabinet-count72">1 / ${photos.length}</span></p>`:''}<button class="under" data-calc="${id}">${(projects[id][3]??0)===0?'Хочу такую кухню':'Рассчитать стоимость'}</button></article>`;
 }
 function drawVideosWorks(){
  const films=$('#films31');
@@ -2156,7 +2188,10 @@ function openProject(id,angle=0){
   show(`<div class="viewer"></div><div class="sheet"><h2 id="modalTitle">${name}</h2><p>${detail}</p><div class="controls" id="photoNav"></div>
   <div class="actions"><button class="cta" data-calc="${id}">Рассчитать стоимость</button><button class="under" data-request="${id}">Оставить заявку</button></div></div>`,true);
   const viewer=content.querySelector('.viewer');
-  const render=i=>crossfade49(viewer,photo(photos[i]),imageLabel72(id,i));
+  const render=i=>{
+    crossfade49(viewer,photo(photos[i]),imageLabel72(id,i));
+    content.querySelectorAll('[data-calc],[data-request]').forEach(btn=>{btn.dataset.projectAngle73=i});
+  };
   if(photos.length>1){
     const move=slider($('#photoNav'),photos.length,render,null,angle);
     galleryMove=move;
@@ -2375,9 +2410,20 @@ function quiz(){
   box.innerHTML=`<div><h3 tabindex="-1" id="questionTitle">${questions[step]}</h3>${body}
   <div class="actions"><button id="back" class="border" ${step?'':'disabled'}>Назад</button>
   ${kind===5?'<button class="cta" form="request" id="finish">Проверить заявку</button>':'<button type="button" class="cta" id="next67" hidden>Далее</button>'}</div></div>`;
+  if(selected&&kind!==5){
+    const ref=document.createElement('p'),img=document.createElement('img'),label=document.createElement('span'),eyebrow=document.createElement('small');
+    ref.className='project-context73';
+    img.src=selected.photo;img.alt='';img.decoding='async';
+    eyebrow.textContent='Выбранный проект';
+    const title=document.createElement('strong');title.textContent=selected.name;
+    label.append(eyebrow,title);
+    ref.append(img,label);
+    box.querySelector('#questionTitle').before(ref);
+  }
   if(kind===5){
+    projectFields73($('#request'),selected);
     const labels=['Стиль','Планировка','Размер','Бюджет','Приоритет'];
-    const entries=[['Проект',selected],...labels.map((label,i)=>[label,answers[i]])];
+    const entries=[['Проект',selected?.name],...labels.map((label,i)=>[label,answers[i]])];
     const summary=$('#summary29');
     for(const [label,value] of entries){
       if(!value)continue;
@@ -2394,7 +2440,9 @@ function quiz(){
     $('#request').onsubmit=e=>{
       e.preventDefault();
       if(!validatePhone50(tel))return;
+      const testData=new FormData(e.currentTarget);
       start('');box.innerHTML=checked43+'<div class="actions"><button type="button" class="border" id="restart43">Рассчитать заново</button></div>';
+      confirmProject73(testData,box.querySelector('[role=status]'));
       $('#restart43').onclick=()=>start('');box.querySelector('[role=status]').focus({preventScroll:true});
     };
   }else{
@@ -2438,7 +2486,7 @@ function consent43(context){
 }
 const furniture43=['Кухня','Шкаф','Гардеробная','Прихожая','Рабочая зона','Мебель для ванной','Другая мебель'];
 const checked43='<div class="test-result43" role="status" tabindex="-1"><h3>Данные проверены</h3><p>Это предпросмотр: данные очищены, заявка не отправлена.</p></div>';
-function lead(subject,context=''){
+function lead(subject,context='',project=null){
  const allowsComment=['Обратный звонок','Запись на замер','Встреча с дизайнером','Консультация дизайнера'].includes(subject);
  const comment=allowsComment?'<label class="lead-comment49"><span>Комментарий <small>(необязательно)</small></span><textarea name="comment" rows="2" maxlength="300" autocomplete="off" placeholder="Например, удобно позвонить после 18:00"></textarea></label>':'';
  show('<form method="dialog" class="sheet" id="meet19"><h2 id="modalTitle"></h2><p class="form-context45"></p><div class="form-fields45"><label>Имя<input name="name" autocomplete="given-name" placeholder="Как к вам обращаться" required pattern=".*[^ ].*" maxlength="70"></label><label>Телефон<input name="phone" type="tel" autocomplete="tel" required maxlength="22" placeholder="Например, +7 (900) 123-45-67"></label><fieldset class="choice47"><legend>Что планируете изготовить?</legend><button class="choice-trigger47" type="button" aria-haspopup="dialog" aria-controls="furniturePopup47" aria-expanded="false" aria-describedby="furnitureError47"><span>Выберите мебель</span><svg aria-hidden="true" focusable="false" viewBox="0 0 20 20"><path d="m5 8 5 5 5-5" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg></button><input type="hidden" name="furniture"><small id="furnitureError47" role="alert" hidden>Выберите, что хотите изготовить.</small><dialog id="furniturePopup47" class="choice-popup47" aria-labelledby="furnitureTitle47"><h2 id="furnitureTitle47">Выберите мебель</h2><div class="choice-options47" role="group" aria-labelledby="furnitureTitle47"></div><div class="choice-footer47"><button class="choice-cancel47" type="button">Отмена</button></div></dialog></fieldset>'+comment+'</div>'+consent43('lead')+'<button class="cta">Проверить заявку</button><p>Демо. Заявка не отправляется.</p></form>');
@@ -2446,7 +2494,9 @@ function lead(subject,context=''){
  $('#modalTitle').textContent=subject.includes('замер')?'Замер с руководителем компании':subject;
  const description=f.querySelector('.form-context45');
  description.hidden=!context;
- description.textContent=context;
+ description.textContent=project?'Выбранный проект: '+project.name:context;
+ description.hidden=!(project||context);
+ projectFields73(f,project);
  const trigger=f.querySelector('.choice-trigger47'),shown=trigger.querySelector('span');
  const popup=f.querySelector('.choice-popup47'),choices=popup.querySelector('.choice-options47');
  const feedback=f.querySelector('#furnitureError47'),value=f.elements.furniture;
@@ -2498,7 +2548,7 @@ function lead(subject,context=''){
    option.append(title,check);choices.append(option);
    option.onclick=()=>{setChoice(name);popup.close();};
  });
- setChoice(furniture43.includes(subject)?subject:'');
+ setChoice(project?.furniture||(furniture43.includes(subject)?subject:''));
  trigger.onclick=()=>{
    popup.showModal();
    trigger.setAttribute('aria-expanded','true');
@@ -2542,6 +2592,7 @@ function lead(subject,context=''){
  const kind=testData.get('furniture');
  f.reset();show('<div class="sheet test-result43"><h2 id="modalTitle">Данные проверены</h2><p class="selected43"></p><p>Это предпросмотр: данные очищены, заявка не отправлена.</p></div>');
  $('.selected43').textContent='Вид мебели: '+kind;
+ confirmProject73(testData,content.querySelector('.test-result43'));
  };
 }
 modal.addEventListener('close',()=>content.replaceChildren());
@@ -2561,32 +2612,23 @@ document.addEventListener('click',e=>{
       opener.dataset.requestAngle=next;
       crossfade49(opener,photo(photos[next]),imageLabel72(id,next),()=>{
         opener.dataset.angle=next;
-        const thumbs=card.querySelector('.card-thumbs63');
-        let active;
-        card.querySelectorAll('[data-thumb-card63]').forEach(thumb=>{
-          const isActive=Number(thumb.dataset.thumbCard63)===next;
-          thumb.setAttribute('aria-current',String(isActive));
-          if(isActive)active=thumb;
-        });
+        card.querySelectorAll('[data-thumb-card63]').forEach(thumb=>thumb.setAttribute('aria-current',String(Number(thumb.dataset.thumbCard63)===next)));
         if(id===cabinets72){
           card.querySelector('.cabinet-label72').textContent=imageLabel72(id,next);
           card.querySelector('.cabinet-count72').textContent=(next+1)+' / '+photos.length;
           opener.setAttribute('aria-label','Смотреть '+imageLabel72(id,next));
-          if(active&&thumbs){
-            const a=active.getBoundingClientRect(),t=thumbs.getBoundingClientRect();
-            if(a.left<t.left)thumbs.scrollLeft+=a.left-t.left;
-            else if(a.right>t.right)thumbs.scrollLeft+=a.right-t.right;
-          }
         }
       },()=>{opener.dataset.requestAngle=opener.dataset.angle});
     }
   }
   if(data.project)openProject(+data.project,Number(data.angle)||0);
-  if(data.request)lead('Заявка на проект',projects[data.request][0]);
-  if(data.calc){
-    const [name,,,type]=projects[data.calc];
-    if(type)lead('Расчёт мебели',name);
-    else{modal.close();start(name);$('#quiz').scrollIntoView()}
+  if(data.request!==undefined||data.calc!==undefined){
+    const id=Number(data.request??data.calc);
+    const angle=Number(data.projectAngle73??el.closest('.item')?.querySelector('[data-project]')?.dataset.angle??0);
+    const project=projectContext73(id,angle);
+    if(project&&data.request!==undefined)lead('Заявка на проект','',project);
+    else if(project&&project.furniture!=='Кухня')lead('Расчёт мебели','',project);
+    else if(project){modal.close();start(project);$('#quiz').scrollIntoView()}
   }
   if(el.getAttribute('href')==='#quiz'&&selected)start('');
 });
