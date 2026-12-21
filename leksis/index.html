@@ -1398,7 +1398,7 @@ html.review-paging65,html:has(#quote-strip43:focus-within){overflow-anchor:none}
 }
 </style>
 <style id="materials69">
-#materials details{overflow-anchor:none}
+html.materials-toggle69{overflow-anchor:none;scroll-behavior:auto}
 #materials .material-note69{margin:-3px 0 12px;color:var(--muted);font-size:14px;line-height:1.45}
 #materials summary,#materials .swatch-grid a,#materials .swatch-grid img{animation:none}
 #questions .quiz-hint69{display:block;color:var(--muted);font-size:14px;line-height:1.45}
@@ -2505,6 +2505,26 @@ if(matchMedia('(min-width: 901px) and (hover: hover) and (prefers-reduced-motion
 
 
 
+// Keep the activated disclosure stable instead of anchoring to the next section.
+const materials69=$('#materials');
+let materialToggleToken69=0;
+materials69.addEventListener('click',e=>{
+ const title=e.target.closest('summary');
+ if(!title||!materials69.contains(title)||e.defaultPrevented)return;
+ const item=title.parentElement;
+ if(item.tagName!=='DETAILS')return;
+ e.preventDefault();
+ const root=document.documentElement;
+ const token=++materialToggleToken69;
+ root.classList.add('materials-toggle69');
+ const before=title.getBoundingClientRect().top;
+ item.open=!item.open;
+ const delta=title.getBoundingClientRect().top-before;
+ if(Math.abs(delta)>1)scrollBy({top:delta,behavior:'instant'});
+ requestAnimationFrame(()=>requestAnimationFrame(()=>{
+   if(token===materialToggleToken69)root.classList.remove('materials-toggle69');
+ }));
+});
 </script></body></html>
 <!-- Copyright 2018 The Manrope Project Authors (https://github.com/googlefonts/manrope)
 
