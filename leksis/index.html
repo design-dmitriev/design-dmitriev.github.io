@@ -1381,6 +1381,22 @@ html.review-paging65,html:has(#quote-strip43:focus-within){overflow-anchor:none}
  #reviews :is(.review-head,.review-author,blockquote,.review-foot){animation:none;opacity:1}
 }
 </style>
+<style id="touch-intent67">
+#quiz #questions .actions:has(> #next67:not([hidden])){display:flex}
+@media (hover:none) and (pointer:coarse){
+ #up, #panel, #menu i{transition:none}
+ #quiz progress::-webkit-progress-value{transition:none}
+ dialog .sheet{animation:none}
+}
+</style>
+<style id="quiz-offer-typography67">
+#quiz .quiz-offer54{width:fit-content;max-width:100%;padding:12px 16px;column-gap:14px;row-gap:4px;line-height:1.28}
+#quiz .quiz-offer54 strong{font-size:clamp(20px,2.4vw,27px);line-height:1.18;letter-spacing:-.025em}
+#quiz .quiz-offer54 span{min-width:0;font-size:clamp(14px,1.4vw,17px);font-weight:550;line-height:1.35}
+@media(max-width:540px){
+ #quiz .quiz-offer54{align-items:flex-start;flex-direction:column}
+}
+</style>
 </head>
 <body id="top">
 <svg style="display:none" xmlns="http://www.w3.org/2000/svg"><defs>
@@ -1407,7 +1423,7 @@ html.review-paging65,html:has(#quote-strip43:focus-within){overflow-anchor:none}
 <div class="wrap herofoot"></div></section>
 <section aria-labelledby="quizTitle" id="quiz"><div class="wrap quiz-inner">
 <h2 id="quizTitle"><span>Расчёт стоимости</span> кухни</h2>
-<p class="quiz-offer54"><strong>до 10%</strong><span>скидка при заказе мебели для всей квартиры</span></p>
+<p class="quiz-offer54"><strong>Скидка до 10%</strong> <span>при заказе мебели для всей квартиры</span></p>
 <div class="quiz-line"><p>Сделайте расчёт за 1 минуту. Выберите стиль и планировку кухни, укажите размеры и бюджет.</p><small id="stage"></small></div>
 <progress aria-label="Шаги расчёта" id="progress" max="6" value="1"></progress>
 <div aria-live="polite" id="questions"></div></div></section>
@@ -1522,6 +1538,54 @@ const $=s=>document.querySelector(s);
 const icon=(name='arrow')=>`<svg aria-hidden="true"><use href="#${name}"/></svg>`;
 const pictures={"61":"./perf/quiz-61.webp","style0":"./perf/quiz-style0.webp","style1":"./perf/quiz-style1.webp","style2":"./perf/quiz-style2.webp"};const photo=id=>typeof id==="string"&&id.startsWith("./works-photos/")?id:pictures[id];
 const modal=$('#modal'), content=$('#content'), menu=$('#menu');
+let touchEpoch67=0, finger67=null, ended67=null;
+const mobileInput67=matchMedia('(hover: none) and (pointer: coarse)');
+const hit67=node=>node instanceof Element?node.closest('button,a,input,select,textarea,label,summary,[role="button"],dialog'):null;
+const inSite67=(x,y)=>x>24&&y>20&&x<document.documentElement.clientWidth-24&&y<(window.visualViewport?.height||innerHeight)-22;
+const canTouch67=(x,y)=>!document.hidden&&inSite67(x,y);
+const activeTouches67=new Set();
+function endFinger67(bad){
+ if(!finger67)return;
+ ended67={bad:bad||finger67.bad,hit:finger67.hit,until:performance.now()+700};
+ finger67=null;
+}
+function resetTouch67(){
+ touchEpoch67++;
+ endFinger67(true);
+ if(ended67&&ended67.until>performance.now()){ended67.bad=true;ended67.until=Infinity;}
+ activeTouches67.clear();
+}
+addEventListener('blur',resetTouch67);
+addEventListener('pagehide',resetTouch67);
+document.addEventListener('visibilitychange',()=>{if(document.hidden)resetTouch67();});
+document.addEventListener('pointerdown',e=>{
+ if(e.pointerType!=='touch'){if(e.pointerType==='mouse')ended67=null;return;}
+ activeTouches67.add(e.pointerId);
+ if(!e.isPrimary||activeTouches67.size>1){endFinger67(true);return;}
+ ended67=null;
+ finger67={id:e.pointerId,x:e.clientX,y:e.clientY,hit:hit67(e.target),bad:document.hidden};
+},{capture:true,passive:true});
+document.addEventListener('pointermove',e=>{
+ if(finger67?.id===e.pointerId&&Math.hypot(e.clientX-finger67.x,e.clientY-finger67.y)>12)finger67.bad=true;
+},{capture:true,passive:true});
+function finishFinger67(e){
+ if(e.pointerType!=='touch')return;
+ activeTouches67.delete(e.pointerId);
+ if(finger67?.id===e.pointerId)endFinger67(e.type!=='pointerup'||document.hidden||Math.hypot(e.clientX-finger67.x,e.clientY-finger67.y)>12||hit67(e.target)!==finger67.hit);
+}
+document.addEventListener('pointerup',finishFinger67,{capture:true,passive:true});
+document.addEventListener('pointercancel',finishFinger67,{capture:true,passive:true});
+document.addEventListener('click',e=>{
+ if(!e.detail||(!mobileInput67.matches&&e.pointerType!=='touch'))return;
+ const control=hit67(e.target);
+ if(!control||(!ended67&&e.pointerType!=='touch'))return;
+ const recent=ended67&&ended67.until>performance.now()?ended67:null;
+ if(document.hidden||(recent&&(recent.bad||recent.hit!==control))||(e.pointerType==='touch'&&!recent&&!canTouch67(e.clientX,e.clientY))){
+   e.preventDefault();e.stopImmediatePropagation();
+ }
+ ended67=null;
+},true);
+
 function toggleMenu(show){
   menu.setAttribute('aria-expanded',show);
   $('header').classList.toggle('open',show);
@@ -1768,11 +1832,19 @@ function slider(root,n,render,area,initial=0){
   root.querySelector('.prev').onclick=()=>move(-1);
   root.querySelector('.next').onclick=()=>move(1);
   if(area){
-    let x,y;
-    area.ontouchstart=e=>{x=e.touches[0].clientX;y=e.touches[0].clientY};
+    let gesture=null;
+    area.ontouchstart=e=>{
+      const t=e.touches[0];
+      gesture=e.touches.length===1&&t&&canTouch67(t.clientX,t.clientY)?{id:t.identifier,x:t.clientX,y:t.clientY,epoch:touchEpoch67}:null;
+    };
+    area.ontouchcancel=()=>{gesture=null;};
     area.ontouchend=e=>{
-      let p=e.changedTouches[0],dx=p.clientX-x;
-      if(Math.abs(dx)>55&&Math.abs(dx)>Math.abs(p.clientY-y))move(dx<0?1:-1);
+      const start=gesture;gesture=null;
+      if(!start||start.epoch!==touchEpoch67||e.touches.length||document.hidden)return;
+      const p=Array.from(e.changedTouches).find(t=>t.identifier===start.id);
+      if(!p||!inSite67(p.clientX,p.clientY))return;
+      const dx=p.clientX-start.x,dy=p.clientY-start.y;
+      if(Math.abs(dx)>=55&&Math.abs(dx)>Math.abs(dy)*1.5)move(dx<0?1:-1);
     };
   }
   move(0);return move;
@@ -1915,10 +1987,10 @@ function wirePhotoSwipe56(root,findPhoto,move){
  const intent=(dx,dy)=>Math.abs(dx)>Math.abs(dy)*1.2?'x':Math.abs(dy)>Math.abs(dx)*1.2?'y':null;
  root.addEventListener('pointerdown',e=>{
    if(e.pointerType!=='touch')return;
-   if(!e.isPrimary){gesture=null;return;}
+   if(!e.isPrimary||activeTouches67.size!==1||!canTouch67(e.clientX,e.clientY)){gesture=null;return;}
    skipClick=null;
    const photo=findPhoto(e.target);
-   gesture=photo?{photo,id:e.pointerId,x:e.clientX,y:e.clientY,axis:null}:null;
+   gesture=photo?{photo,id:e.pointerId,x:e.clientX,y:e.clientY,axis:null,epoch:touchEpoch67}:null;
  },{passive:true});
  root.addEventListener('pointermove',e=>{
    if(!gesture||gesture.id!==e.pointerId||gesture.axis)return;
@@ -1930,8 +2002,9 @@ function wirePhotoSwipe56(root,findPhoto,move){
  },{passive:true});
  root.addEventListener('pointerup',e=>{
    if(!gesture||gesture.id!==e.pointerId)return;
-   const {photo,x,y,axis}=gesture;
+   const {photo,x,y,axis,epoch}=gesture;
    gesture=null;
+   if(epoch!==touchEpoch67||!canTouch67(e.clientX,e.clientY))return;
    const dx=e.clientX-x,dy=e.clientY-y;
    if(axis==='y'||Math.abs(dx)<30||intent(dx,dy)!=='x')return;
    if(move(photo,dx<0?1:-1))skipClick={photo,until:performance.now()+500};
@@ -2185,7 +2258,7 @@ function transitionTo(n){
   clearTimeout(autoTimer);
   const old=box.offsetHeight;
   step=n;quiz();
-  if(!matchMedia('(prefers-reduced-motion: reduce)').matches){
+  if(!mobileInput67.matches&&!matchMedia('(prefers-reduced-motion: reduce)').matches){
     box.getAnimations().forEach(a=>a.cancel());
     box.animate([{height:old+'px'},{height:box.offsetHeight+'px'}],{duration:320,easing:'ease-out'});
   }
@@ -2209,7 +2282,7 @@ function quiz(){
   }
   box.innerHTML=`<div><h3 tabindex="-1" id="questionTitle">${questions[step]}</h3>${body}
   <div class="actions"><button id="back" class="border" ${step?'':'disabled'}>Назад</button>
-  ${kind===5?'<button class="cta" form="request" id="finish">Проверить заявку</button>':''}</div></div>`;
+  ${kind===5?'<button class="cta" form="request" id="finish">Проверить заявку</button>':'<button type="button" class="cta" id="next67" hidden>Далее</button>'}</div></div>`;
   if(kind===5){
     const labels=['Стиль','Планировка','Размер','Бюджет','Приоритет'];
     const entries=[['Проект',selected],...labels.map((label,i)=>[label,answers[i]])];
@@ -2233,6 +2306,7 @@ function quiz(){
       $('#restart43').onclick=()=>start('');box.querySelector('[role=status]').focus({preventScroll:true});
     };
   }else{
+    $('#next67').onclick=()=>transitionTo(step+1);
     box.querySelector('.tiles35').onclick=e=>{
       const button=e.target.closest('button');
       if(!button||box.dataset.busy)return;
@@ -2240,7 +2314,15 @@ function quiz(){
       answers[step]=answer;
       button.parentNode.querySelectorAll('button').forEach(b=>b.setAttribute('aria-pressed',b===button));
       box.dataset.busy='1';
-      autoTimer=setTimeout(()=>transitionTo(step+1),190);
+      const epoch=touchEpoch67;
+      autoTimer=setTimeout(()=>{
+        if(document.hidden||epoch!==touchEpoch67){
+          delete box.dataset.busy;
+          const next=$('#next67');if(next)next.hidden=false;
+          return;
+        }
+        transitionTo(step+1);
+      },190);
     };
   }
 }
@@ -2348,6 +2430,7 @@ function lead(subject,context=''){
    return event.target===popup&&(event.clientX<r.left||event.clientX>r.right||event.clientY<r.top||event.clientY>r.bottom);
  }
  popup.addEventListener('pointerdown',event=>{outsideStart=onBackdrop(event);});
+ popup.addEventListener('pointercancel',()=>{outsideStart=false;});
  popup.addEventListener('click',event=>{if(outsideStart&&onBackdrop(event))popup.close();outsideStart=false;});
  popup.querySelector('.choice-cancel47').onclick=()=>popup.close();
  choices.addEventListener('keydown',event=>{
@@ -2401,7 +2484,7 @@ document.addEventListener('click',e=>{
 });
 let prompted=false;
 function offer(){
-  if(matchMedia("(pointer:coarse)").matches||prompted||modal.open||!$('#panel').inert||document.hidden||step>0||scrollY<150)return;
+  if(matchMedia("(any-pointer:coarse)").matches||prompted||modal.open||!$('#panel').inert||document.hidden||step>0||scrollY<150)return;
   prompted=true;
   show('<div class="sheet help-offer55"><h2 id="modalTitle">Нужна помощь с выбором?</h2><p>На замер лично приедет руководитель компании. Прямо на месте составим 3D-проект. </p><button class="cta" data-lead="Запись на замер">Записаться на замер</button></div>');
 }
