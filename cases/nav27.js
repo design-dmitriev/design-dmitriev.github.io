@@ -47,3 +47,25 @@ mode.onclick=()=>{toggleMenu(false);mode.textContent='TikTok';clips(mode.getAttr
 dock.querySelectorAll('a').forEach(link=>link.onclick=()=>toggleMenu(false));
 document.addEventListener('keydown',e=>{if(e.key==='Escape'){toggleMenu(false);clips(false)}});
 document.addEventListener('click',e=>{if(!dock.contains(e.target))toggleMenu(false)});})();
+
+// The home page shares the same scrolling and heading effects as the case pages.
+(()=>{
+ const home=document.querySelector('main#top');
+ if(!home||!home.querySelector('#work')||document.body.classList.contains('case-page'))return;
+ const base=document.currentScript.src;
+ const addScript=(file,ready)=>{
+  const script=document.createElement('script');
+  script.src=new URL(file,base).href;
+  if(ready)script.addEventListener('load',ready,{once:true});
+  document.head.append(script);
+ };
+ // Keep the original name entrance; release its final filter to the scroll effect.
+ const title=home.querySelector('.cover h1');
+ if(title)title.style.animationFillMode='backwards';
+ addScript('scroll33.js?v=20261225a');
+ const css=document.createElement('link');
+ css.rel='stylesheet';
+ css.href=new URL('assets/vendor/lenis.css',base).href;
+ document.head.append(css);
+ addScript('assets/vendor/lenis.min.js',()=>addScript('smooth-scroll.js?v=20261122a'));
+})();
